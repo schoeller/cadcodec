@@ -995,28 +995,42 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
             // manifests (gap N-1).
             let name = a.surface_name().unwrap_or_default();
             if let Some(t) = a.tin_surface() {
-                // The four bounding-corner vertices are the stored form's
-                // scaffolding (flag 0x40; the application's own files carry
-                // them and its live collections exclude them — the #543/#559
-                // denominator). Harvested as points they re-enter the
-                // rebuilt surface as REAL drawn geometry: the extents
-                // rectangle appears twice (once as re-injected data, once in
-                // the writer's own corners), the live surface serves the
-                // 100-ft band the oracle throws over (D010 buffer round,
-                // 2026-11-28). Harvest only the real points and the drawn
-                // triangles among them, re-indexed.
+                // The live application's collections are the DRAWN SUBSET
+                // (the #543/#559 denominator, `TinSurface`'s module doc):
+                // vertices referenced by at least one non-hidden triangle,
+                // and the non-hidden triangles. Harvested that way the
+                // stored form's bounding-corner scaffolding (bare flag 0x40,
+                // hidden-only) drops out NATURALLY — no vertex-flag test —
+                // while points flagged 0x40 co-resident with the point bit
+                // (0xc0: the MinimizeFlatAreas edit-op's added points,
+                // Assembly-1a EG: 9023 flagged, 8993 of them DRAWN) stay in:
+                // they are real drawn geometry, and a 0x40 vertex filter
+                // strips them plus the 29959 visible triangles that touch
+                // them (the tin-drift round, 2026-11-28, root cause of the
+                // 14099/15975 over-filter). Triangle visibility stays the
+                // stored flag semantics (bit 0 hidden / bit 2 deleted —
+                // `TinTriangle::is_visible`, unchanged). Deleted triangles
+                // carry u32::MAX vertices and are never visible.
+                let drawn: std::collections::HashSet<usize> = t
+                    .triangles
+                    .iter()
+                    .filter(|tri| tri.is_visible())
+                    .flat_map(|tri| tri.vertices.iter().map(|v| *v as usize))
+                    .collect();
                 let remap: std::collections::HashMap<usize, usize> = t
                     .vertices
                     .iter()
                     .enumerate()
-                    .filter(|(_, v)| v.flags & 0x40 == 0)
+                    .filter(|(i, _)| drawn.contains(i))
                     .enumerate()
                     .map(|(n, (i, _))| (i, n))
                     .collect();
+                // Every vertex of a visible triangle is in `drawn` by
+                // construction, so the remap is total over the kept set.
                 let tris: Vec<Json> = t
                     .triangles
                     .iter()
-                    .filter(|t| t.is_visible() && t.vertices.iter().all(|v| remap.contains_key(&(*v as usize))))
+                    .filter(|t| t.is_visible())
                     .map(|t| {
                         serde_json::json!([
                             remap[&(t.vertices[0] as usize)],
@@ -1027,7 +1041,7 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
                     .collect();
                 items.push(serde_json::json!({
                     "name": name,
-                    "points": t.vertices.iter().filter(|v| v.flags & 0x40 == 0).map(|v| j3(v.position)).collect::<Vec<_>>(),
+                    "points": t.vertices.iter().enumerate().filter(|(i, _)| drawn.contains(i)).map(|(_, v)| j3(v.position)).collect::<Vec<_>>(),
                     "triangles": tris,
                 }));
             } else {
