@@ -14,6 +14,8 @@ FAM2RX = {
     "profile_view": "AeccDbGraphProfile", "sample_line_group": "AeccDbSampleLineGroup",
     "sample_line": "AeccDbSampleLine", "section": "AeccDbSection",
     "section_view": "AeccDbGraphCrossSection",
+    # Packet I: the four new simple carries.
+    "text": "AcDbText", "polyline2d": "AcDb2dPolyline", "solid": "AcDbSolid", "leader": "AcDbLeader",
 }
 DERIVED_FIELDS = {"curve_radii", "triangles", "origin", "stations", "elevations"}
 

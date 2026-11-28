@@ -19,7 +19,7 @@
 //! families with the same counts.
 
 use acadrust::classes::civil::{add_alignment_with_curves, add_assembly, add_cogo_point, add_corridor_with, add_parcel, add_pipe, add_pipe_network, add_profile, add_sample_line, add_sample_line_group, add_section_view, add_sections, add_site, add_structure, add_surface_profile, add_tin_surface, cpp_class_name, VertexCurve};
-use acadrust::entities::{Arc, Circle, EntityType, Line, LwPolyline, LwVertex, MText, Polyline3D, Vertex3DPolyline};
+use acadrust::entities::{Arc, Circle, EntityType, Leader, Line, LwPolyline, LwVertex, MText, Polyline2D, Polyline3D, Solid, Text, Vertex2D, Vertex3DPolyline};
 use acadrust::io::dwg::{DwgReader, DwgWriter};
 use acadrust::tables::Layer;
 use acadrust::types::{Handle, Vector2, Vector3};
@@ -625,6 +625,10 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     let mut lines = Vec::new();
     let mut mtexts = Vec::new();
     let mut inserts = Vec::new();
+    let mut texts = Vec::new();
+    let mut plines2d = Vec::new();
+    let mut solids = Vec::new();
+    let mut leaders = Vec::new();
     let mut native_gaps: BTreeMap<String, usize> = BTreeMap::new();
     for e in doc.entities() {
         let owned = match e {
@@ -642,6 +646,15 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
             EntityType::Line(l) => lines.push(l),
             EntityType::MText(m) => mtexts.push(m),
             EntityType::Insert(i) => inserts.push(i.clone()),
+            // Packet I: four simple graphic families the pilot bin never
+            // carried (the Quantities-6 zero-tested-carrier set, minus
+            // hatch/table whose carries need boundary-path/block-reference
+            // design). Field-subset carries: the compare judges exactly
+            // these fields bit-exact.
+            EntityType::Text(t) => texts.push(t),
+            EntityType::Polyline2D(p2) => plines2d.push(p2),
+            EntityType::Solid(s) => solids.push(s),
+            EntityType::Leader(l) => leaders.push(l.clone()),
             EntityType::Extended(_) => {}
             other => {
                 let key = native_key(other).unwrap_or("AcDbUnknown");
@@ -681,6 +694,29 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     if !mtexts.is_empty() {
         families.push(serde_json::json!({ "family": "mtext", "count": mtexts.len(), "items": mtexts.iter().map(|m| serde_json::json!({
             "layer": m.common.layer, "text": m.value, "location": j3(m.insertion_point), "height": jf(m.height),
+        })).collect::<Vec<_>>() }));
+    }
+    // Packet I: the four new simple carries (field subsets, same standard
+    // as the families above).
+    if !texts.is_empty() {
+        families.push(serde_json::json!({ "family": "text", "count": texts.len(), "items": texts.iter().map(|t| serde_json::json!({
+            "layer": t.common.layer, "text": t.value, "location": j3(t.insertion_point), "height": jf(t.height), "rotation": jf(t.rotation),
+        })).collect::<Vec<_>>() }));
+    }
+    if !plines2d.is_empty() {
+        families.push(serde_json::json!({ "family": "polyline2d", "count": plines2d.len(), "items": plines2d.iter().map(|p| serde_json::json!({
+            "layer": p.common.layer, "closed": p.is_closed(), "elevation": jf(p.elevation),
+            "vertices": p.vertices.iter().map(|v| serde_json::json!([jf(v.location.x), jf(v.location.y), jf(v.bulge)])).collect::<Vec<_>>(),
+        })).collect::<Vec<_>>() }));
+    }
+    if !solids.is_empty() {
+        families.push(serde_json::json!({ "family": "solid", "count": solids.len(), "items": solids.iter().map(|s| serde_json::json!({
+            "layer": s.common.layer, "c1": j3(s.first_corner), "c2": j3(s.second_corner), "c3": j3(s.third_corner), "c4": j3(s.fourth_corner),
+        })).collect::<Vec<_>>() }));
+    }
+    if !leaders.is_empty() {
+        families.push(serde_json::json!({ "family": "leader", "count": leaders.len(), "items": leaders.iter().map(|l| serde_json::json!({
+            "layer": l.common.layer, "vertices": l.vertices.iter().map(|v| j3(*v)).collect::<Vec<_>>(),
         })).collect::<Vec<_>>() }));
     }
 
@@ -1789,7 +1825,7 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
     }
 
     // Native entities first.
-    for name in ["polyline3d", "lwpolyline", "circle", "arc", "line", "mtext"] {
+    for name in ["polyline3d", "lwpolyline", "circle", "arc", "line", "mtext", "text", "polyline2d", "solid", "leader"] {
         if let Some(f) = find(&fams, name) {
             for item in f["items"].as_array().unwrap_or(&vec![]) {
                 match name {
@@ -1845,6 +1881,45 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
                         m.insertion_point = v3(&item["location"]);
                         m.height = item["height"].as_f64().unwrap_or(1.0);
                         doc.add_entity(EntityType::MText(Box::new(m))).map_err(|e| e.to_string())?;
+                    }
+                    // Packet I: the four new simple carries.
+                    "text" => {
+                        let mut t = Text::new();
+                        t.common.layer = item["layer"].as_str().unwrap_or("0").to_string();
+                        t.value = item["text"].as_str().unwrap_or_default().to_string();
+                        t.insertion_point = v3(&item["location"]);
+                        t.height = item["height"].as_f64().unwrap_or(1.0);
+                        t.rotation = item["rotation"].as_f64().unwrap_or(0.0);
+                        doc.add_entity(EntityType::Text(t)).map_err(|e| e.to_string())?;
+                    }
+                    "polyline2d" => {
+                        let mut p = Polyline2D::new();
+                        p.common.layer = item["layer"].as_str().unwrap_or("0").to_string();
+                        if item["closed"].as_bool().unwrap_or(false) {
+                            p.flags.set_closed(true);
+                        }
+                        p.elevation = item["elevation"].as_f64().unwrap_or(0.0);
+                        p.vertices = item["vertices"].as_array().unwrap().iter().map(|v| Vertex2D {
+                            location: Vector3::new(v[0].as_f64().unwrap_or(0.0), v[1].as_f64().unwrap_or(0.0), 0.0),
+                            flags: Default::default(),
+                            start_width: 0.0,
+                            end_width: 0.0,
+                            bulge: v.get(2).and_then(|b| b.as_f64()).unwrap_or(0.0),
+                            curve_tangent: 0.0,
+                            id: 0,
+                        }).collect();
+                        doc.add_entity(EntityType::Polyline2D(p)).map_err(|e| e.to_string())?;
+                    }
+                    "solid" => {
+                        let mut s = Solid::new(v3(&item["c1"]), v3(&item["c2"]), v3(&item["c3"]), v3(&item["c4"]));
+                        s.common.layer = item["layer"].as_str().unwrap_or("0").to_string();
+                        doc.add_entity(EntityType::Solid(s)).map_err(|e| e.to_string())?;
+                    }
+                    "leader" => {
+                        let mut l = Leader::new();
+                        l.common.layer = item["layer"].as_str().unwrap_or("0").to_string();
+                        l.vertices = item["vertices"].as_array().unwrap().iter().map(|v| v3(v)).collect();
+                        doc.add_entity(EntityType::Leader(l)).map_err(|e| e.to_string())?;
                     }
                     _ => {}
                 }
