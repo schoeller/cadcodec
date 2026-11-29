@@ -1,0 +1,57 @@
+{
+    "base": "parity/packetG (origin/parity/tin-harvest-fix@d011af16 — the FRESHEST lineage: the denominator-rule harvest + 16 refreshed manifests — MERGED with origin/d010/parcel-meet-writer@92356ec4, PR #725's meet-aware add_parcel, NOT yet merged upstream; merge commit d2d2ef0e)",
+    "wave": "D017 PACKET G — THE E-2 VERIFICATION (Assembly-1a post-#725): wire the composed build to add_parcel_meeting for the multi-parcel composed survey-set shape, full L1/L2/L3 on Assembly-1a, the E-2 gate (Face 19→57? LotLine 102==102?), twins regression + suite",
+    "format": "same shape as gap_closure_packetE/F.json",
+    "merge": {
+        "conflicts": "3 content conflicts, all resolved taking BOTH sides' intent (E-1 fix + #725 meet machinery): (1) src/classes/civil/create/mod.rs re-export list = UNION (add_parcel_without_segment + add_parcel_segment_record + add_parcel_meeting); (2) src/classes/civil/mod.rs re-export list = UNION (same three); (3) src/classes/civil/create/site.rs = both functions kept verbatim (HEAD's add_parcel_without_segment + ring_is_the_extents AND theirs' add_parcel_meeting) — #725's add_parcel_meeting CALL adapted to E-1's add_lot_line_on signature (the meet call gains member_record=None + the write_lot_line default closure; the meet/split machinery itself untouched, exactly the PR's design)",
+        "compile": "lib + example green post-merge (sccache; example 5m34s warm)"
+    },
+    "wiring": "examples/corpus_roundtrip.rs parcel build keyed on the manifest shape (the eb6326e1 precedent): composed MULTI-parcel survey-set shape (parcel_segment family present AND >1 parcel item — Assembly-1a is the only corpus manifest of that shape) builds through add_parcel_meeting; the single-parcel composed shape (Align-2/3/4, the E-1 closed form) KEEPS add_parcel_without_segment; solo shape keeps add_parcel. Rationale: the E-1 adoption form is the VERIFIED closed behavior (parcel_segment 1/1 BIT-EXACT, LotLine 1==1) — flipping it to the meet form would regress it (the meet form writes its own record per ring instead of adopting the file's)",
+    "suite": "cargo test (sccache, CARGO_PROFILE_TEST_DEBUG=0, CARGO_INCREMENTAL=0) on parity/packetG post-legs (data-only changes): 3453 passed / 0 failed, 82 ignored, 342 test binaries, exit 0 (full log: /tmp/opencode/packetG_work/suite_packetG_full2.log) — ≥ #725's branch baseline 3447 and ≥ packet F's 3452. NOTE of record: a first counting run was killed mid-way (no error in its log — host memory/disk pressure with ~28 concurrent rustc from cross-worker builds); the authority run above completed clean",
+    "bridge_protocol": "port 7900 only; driver /tmp/opencode/ct/packetG_verify.py takes /tmp/opencode/bridge.lock ITSELF (run BARE — the packetE self-deadlock lesson); attrib -r via cmd.exe + attrib-verify (only 'A') before the built open; oracle + built open readOnly:true; NATIVE census list_entities_by_type dxfType=* space=* (NO reflected filtering); audit_drawing; close discardChanges:true; get_civil_context before/after; d008 log /tmp/opencode/writere2/d008_log_packetG.jsonl; NO auto-dismisser (brief's wedge rule); ZERO dialogs, zero writes, one first-leg abort (built filename mismatch Assembly-1a.dwg vs Assembly-1a.built.dwg — NOT_FOUND, re-staged, leg re-run clean)",
+    "files": [
+        {
+            "file": "Assembly-1a.dwg",
+            "oracle_md5": "bdfffe6b8dff70d49baae56aca266b82 (byte-match tutorials folder)",
+            "pick_reason": "the E-2 carrier (packet E: 18/56 parcels built, 38 meet-rejection NOTEs, Face 19 vs 57); PR #725 is the named fix and is NOT yet merged upstream — this packet measures it at the file whose shortfall it names",
+            "L1": "PASS-with-notes: arc 1/1 + polyline3d 3/3 + lwpolyline 136/136 + line 1/1 + block_record 40/40 + site 1/1 + profile 4/4 + profile_view 2/2 + alignment_label_group 4/4 ALL BIT-EXACT (the 9 non-parcel families UNCHANGED post-merge — regression gate holds); guard 0/0, inserts 0/0; build 17.9 s with 6 NOTEs (all identical: 'a parcel's label is in no face of its own' — the join_site_as re-derivation gate, DOWN from 38 meet-rejections but NOT zero); tin derived diff (#11: oracle 45934 vs built 46094 triangles — pre-existing) + alignment 6 RAW (2 last-ulp vertex pairs + curves[1..2] None!=arc) pre-existing and EXACTLY packet E's numbers; parcel 223 != 56 and parcel_segment 152 != 102 — THE GATE RESULT (below)",
+            "L1_gate": "E-2 GATE at L1: parcel rings BUILT 50/56 (6 refused) — up from 18/56 — but the built parcel SET is the arrangement's FACES: 223 parcels (1 site + 222 face-parcels... codec census AeccDbFace 224 = 1 + 223) vs oracle 56 drawn rings; built parcel_segment 152 = 102 decoded + 50 (one record per built ring — the meet writer's write_lot_line closure does not adopt the file's decoded records for crossed rings and does not write per-split-piece records)",
+            "L2": "open NO dialog BOTH sides (oracle 2.1 s, built 3.8 s); audit: oracle 315 entities / 0 null-or-erased, built 532 entities / 0 null-or-erased — the 223-face arrangement is ACCEPTED by the application, zero repair, zero exceptions (the app-side leg #725's PR body recorded as NOT run — now run, live); built units 'Undefined' (D-2, pre-existing); closes discardChanges:true BOTH (discardedChanges:false — nothing ever flagged)",
+            "L3": "FULL-EQUALITY=NO — DIFFS EXACTLY {AECC_PARCEL: oracle 57 vs built 224, AECC_PARCEL_SEGMENT: oracle 102 vs built 152}; ALL other 11 classes app-EXACT: Alignment 2==2, MinorStation 2==2, Station 2==2, Profile 4==4, ProfileDataBand 2==2, ProfileView 2==2, Tin 1==1, Arc 1==1, Line 1==1, LwPolyline 136==136, Polyline 3==3; ctx invariants Drawing1 held before==after",
+            "verdict": "FAIL at L3 — by exactly the parcel-economy delta; every other class app-exact; the built file is a VALID drawing (audit 0/0) the app opens and censuses cleanly"
+        },
+        {
+            "file": "Align-2.dwg + Align-3.dwg (L1-only regression carriers)",
+            "oracle_md5": "6056dcfe… / c3a66f2a… (byte-match tutorials folder)",
+            "pick_reason": "the E-1 closed form's twins — regression gate: the merged tree must not disturb the parcel paths the packet E/F fixes closed",
+            "L1": "BOTH TWINS reproduce packet F's post-fix results EXACTLY: circle 6/6 + mtext 6/6 + block_record 37/37 + cogo_point 16/16 + site 1/1 + parcel_segment 1/1 BIT-EXACT + alignment_label_group 3/3 BIT-EXACT; census AECC_PARCEL_SEGMENT 1==1, AeccDbFace 2; ZERO build NOTEs; guard 0/0; pre-existing tin #11 + parcel name/label RAW diffs unchanged; Align-3's alignment 2 RAW + 1 derived (the recorded curve-fit/ulp gap) unchanged",
+            "verdict": "PASS — E-1's closed behavior UNDISTURBED by the merge and the wiring split"
+        }
+    ],
+    "gates": {
+        "E-2 gate (dispatch)": "Face 19→57? NO — 19→224 (overshoot past 57 in the arrangement direction). LotLine 102==102? NO — 102→152 (+50, one record per built ring)",
+        "parcel build": "50/56 rings build (6 refused: 'a parcel's label is in no face of its own') vs 18/56 pre-#725 (38 refused: 'the line crosses or touches a member it may not meet')",
+        "regression": "9/9 Assembly-1a non-parcel families BIT-EXACT + both E-1 twins reproduce packet F exactly",
+        "suite": "recorded in suite field"
+    },
+    "gaps": [
+        {
+            "id": "E-2",
+            "file": "Assembly-1a.dwg",
+            "family": "parcel",
+            "gap": "STILL OPEN, SHARPENED by this packet: #725's meet form (add_parcel_meeting) is NOT the closing shape for Assembly-1a. The meet machinery resolves the crossings (38 refusals -> 6) but its semantics — inherited from add_lot_line's global arrangement — make every crossing ring SPLIT the site's faces: the built parcel set becomes the arrangement's 223 CELLS, while the oracle's 56 parcels are the 56 DRAWN RINGS (whose drawn geometry genuinely overlaps in this assembly-phase file, yet the application stores them as 57 = 1 site + 56 rings with 102 bounding records — the app does NOT re-arrange them into cells). Overshoot direction, not shortfall: Face 224 vs 57. Secondary: the meet writer's own record-per-ring (+50 on top of the 102 decoded; 152 vs 102) — the PR's recorded shared-piece trade, at this file's volume a L3 delta, not a match",
+            "class": "WRITER",
+            "implementability": "uncertain — the closing shape needs per-parcel face carry (each drawn ring becomes exactly one parcel with its own face, overlapping neighbours WITHOUT cell-splitting) + record reuse for ring boundaries; that is a DIFFERENT topology form from add_lot_line's arrangement, not a parameter of it; NOT this round (data-only packet)",
+            "pre_existing": true,
+            "evidence": "L1 compare parcel 223 != 56, parcel_segment 152 != 102, census AeccDbFace 224 != 57; L3 app census AECC_PARCEL 57 vs 224, AECC_PARCEL_SEGMENT 102 vs 152; 6 build NOTEs 'a parcel's label is in no face of its own'; built audit 0 null-or-erased (the app ACCEPTS the 223-parcel arrangement — the delta is semantics, not corruption); PR #725's own body recorded the same faces-vs-rings trade on Labels-Parcels (383 vs 54) — this packet confirms it transfers to Assembly-1a at full volume"
+        }
+    ],
+    "reconfirmed_pre_existing": [
+        "#11 tin triangulation parameter (Assembly-1a 45934->46094 this round; twins as recorded)",
+        "alignment curve-fit rebuild (Assembly-1a curves[1..2] None != arc + 2 last-ulp pairs — EXACTLY packet E's 6 RAW diffs; Align-3 unchanged)",
+        "parcel writer name/label (Align-2/3, unchanged)",
+        "D-2 built units header 'Undefined' (built open)",
+        "C-1 ownership: guard 0/0 on ALL THREE files, app-side audit ZERO null-or-erased on all three opens",
+        "N-1 TIN name closure live (Tin 1==1 app-side Assembly-1a)"
+    ]
+}
