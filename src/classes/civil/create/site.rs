@@ -408,6 +408,14 @@ pub(super) fn write_container(doc: &mut CadDocument, handle: Handle, site: Handl
     // until the application builds the container again; the arrangement is
     // that of the others (WT04F: a feature line added to WT04).
     let arrangement = arrangement_of(members, next.outside)?;
+    write_container_arranged(doc, handle, site, members, parcels, style, next, arrangement)
+}
+
+/// [`write_container`] over a GIVEN arrangement — the drawn-rings form
+/// (E-2): the rings' faces are carried side by side
+/// (`arrangement::drawn_rings`), not re-derived from the members, which
+/// would split every crossing into cells.
+pub(super) fn write_container_arranged(doc: &mut CadDocument, handle: Handle, site: Handle, members: &[Member], parcels: &[u64], style: u64, next: NextIds, arrangement: Arrangement) -> Result<Arrangement, DxfError> {
     // The ids of the arrangement's nodes and the keys of the members'
     // elevation points: those the container gave them, the rest the next
     // free ones in node and edge order (1.. when written anew).
@@ -1878,6 +1886,142 @@ pub fn add_parcel_meeting(doc: &mut CadDocument, site: Handle, vertices: &[Vecto
     Ok(parcels)
 }
 
+/// A drawn ring for [`add_parcel_drawn_rings`]: the ring's corners as
+/// drawn and the parcel's label point — the two carries of a decoded
+/// parcel record (the record's graphic sketches the ring, its label field
+/// the point).
+#[derive(Clone, Debug)]
+pub struct DrawnRing {
+    /// The ring's corners, as drawn (straight pieces; the ring closes
+    /// back to the first corner).
+    pub corners: Vec<Vector2>,
+    /// The parcel's label location (a point inside the ring).
+    pub label: Vector2,
+}
+
+/// Places the DRAWN RINGS of a composed build on `site` and returns their
+/// parcels: each ring its own parcel over its own face, the rings
+/// overlapping as drawn and NEITHER split into the arrangement's cells
+/// NOR refused for touching — the topology form the application itself
+/// stores for assembly-phase files (E-2; Assembly-1a: 56 drawn rings, 233
+/// of 1540 rectangle pairs overlapping, stored as 56 parcels over 102 lot
+/// lines, no cell-splitting — packet G's named closing shape "per-parcel
+/// face carry + record reuse", the E-1 record-adoption philosophy
+/// extended to crossed rings).
+///
+/// - **Record reuse**: a ring whose extents rectangle the file's
+///   parcel-segment set carries (written first, E-1's composition order;
+///   [`ring_is_the_extents`], either direction, from any start) joins
+///   under that record; every other ring takes the reserved recordless
+///   slot (E-1's shape). No `AECC_PARCEL_SEGMENT` record is written here —
+///   the set's records ARE the site's lot lines, one record each, and a
+///   parcel never adds a second one.
+/// - **Per-parcel face carry**: the container's faces are the rings'
+///   OWN — each ring arranged alone and carried side by side (see
+///   `arrangement::drawn_rings`), not the one arrangement of all members,
+///   which would split every crossing into cells. The site's container
+///   must therefore have no members yet: the drawn set IS the site's
+///   topology form, placed in one call.
+/// - **The parcel records**: [`write_parcel`]'s form — number in ring
+///   order, one face, the label point as given (a drawn ring's record
+///   carries its label; the writer does not re-derive one), the graphic
+///   sketching the ring closed. The parcels take the drawing's default
+///   parcel style and area label style — [`add_parcel`]'s create-form
+///   constants.
+pub fn add_parcel_drawn_rings(doc: &mut CadDocument, site: Handle, rings: &[DrawnRing], layer: Option<&str>) -> Result<Vec<Handle>, DxfError> {
+    if rings.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut paths: Vec<Vec<PathPoint>> = Vec::with_capacity(rings.len());
+    for ring in rings {
+        let v = &ring.corners;
+        let n = v.len();
+        let area2: f64 = (0..n).map(|i| v[i].cross(&v[(i + 1) % n])).sum();
+        if v.iter().any(|p| !p.x.is_finite() || !p.y.is_finite()) || n < 3 || area2.abs() < 1e-9 {
+            return Err(invalid("a drawn ring needs three or more finite vertices enclosing an area"));
+        }
+        let edges: Vec<[Vector2; 2]> = (0..n).map(|i| [v[i], v[(i + 1) % n]]).collect();
+        let crossing = edges.iter().enumerate().any(|(i, a)| edges.iter().enumerate().skip(i + 2).any(|(j, b)| !(i == 0 && j + 1 == n) && paths_meet(&[(a[0], None), (a[1], None)], &[(b[0], None), (b[1], None)])));
+        if crossing || edges.iter().any(|e| e[0] == e[1]) {
+            return Err(invalid("a drawn ring crosses or touches itself"));
+        }
+        paths.push(v.iter().map(|p| (*p, None)).collect());
+    }
+    // The site's own container, empty of members: the drawn set is placed
+    // in one call, the form a re-read cannot re-derive (the arrangement
+    // builder would split the overlaps).
+    let (container, members, _parcels, line_style, next) = members_of(doc, site)?;
+    if !members.is_empty() {
+        return Err(invalid("the drawn rings are placed on the site's empty container — the drawn set is the site's topology form"));
+    }
+    // Record reuse: the set's record for a ring it carries (each record
+    // adopted at most once), the reserved recordless slot otherwise.
+    let mut adopted: Vec<Option<u64>> = Vec::with_capacity(rings.len());
+    let mut used: Vec<u64> = Vec::new();
+    for ring in rings {
+        let hit = doc.entities().find_map(|e| {
+            let EntityType::Extended(x) = e else { return None };
+            let ExtendedEntityData::Arch(a) = &x.data else { return None };
+            if a.dxf_name != "AECC_PARCEL_SEGMENT" || !a.typed_handles().iter().any(|r| r.0 == container.value()) || used.contains(&x.common.handle.value()) {
+                return None;
+            }
+            let g = a.parcel_segment_geometry()?;
+            ring_is_the_extents(&g.corners, &ring.corners).then_some(x.common.handle.value())
+        });
+        if let Some(h) = hit {
+            used.push(h);
+        }
+        adopted.push(hit);
+    }
+    let layer = layer.unwrap_or("0");
+    let layer_handle = doc.layers.get(layer).map(|l| l.handle).ok_or_else(|| invalid("layer does not exist"))?;
+    let mut members: Vec<Member> = Vec::with_capacity(rings.len());
+    for path in &paths {
+        members.push(Member {
+            handle: adopted[members.len()].unwrap_or_else(|| doc.allocate_handle().value()),
+            path: path.clone(),
+            elevations: vec![0.0; path.len()],
+            elevation_points: vec![false; path.len()],
+            kind: MemberKind::LotLine { closed: true },
+            ids: Vec::new(),
+            read: None,
+        });
+    }
+    let inputs: Vec<Input<'_>> = member_inputs(&members);
+    let arrangement = super::arrangement::drawn_rings(&inputs).map_err(invalid)?;
+    // The parcels: one record per drawn ring, over its own face — the
+    // container's parcel list follows the faces (the outside face carries
+    // the site, face `r + 2` the ring `r` record).
+    let parcels: Vec<u64> = members.iter().map(|m| m.handle).collect();
+    // New parcels take the drawing's default parcel style (WC64: the site
+    // "Property", its parcels "Basic"), else the site's.
+    let style = match default_style_of(doc, KEY_PARCEL_STYLES) {
+        Some(s) => s,
+        None => match doc.get_entity(site) {
+            Some(EntityType::Extended(x)) => match &x.data {
+                ExtendedEntityData::Arch(a) => a.typed_handles().get(6).map_or(0, |r| r.0),
+                _ => 0,
+            },
+            _ => 0,
+        },
+    };
+    let label_style = PARCEL_AREA_LABELS.iter().find_map(|p| super::labels::default_label_style(doc, *p)).unwrap_or(0);
+    let arrangement = write_container_arranged(doc, container, site, &members, &parcels, line_style, next, arrangement)?;
+    let mut out = Vec::with_capacity(rings.len());
+    for (k, ring) in rings.iter().enumerate() {
+        let common = EntityCommon {
+            handle: doc.allocate_handle(),
+            owner_handle: doc.header.model_space_block_handle,
+            layer: layer.into(),
+            layer_handle: Some(layer_handle),
+            ..EntityCommon::default()
+        };
+        let ring3: Vec<Vector3> = ring.corners.iter().copied().chain(std::iter::once(ring.corners[0])).map(|p| Vector3::new(p.x, p.y, 0.0)).collect();
+        out.push(write_parcel(doc, common, site, k as i32 + 1, arrangement.face_id(k as i32 + 2), &[ring3], ring.label, style, label_style)?);
+    }
+    Ok(out)
+}
+
 /// Adds a lot line (a parcel segment) through `vertices` on `site`, each
 /// with the bulge of the segment that starts there (0 for a straight one;
 /// positive counterclockwise, the tangent of a quarter of the arc's angle;
@@ -2225,6 +2369,75 @@ mod tests {
         assert_eq!(back_record_handle, record);
         let (_, members, parcels, _, _) = members_of(&mut back, s).unwrap();
         assert_eq!((members.len(), parcels), (1, vec![parcel.value()]));
+    }
+
+    #[test]
+    fn drawn_rings_carry_their_faces_without_splitting() {
+        // The E-2 form: two drawn rings overlapping as drawn — the second
+        // crosses the first — one parcel each, the first's boundary the
+        // parcel-segment record the set carries (the E-1 adoption), the
+        // second's reserved slot recordless. No cell-splitting: the
+        // container carries outside + one face per ring.
+        let v = Vector2::new;
+        let ring1 = [v(0.0, 0.0), v(100.0, 0.0), v(100.0, 50.0), v(0.0, 50.0)];
+        let ring2 = [v(50.0, 10.0), v(150.0, 10.0), v(150.0, 60.0), v(50.0, 60.0)];
+        let mut doc = drawing();
+        let s = add_site(&mut doc, "Site 1", "").unwrap();
+        let base = count_arch(&doc, "AECC_PARCEL");
+        let geometry = crate::classes::civil::ParcelSegmentGeometry { label_point: v(5.0, 5.0), corners: ring1 };
+        let record = add_parcel_segment_record(&mut doc, s, 1, Some(&geometry), None).unwrap();
+        let made = add_parcel_drawn_rings(&mut doc, s, &[
+            DrawnRing { corners: ring1.to_vec(), label: v(50.0, 25.0) },
+            DrawnRing { corners: ring2.to_vec(), label: v(100.0, 35.0) },
+        ], None).unwrap();
+        assert_eq!(made.len(), 2);
+        assert_eq!(count_arch(&doc, "AECC_PARCEL"), base + 2);
+        // Record reuse: no second segment record; the container's first
+        // edge slot points at the adopted record.
+        assert_eq!(count_arch(&doc, "AECC_PARCEL_SEGMENT"), 1);
+        let container = Handle::new(arch(&doc, s).typed_handles().get(5).map(|r| r.0).unwrap());
+        let o = object(&doc, container).unwrap();
+        let refs = o.typed_handles();
+        assert_eq!(refs.first().map(|r| r.0), Some(record.value()));
+        let t = o.topology().unwrap();
+        assert_eq!(t.edges.len(), 2);
+        assert_eq!(t.face_ids, vec![1, 2, 3]);
+        // The parcels' records carry the drawn rings and their labels.
+        let parcels: Vec<_> = doc.entities().filter_map(|e| match e {
+            EntityType::Extended(x) => match &x.data {
+                ExtendedEntityData::Arch(a) if a.dxf_name == "AECC_PARCEL" && a.parcel_site().is_some() => Some(a.clone()),
+                _ => None,
+            },
+            _ => None,
+        }).collect();
+        assert_eq!(parcels.len(), 2);
+        let mut labels: Vec<_> = parcels.iter().map(|a| a.parcel_label().unwrap()).collect();
+        labels.sort_by(|a, b| a.x.total_cmp(&b.x));
+        assert_eq!(labels, vec![v(50.0, 25.0), v(100.0, 35.0)]);
+        // It survives the file: the records and the topology with them.
+        let path = std::env::temp_dir().join(format!("civil-parcel-drawn-{}.dwg", std::process::id()));
+        DwgWriter::write_to_file(&path, &doc).unwrap();
+        let back = DwgReader::from_file(&path).unwrap().read().unwrap();
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(count_arch(&back, "AECC_PARCEL"), count_arch(&doc, "AECC_PARCEL"));
+        assert_eq!(count_arch(&back, "AECC_PARCEL_SEGMENT"), 1);
+        let ob = object(&back, container).unwrap();
+        assert_eq!(ob.topology().unwrap().edges.len(), 2);
+    }
+
+    #[test]
+    fn drawn_rings_refuse_the_shapes_the_form_does_not_carry() {
+        let v = Vector2::new;
+        let mut doc = drawing();
+        let s = add_site(&mut doc, "Site 1", "").unwrap();
+        // Not a ring.
+        assert!(add_parcel_drawn_rings(&mut doc, s, &[DrawnRing { corners: vec![v(0.0, 0.0), v(100.0, 0.0)], label: v(50.0, 0.0) }], None).is_err());
+        // A ring that crosses itself.
+        assert!(add_parcel_drawn_rings(&mut doc, s, &[DrawnRing { corners: vec![v(0.0, 0.0), v(100.0, 100.0), v(100.0, 0.0), v(0.0, 100.0)], label: v(50.0, 50.0) }], None).is_err());
+        // The site already carries a member: the drawn set is the site's
+        // own topology form, placed on an empty container.
+        add_lot_line(&mut doc, s, &[(v(-20.0, -20.0), 0.0), (v(-10.0, -10.0), 0.0)], false, None).unwrap();
+        assert!(add_parcel_drawn_rings(&mut doc, s, &[DrawnRing { corners: vec![v(0.0, 0.0), v(100.0, 0.0), v(100.0, 50.0), v(0.0, 50.0)], label: v(50.0, 25.0) }], None).is_err());
     }
 
     #[test]

@@ -1988,42 +1988,62 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
         }
     }
     if let Some(f) = find(&fams, "parcel") {
-        for item in f["items"].as_array().unwrap_or(&vec![]) {
-            let s = item["site"].as_str()
-                .and_then(|n| site_handles.get(n).copied())
-                .or_else(|| { let s = site.get_or_insert_with(|| add_site(&mut doc, "SITE", "").unwrap()); Some(*s) });
-            let Some(s) = s else { continue };
-            let vertices: Vec<Vector2> = item["vertices"].as_array().map(|a| a.iter().map(|v| v2(v)).collect()).unwrap_or_default();
-            // Composed build (the manifest carries the file's lot-line
-            // records): the parcel joins its site WITHOUT a second record
-            // for a boundary the set already carries — the edge slot adopts
-            // the matching record when the set carries the ring (56b499ac).
-            // Solo shape (no parcel_segment family): add_parcel keeps the
-            // created-from-object record.
-            //
-            // Packet G wiring (the #725 form, E-2): the composed
-            // survey-set shape — the manifest carries BOTH the file's
-            // parcel-segment records AND a multi-parcel set whose rings
-            // share those boundaries (Assembly-1a: 56 parcels over 102
-            // records) — builds through add_parcel_meeting: the meet form
-            // of the site's split machinery, the rings the plain writer
-            // refuses with "crosses or touches" resolve the way the
-            // application's topology engine resolves them. The single-
-            // parcel composed shape (Align-2/3/4: the parcel boundary IS
-            // the file's one record) keeps the E-1 adoption form
-            // (add_parcel_without_segment, bit-exact on 56b499ac).
-            let parcel_count = f["items"].as_array().map(|a| a.len()).unwrap_or(0);
-            let map_unit = |r: Result<Vec<Handle>, _>| r.map(|_| ());
-            let res = if has_parcel_segments && parcel_count > 1 {
-                map_unit(acadrust::classes::civil::add_parcel_meeting(&mut doc, s, &vertices, None))
-            } else if has_parcel_segments {
-                acadrust::classes::civil::add_parcel_without_segment(&mut doc, s, &vertices, None).map(|_: Handle| ())
-            } else {
-                add_parcel(&mut doc, s, &vertices, None).map(|_: Handle| ())
-            };
-            match res {
-                Ok(_) => {}
-                Err(e) => notes.push(format!("parcel {}: {}", item["name"].as_str().unwrap_or("?"), e)),
+        let items = f["items"].as_array().cloned().unwrap_or_default();
+        // E-2 wiring (the drawn-rings form, packet G's named closing
+        // shape): the composed survey-set shape — the manifest carries
+        // BOTH the file's parcel-segment records AND a multi-parcel set
+        // whose drawn rings overlap as drawn (Assembly-1a: 56 rings, 233
+        // of 1540 pairs overlapping, over 102 records) — places the whole
+        // drawn set per site through add_parcel_drawn_rings: each ring its
+        // own parcel over its own face, the set's records REUSED (adopted
+        // where the extents match), no cell-splitting — the form the
+        // application itself stores. One call per site: the drawn set is
+        // the site's topology form.
+        let multi = has_parcel_segments && items.len() > 1;
+        if multi {
+            let mut by_site: BTreeMap<String, Vec<Json>> = BTreeMap::new();
+            for item in &items {
+                let name = item["site"].as_str().unwrap_or("").to_string();
+                by_site.entry(name).or_default().push(item.clone());
+            }
+            for (name, group) in by_site {
+                let Some(s) = site_handles.get(&name).copied() else {
+                    notes.push(format!("parcel: site {name} missing"));
+                    continue;
+                };
+                let rings: Vec<acadrust::classes::civil::DrawnRing> = group.iter().map(|item| acadrust::classes::civil::DrawnRing {
+                    corners: item["vertices"].as_array().map(|a| a.iter().map(|v| v2(v)).collect()).unwrap_or_default(),
+                    label: item["label"].as_array().and_then(|a| Some(Vector2::new(a.first()?.as_f64()?, a.get(1)?.as_f64()?))).unwrap_or(Vector2::new(0.0, 0.0)),
+                }).collect();
+                if let Err(e) = acadrust::classes::civil::add_parcel_drawn_rings(&mut doc, s, &rings, None) {
+                    notes.push(format!("parcel drawn rings {name}: {e}"));
+                }
+            }
+        }
+        if !multi {
+            for item in &items {
+                let s = item["site"].as_str()
+                    .and_then(|n| site_handles.get(n).copied())
+                    .or_else(|| { let s = site.get_or_insert_with(|| add_site(&mut doc, "SITE", "").unwrap()); Some(*s) });
+                let Some(s) = s else { continue };
+                let vertices: Vec<Vector2> = item["vertices"].as_array().map(|a| a.iter().map(|v| v2(v)).collect()).unwrap_or_default();
+                // Composed single-parcel build (the manifest carries the
+                // file's one lot-line record): the parcel joins its site
+                // WITHOUT a second record for a boundary the set already
+                // carries — the edge slot adopts the matching record when
+                // the set carries the ring (56b499ac). Solo shape (no
+                // parcel_segment family): add_parcel keeps the
+                // created-from-object record. (#725's meet form stays in
+                // the API; the corpus shapes do not route to it.)
+                let res = if has_parcel_segments {
+                    acadrust::classes::civil::add_parcel_without_segment(&mut doc, s, &vertices, None).map(|_: Handle| ())
+                } else {
+                    add_parcel(&mut doc, s, &vertices, None).map(|_: Handle| ())
+                };
+                match res {
+                    Ok(_) => {}
+                    Err(e) => notes.push(format!("parcel {}: {}", item["name"].as_str().unwrap_or("?"), e)),
+                }
             }
         }
     }

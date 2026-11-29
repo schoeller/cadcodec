@@ -1960,6 +1960,21 @@ the ring makes (one for a ring that only touches its neighbours, the cut
 parts plus its own when it crosses them). This is the form for survey
 parcel outlines that share their boundaries with already-placed parcels.
 
+`add_parcel_drawn_rings(doc, site, rings, layer)` places the DRAWN RINGS of
+a composed build — `rings`, each a `DrawnRing` (the ring's corners as drawn
+and the parcel's label point) — as the application stores them for
+assembly-phase files (E-2): each ring its own parcel over its own face,
+the rings overlapping as drawn and NEITHER split into the arrangement's
+cells NOR refused for touching. One call places the whole drawn set on the
+site's empty container (the drawn set is the site's topology form; a
+re-read would cell-split the overlaps). Record reuse rides E-1: a ring
+whose extents rectangle the file's parcel-segment set carries
+(`add_parcel_segment_record`, written first) joins under that record, every
+other ring takes the reserved recordless slot, and the writer never adds a
+segment record of its own. The parcel records are `write_parcel`'s form —
+number in ring order, one face, the label point as given, the graphic
+sketching the ring closed.
+
 ```text
 lot line (AECC_PARCEL_SEGMENT):
 BL 80, BL 0, BL 80, BL 80, BL 0, BL 0x10025F04, 6 bits 010010,
