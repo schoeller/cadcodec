@@ -83,7 +83,19 @@
 ## SHIP
 
 - Example-side change per dispatch → commit + push to origin `parity/packetfix2`
-  (data/code, NO upstream PR): the example wiring + the refreshed
-  corpus/manifests/surface_8.json (now with the text family, gap dropped) + the
-  text-subset manifest corpus/manifests/surface_8_sub_text.json + this runlog copy
-  (packetH data-commit precedent). Suite line + df recorded below when done.
+  (data/code, NO upstream PR). NO src changes, so no upstream PR either way.
+- SUITE: cargo test --features serde,import (sccache, CARGO_PROFILE_TEST_DEBUG=0,
+  CARGO_INCREMENTAL=0): **3548 passed / 0 failed, exit 0** (full log
+  /tmp/opencode/h1_text/suite_h1.log; packetH's data-only baseline on this arm was
+  3452 — the lineage moved, zero failures either way).
+- DISK: post-suite prune (cargo clean; sccache makes the rebuild cheap) →
+  68 GB free at ship (start 68 GB, suite peak dipped to 57 GB — above the 15 GB
+  floor throughout).
+- LINEAGE COMMIT: bad3f193 (parity/packetfix2, pushed; origin ref == HEAD verified):
+  examples/corpus_roundtrip.rs wiring + corpus/manifests/surface_8.json (refreshed,
+  now with the 191-item text family; cross-references the packetH gap log
+  corpus/gap_closure_packetH.json H-1, which this commit closes) +
+  corpus/manifests/surface_8_sub_text.json (the verify-truth subset) + runlog copy
+  corpus/packetfix2_h1_runlog.md.
+- App legs (L2/L3) for the built subset remain PENDING-HOST per dispatch — staged
+  at /tmp/opencode/h1_text/built_sub_text.dwg (attrib -r before any open).
