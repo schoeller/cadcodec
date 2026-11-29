@@ -626,6 +626,8 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     let mut mtexts = Vec::new();
     let mut texts = Vec::new();
     let mut inserts = Vec::new();
+    let mut hatches = Vec::new();
+    let mut tables = Vec::new();
     let mut native_gaps: BTreeMap<String, usize> = BTreeMap::new();
     for e in doc.entities() {
         let owned = match e {
@@ -644,6 +646,8 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
             EntityType::MText(m) => mtexts.push(m),
             EntityType::Text(t) => texts.push(t),
             EntityType::Insert(i) => inserts.push(i.clone()),
+            EntityType::Hatch(h) => hatches.push(h),
+            EntityType::Table(t) => tables.push(t),
             EntityType::Extended(_) => {}
             other => {
                 let key = native_key(other).unwrap_or("AcDbUnknown");
@@ -846,6 +850,99 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
         if skipped > 0 {
             *native_gaps.entry("AcDbBlockReference".to_string()).or_default() += skipped;
         }
+    }
+
+    // Hatches (gap I-4, Quantities-6's 43): the crate's typed write_hatch
+    // round-trips the stored form; the carry is the block_record member
+    // pattern (#703) applied to model space — the full typed field set
+    // through serde, identity handles neutralized on BOTH sides. An
+    // associative hatch's boundary references name fellow model-space
+    // entities: each handle is stored as a {"family", "ordinal"} token
+    // over the native families in their build order (null when the target
+    // is not a carried family), and build restores the fresh handles the
+    // same way (the boundary itself is carried by its family).
+    let ordinals_of_native: Vec<(&str, Vec<u64>)> = vec![
+        ("polyline3d", plines.iter().map(|p| p.common.handle.value()).collect()),
+        ("lwpolyline", lwplines.iter().map(|p| p.common.handle.value()).collect()),
+        ("circle", circles.iter().map(|c| c.common.handle.value()).collect()),
+        ("arc", arcs.iter().map(|a| a.common.handle.value()).collect()),
+        ("line", lines.iter().map(|l| l.common.handle.value()).collect()),
+        ("mtext", mtexts.iter().map(|m| m.common.handle.value()).collect()),
+        ("text", texts.iter().map(|t| t.common.handle.value()).collect()),
+    ];
+    let boundary_token = |h: u64| -> Json {
+        ordinals_of_native
+            .iter()
+            .find_map(|(fam, hs)| hs.iter().position(|v| *v == h).map(|i| serde_json::json!({ "family": fam, "ordinal": i })))
+            .unwrap_or(Json::Null)
+    };
+    if !hatches.is_empty() {
+        let items: Vec<Json> = hatches
+            .iter()
+            .filter_map(|h| {
+                let Ok(mut v) = serde_json::to_value(h) else { return None };
+                neutralize_handles(&mut v);
+                if let Some(paths) = v.get_mut("paths").and_then(|p| p.as_array_mut()) {
+                    for p in paths {
+                        if let Some(bhs) = p.get_mut("boundary_handles").and_then(|b| b.as_array_mut()) {
+                            for b in bhs.iter_mut() {
+                                *b = b.as_u64().map(boundary_token).unwrap_or(Json::Null);
+                            }
+                        }
+                    }
+                }
+                Some(v)
+            })
+            .collect();
+        families.push(serde_json::json!({ "family": "hatch", "count": hatches.len(), "items": items }));
+    }
+
+    // Tables (gap I-4, the sibling AcDbTable carry): the typed write_table
+    // round-trips the stored form, by the same full-field serde carry. The
+    // two drawing-local references the rebuilt table cannot share with the
+    // oracle are neutralized on BOTH sides: the table style (a TABLESTYLE
+    // table entry the pilot bin does not rebuild — the writer emits the
+    // null hard pointer for None) and the content block. The content block
+    // IS carried by the block_record family, so the harvest resolves its
+    // handle to the record's (canonical) NAME and build restores the
+    // rebuilt record's handle through the writer's own block_name lookup.
+    fn neutralize_table_handles(v: &mut Json) {
+        match v {
+            Json::Object(map) => {
+                for (k, val) in map.iter_mut() {
+                    match k.as_str() {
+                        "table_style_handle" | "block_record_handle" | "block_handle" | "text_style_handle"
+                        | "line_type_handle" | "field_handle" | "dwg_unknown_handle" => {
+                            *val = Json::Null;
+                        }
+                        // a Vec, not an Option — the empty list is its null
+                        "field_handles" => {
+                            *val = serde_json::json!([]);
+                        }
+                        _ => neutralize_table_handles(val),
+                    }
+                }
+            }
+            Json::Array(a) => for x in a { neutralize_table_handles(x); },
+            _ => {}
+        }
+    }
+    if !tables.is_empty() {
+        let items: Vec<Json> = tables
+            .iter()
+            .filter_map(|t| {
+                let Ok(mut v) = serde_json::to_value(t) else { return None };
+                neutralize_handles(&mut v);
+                neutralize_table_handles(&mut v);
+                let rec_name = t
+                    .block_record_handle
+                    .and_then(|h| doc.block_records.iter().find(|r| r.handle == h))
+                    .map(|r| canon_name.get(&r.name).cloned().unwrap_or_else(|| r.name.clone()));
+                v.as_object_mut()?.insert("block_record_name".into(), rec_name.map(Json::String).unwrap_or(Json::Null));
+                Some(v)
+            })
+            .collect();
+        families.push(serde_json::json!({ "family": "table", "count": tables.len(), "items": items }));
     }
     for (key, count) in native_gaps {
         gaps.push(gap(&key, count, "no native writer wired into this bin", "uncertain — the crate writes some of these natively; the pilot bin does not"));
@@ -1160,24 +1257,48 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     // container's topology (reader #666; PARTIAL FILL by design — only the
     // records whose site container, topology and edge id all decode return
     // vertices; Grading-3A ships 2 of 14, its second topology section is
-    // unmapped). The bin wires no feature-line writer this round: the
-    // family is decode-only ("write": false; compare_verify skips it).
+    // unmapped). The crate's writer (`add_feature_line_vertices`) exists
+    // and carries NAMED lines bit-exact — wired this round (the I-2
+    // feature-line carry). A record whose name decodes empty cannot be
+    // carried: the writer requires one (the name-slot grammar is the
+    // #688-class gap — Grading-6's line and 12 of Grading-3A's 14) — those
+    // stay in the family with "refused": true, and the family keeps
+    // "write": false only when NO item is writable.
     let flines = all_of(doc, "AECC_FEATURE_LINE");
     if !flines.is_empty() {
+        let site_by_container: BTreeMap<u64, String> = faces.iter().filter(|(_, a)| a.parcel_site().is_none()).filter_map(|(h, a)| {
+            let (name, _) = a.face_name()?;
+            Some((a.typed_handles().get(5).map_or(0, |r| r.0), name))
+        }).collect();
         let mut items = Vec::new();
         let mut undecoded = Vec::new();
         for h in &flines {
             let a = arch_of(doc, *h).unwrap();
             let (name, _desc) = a.feature_line_name().unwrap_or_default();
+            let layer = doc.get_entity(*h).map(|e| match e {
+                EntityType::Extended(x) => x.common.layer.clone(),
+                _ => String::new(),
+            }).unwrap_or_default();
+            let site = a.feature_line_container().and_then(|c| site_by_container.get(&c).cloned()).unwrap_or_default();
             match acadrust::classes::civil::feature_line_vertices(doc, *h) {
-                Some(vs) => items.push(serde_json::json!({
-                    "name": name,
-                    "vertices": vs.iter().map(|v| serde_json::json!([jf(v.point.x), jf(v.point.y), jf(v.point.z), jf(v.bulge), v.elevation_point])).collect::<Vec<_>>(),
-                })),
+                Some(vs) => {
+                    let refused = name.is_empty();
+                    items.push(serde_json::json!({
+                        "name": name,
+                        "site": site,
+                        "layer": layer,
+                        "vertices": vs.iter().map(|v| serde_json::json!([jf(v.point.x), jf(v.point.y), jf(v.point.z), jf(v.bulge), v.elevation_point])).collect::<Vec<_>>(),
+                        "refused": refused,
+                    }));
+                }
                 None => undecoded.push(name),
             }
         }
-        families.push(serde_json::json!({ "family": "feature_line", "count": flines.len(), "write": false, "items": items, "undecoded": undecoded }));
+        let mut fam = serde_json::json!({ "family": "feature_line", "count": flines.len(), "items": items, "undecoded": undecoded });
+        if items.iter().all(|i| i["refused"] == serde_json::json!(true)) {
+            fam["write"] = Json::from(false);
+        }
+        families.push(fam);
     }
 
     // Survey figures: name, site, the traverse-vertex cache the class body
@@ -1573,6 +1694,37 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
         }
     }
 
+    // The parcel/general segment label families (gaps M-1 + I-2, recorded
+    // first-class census-side): the packet-M round's harness-scope pair,
+    // plus the sibling general-segment label — the #688/#724 label-grammar
+    // class. No crate writer exists for any of the three; the records
+    // decode at census only (the generic proxy-form read), so a manifest
+    // family cannot be built for them without a label grammar — the
+    // #688-lineage work this round deliberately does NOT start.
+    for (dxf, missing) in [
+        (
+            "AECC_PARCEL_SEGMENT_LABEL",
+            "writer: no parcel-segment-label grammar in the crate (the #688/#724 label-record class; the record decodes at census only, so no manifest family can carry it)",
+        ),
+        (
+            "AECC_PARCEL_SEGMENT_TABLE",
+            "writer: no parcel-segment-table grammar in the crate (the #688/#724 label-record class; the record decodes at census only, so no manifest family can carry it)",
+        ),
+        (
+            "AECC_GENERAL_SEGMENT_LABEL",
+            "writer: no general-segment-label grammar in the crate (the #688/#724 label-record class; the record decodes at census only, so no manifest family can carry it)",
+        ),
+        (
+            "AECC_GRADING",
+            "writer: the crate's grading writer (add_grading_minimal) is construction-shaped — it builds a grading from a GradingSkeleton the oracle record does not carry, so the record's criteria-dependent form is not a field-carry",
+        ),
+    ] {
+        let n = all_of(doc, dxf).len();
+        if n > 0 {
+            gaps.push(gap(cpp_class_name(dxf).unwrap_or(dxf), n, missing, "uncertain — needs the #688-lineage label grammar (or, for GRADING, a criteria reader) first; NOT this round's scope"));
+        }
+    }
+
     // Network part definitions (doc objects): record what the file holds
     // — the packet-1 pipe/structure wiring names a part definition per
     // pipe/structure, but a drawing's own part-def records have no
@@ -1625,7 +1777,7 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
     };
     for fam in manifest["families"].as_array().cloned().unwrap_or_default() {
         for item in fam["items"].as_array().cloned().unwrap_or_default() {
-            if let Some(layer) = item["layer"].as_str() {
+            if let Some(layer) = item["layer"].as_str().or_else(|| item["common"]["layer"].as_str()) {
                 ensure_layer(&mut doc, layer);
             }
         }
@@ -1806,7 +1958,11 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
         }
     }
 
-    // Native entities first.
+    // Native entities first. Each arm records the fresh handle in build
+    // order: the hatch family's boundary tokens restore their references
+    // over these lists (the same order the analyze-side tokens were cut
+    // on).
+    let mut built_native: BTreeMap<String, Vec<Handle>> = BTreeMap::new();
     for name in ["polyline3d", "lwpolyline", "circle", "arc", "line", "mtext", "text"] {
         if let Some(f) = find(&fams, name) {
             for item in f["items"].as_array().unwrap_or(&vec![]) {
@@ -1823,7 +1979,8 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
                             end_width: 0.0,
                             vertex_id: 0,
                         }).collect();
-                        doc.add_entity(EntityType::LwPolyline(p)).map_err(|e| e.to_string())?;
+                        let h = doc.add_entity(EntityType::LwPolyline(p)).map_err(|e| e.to_string())?;
+                        built_native.entry("lwpolyline".into()).or_default().push(h);
                     }
                     "arc" => {
                         let mut a = Arc::new();
@@ -1832,7 +1989,8 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
                         a.radius = item["radius"].as_f64().unwrap_or(1.0);
                         a.start_angle = item["start_angle"].as_f64().unwrap_or(0.0);
                         a.end_angle = item["end_angle"].as_f64().unwrap_or(0.0);
-                        doc.add_entity(EntityType::Arc(a)).map_err(|e| e.to_string())?;
+                        let h = doc.add_entity(EntityType::Arc(a)).map_err(|e| e.to_string())?;
+                        built_native.entry("arc".into()).or_default().push(h);
                     }
                     "polyline3d" => {
                         let mut p = Polyline3D::new();
@@ -1842,19 +2000,22 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
                         // round-trips it (pinned upstream in #657).
                         p.flags.closed = item["closed"].as_bool().unwrap_or(false);
                         p.vertices = item["vertices"].as_array().unwrap().iter().map(|v| Vertex3DPolyline { handle: Handle::NULL, layer: String::new(), position: v3(v), flags: 0 }).collect();
-                        doc.add_entity(EntityType::Polyline3D(p)).map_err(|e| e.to_string())?;
+                        let h = doc.add_entity(EntityType::Polyline3D(p)).map_err(|e| e.to_string())?;
+                        built_native.entry("polyline3d".into()).or_default().push(h);
                     }
                     "circle" => {
                         let mut c = Circle::new();
                         c.common.layer = item["layer"].as_str().unwrap_or("0").to_string();
                         c.center = v3(&item["center"]);
                         c.radius = item["radius"].as_f64().unwrap_or(1.0);
-                        doc.add_entity(EntityType::Circle(c)).map_err(|e| e.to_string())?;
+                        let h = doc.add_entity(EntityType::Circle(c)).map_err(|e| e.to_string())?;
+                        built_native.entry("circle".into()).or_default().push(h);
                     }
                     "line" => {
                         let mut l = Line { common: Default::default(), start: v3(&item["start"]), end: v3(&item["end"]), thickness: 0.0, normal: Vector3::UNIT_Z };
                         l.common.layer = item["layer"].as_str().unwrap_or("0").to_string();
-                        doc.add_entity(EntityType::Line(l)).map_err(|e| e.to_string())?;
+                        let h = doc.add_entity(EntityType::Line(l)).map_err(|e| e.to_string())?;
+                        built_native.entry("line".into()).or_default().push(h);
                     }
                     "mtext" => {
                         let mut m = MText::new();
@@ -1862,7 +2023,8 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
                         m.value = item["text"].as_str().unwrap_or_default().to_string();
                         m.insertion_point = v3(&item["location"]);
                         m.height = item["height"].as_f64().unwrap_or(1.0);
-                        doc.add_entity(EntityType::MText(Box::new(m))).map_err(|e| e.to_string())?;
+                        let h = doc.add_entity(EntityType::MText(Box::new(m))).map_err(|e| e.to_string())?;
+                        built_native.entry("mtext".into()).or_default().push(h);
                     }
                     "text" => {
                         let mut t = acadrust::entities::Text::new();
@@ -1896,10 +2058,85 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
                         // the writer resolves the handle there (NULL when
                         // absent, which the reader reads back as Standard).
                         ensure_text_style(&mut doc, &t.style);
-                        doc.add_entity(EntityType::Text(t)).map_err(|e| e.to_string())?;
+                        let h = doc.add_entity(EntityType::Text(t)).map_err(|e| e.to_string())?;
+                        built_native.entry("text".into()).or_default().push(h);
                     }
                     _ => {}
                 }
+            }
+        }
+    }
+
+    // Hatches (gap I-4): the typed writer round-trips the stored form; the
+    // boundary tokens ({"family", "ordinal"} over the native families in
+    // build order) restore the FRESH handles of the rebuilt boundaries —
+    // a null token stays the null handle (the oracle-side unresolved
+    // form), never invented.
+    if let Some(f) = find(&fams, "hatch") {
+        let token_handle = |built: &BTreeMap<String, Vec<Handle>>, tok: &Json| -> Handle {
+            let (Some(fam), Some(ord)) = (tok["family"].as_str(), tok["ordinal"].as_u64()) else { return Handle::NULL };
+            built.get(fam).and_then(|hs| hs.get(ord as usize)).copied().unwrap_or(Handle::NULL)
+        };
+        for item in f["items"].as_array().unwrap_or(&vec![]) {
+            let mut item = item.clone();
+            let tokens: Vec<Vec<Json>> = item["paths"].as_array().map(|ps| ps.iter().map(|p| p["boundary_handles"].as_array().cloned().unwrap_or_default()).collect()).unwrap_or_default();
+            if let Some(paths) = item.get_mut("paths").and_then(|p| p.as_array_mut()) {
+                for p in paths {
+                    if let Some(o) = p.as_object_mut() {
+                        o.insert("boundary_handles".into(), serde_json::json!([]));
+                    }
+                }
+            }
+            // The extended data's applications must exist in the APPID
+            // table — the writer drops an EED whose application has no
+            // entry (the block-member path's rule, applied to model
+            // space; Quantities-6's hatches carry a 2-record EED set
+            // whose second application is not otherwise in the drawing).
+            ensure_xdata_apps(&item, &mut ensure_app_id, &mut doc);
+            let Ok(mut h) = serde_json::from_value::<acadrust::entities::Hatch>(item) else {
+                notes.push("hatch: fields not read".into());
+                continue;
+            };
+            for (p, toks) in h.paths.iter_mut().zip(&tokens) {
+                p.boundary_handles = toks.iter().map(|t| token_handle(&built_native, t)).collect();
+            }
+            {
+                h.common.handle = Handle::NULL;
+                h.common.owner_handle = Handle::NULL; // add_entity defaults the owner to model space
+            }
+            if let Err(err) = doc.add_entity(EntityType::Hatch(Box::new(h))) {
+                notes.push(format!("hatch: {err}"));
+            }
+        }
+    }
+
+    // Tables (the I-4 sibling): the typed writer by its stored fields; the
+    // neutralized style/content-block references restore through the
+    // writer's own lookups — the content block by NAME against the
+    // rebuilt block_record family (written first, above), the style as the
+    // null hard pointer the writer emits for None.
+    if let Some(f) = find(&fams, "table") {
+        for item in f["items"].as_array().unwrap_or(&vec![]) {
+            let mut item = item.clone();
+            let rec_name = item["block_record_name"].as_str().map(str::to_string);
+            ensure_xdata_apps(&item, &mut ensure_app_id, &mut doc);
+            let Ok(mut t) = serde_json::from_value::<acadrust::entities::Table>(item) else {
+                notes.push("table: fields not read".into());
+                continue;
+            };
+            if let Some(n) = rec_name {
+                if doc.block_records.contains(&n) {
+                    t.block_name = n;
+                } else {
+                    notes.push(format!("table: block record {n:?} not carried — the content block reference stays null"));
+                }
+            }
+            {
+                t.common.handle = Handle::NULL;
+                t.common.owner_handle = Handle::NULL;
+            }
+            if let Err(err) = doc.add_entity(EntityType::Table(Box::new(t))) {
+                notes.push(format!("table: {err}"));
             }
         }
     }
@@ -2064,6 +2301,45 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
         }
     }
 
+
+    // Feature lines (the I-2 carry): named records rebuild through the
+    // crate's writer onto their site (the join re-derives the container
+    // topology from the rebuilt lines). A record whose name decoded empty
+    // is refused — the writer requires one (the recorded name-slot gap),
+    // never synthesized.
+    if let Some(f) = find(&fams, "feature_line") {
+        if f.get("write") != Some(&Json::from(false)) {
+            for item in f["items"].as_array().unwrap_or(&vec![]) {
+                let name = item["name"].as_str().unwrap_or_default().to_string();
+                if name.is_empty() || item["refused"] == serde_json::json!(true) {
+                    notes.push("feature_line: refused (no name decoded — the writer requires one)".into());
+                    continue;
+                }
+                let Some(site_name) = item["site"].as_str().map(str::to_string) else {
+                    notes.push(format!("feature_line {name}: no site decoded"));
+                    continue;
+                };
+                let Some(site) = site_handles.get(&site_name).copied() else {
+                    notes.push(format!("feature_line {name}: site {site_name} missing"));
+                    continue;
+                };
+                let verts: Vec<acadrust::classes::civil::FeatureLineVertex> = item["vertices"].as_array().cloned().unwrap_or_default().iter().map(|v| acadrust::classes::civil::FeatureLineVertex {
+                    point: Vector3::new(v[0].as_f64().unwrap_or(0.0), v[1].as_f64().unwrap_or(0.0), v[2].as_f64().unwrap_or(0.0)),
+                    bulge: v.get(3).and_then(|b| b.as_f64()).unwrap_or(0.0),
+                    elevation_point: v.get(4).and_then(|e| e.as_bool()).unwrap_or(false),
+                }).collect();
+                if verts.len() < 2 {
+                    notes.push(format!("feature_line {name}: vertices not read"));
+                    continue;
+                }
+                let layer = item["layer"].as_str().filter(|s| !s.is_empty());
+                match acadrust::classes::civil::add_feature_line_vertices(&mut doc, site, &name, &verts, layer) {
+                    Ok(_) => {}
+                    Err(e) => notes.push(format!("feature_line {name}: {e}")),
+                }
+            }
+        }
+    }
 
     let mut surface_handles: Vec<Handle> = Vec::new();
     // D017 verification adaptation (recorded): on the fixed tree the

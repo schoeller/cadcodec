@@ -8,6 +8,7 @@ import json, sys
 FAM2RX = {
     "polyline3d": "AcDb3dPolyline", "lwpolyline": "AcDbPolyline", "circle": "AcDbCircle", "arc": "AcDbArc", "line": "AcDbLine",
     "mtext": "AcDbMText", "tin_surface": "AeccDbSurfaceTin", "parcel": "AeccDbFace", "site": "AeccDbFace",
+    "hatch": "AcDbHatch", "table": "AcDbTable",
     "cogo_point": "AECC_COGO_POINT", "pipe": "AECC_PIPE", "structure": "AECC_STRUCTURE",
     "alignment": "AeccDbAlignment", "profile": "AeccDbVAlignment",
     "assembly": "AeccDbAssembly", "corridor": "AeccDbCorridor",

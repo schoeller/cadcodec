@@ -1,5 +1,5 @@
 {
-  "source": "src/Grading-3A.dwg",
+  "source": "/mnt/c/Program Files/Autodesk/AutoCAD 2027/C3D/Help/Civil Tutorials/Drawings/Grading-3A.dwg",
   "codec_census": {
     "AECC_FEATURE_LINE": 14,
     "AECC_GRADING": 4,
@@ -33491,10 +33491,11 @@
     {
       "family": "feature_line",
       "count": 14,
-      "write": false,
       "items": [
         {
           "name": "ABC 1",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD-FLIN",
           "vertices": [
             [
               3974.8639000002295,
@@ -33517,10 +33518,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": false
         },
         {
           "name": "ABC 2",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD-FLIN",
           "vertices": [
             [
               4462.0156000000425,
@@ -33606,10 +33610,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": false
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               3973.6895051533356,
@@ -33632,10 +33639,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               3974.8639000002295,
@@ -33651,10 +33661,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4462.0156000000425,
@@ -33670,10 +33683,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               3963.961437484715,
@@ -33780,10 +33796,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               3973.6895051533356,
@@ -33799,10 +33818,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4460.841205153149,
@@ -33818,10 +33840,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4459.4269393510185,
@@ -33907,10 +33932,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4462.0156000000425,
@@ -33926,10 +33954,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4903.0560343745165,
@@ -33945,10 +33976,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4458.718425637111,
@@ -34153,10 +34187,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4459.4269393510185,
@@ -34172,10 +34209,13 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         },
         {
           "name": "",
+          "site": "Site 1",
+          "layer": "C-TOPO-GRAD",
           "vertices": [
             [
               4900.4673737254925,
@@ -34191,7 +34231,8 @@
               0.0,
               false
             ]
-          ]
+          ],
+          "refused": true
         }
       ],
       "undecoded": []
@@ -34203,6 +34244,12 @@
       "count": 3,
       "missing": "parameter: the stored triangle list (the points writer retriangulates)",
       "implementable": "uncertain — check whether TinOperation has a faces op"
+    },
+    {
+      "family": "AECC_GRADING",
+      "count": 4,
+      "missing": "writer: the crate's grading writer (add_grading_minimal) is construction-shaped — it builds a grading from a GradingSkeleton the oracle record does not carry, so the record's criteria-dependent form is not a field-carry",
+      "implementable": "uncertain — needs the #688-lineage label grammar (or, for GRADING, a criteria reader) first; NOT this round's scope"
     }
   ]
 }
