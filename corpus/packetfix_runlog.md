@@ -111,6 +111,55 @@ flock self-held; attrib -r verified 'A'-only before every built open)
   carrier and is NOT one of the five dispatched defects — recorded, not
   fixed. The five fixes themselves are all app-exact on their classes.
 
+## I-6 — the rebuilt-alignment null reference (this round, follow-up)
+
+- **REPRODUCE**: the alignment-only carrier (manifest reduced to the
+  `alignment` + `block_record` families) audits **1**; per-alignment
+  single-item carriers: Main Road **0** (refused at build, 0 entities),
+  Side Road **0**, Existing-Road-Northwest **0**, Lot Entrances **0** —
+  **"Existing Road - Southeast" audits 1 with ZERO model-space
+  entities**: its alignment is written but the application erases it on
+  load (codec-side the file carries the AECC_ALIGNMENT at 0x4efb,
+  properly chained into the Model block record; the app census keeps 0).
+- **ROOT CAUSE**: the oracle stores this alignment as a best-fit — ONE
+  fixed line through the fit's endpoint projections (762-byte record;
+  the 2027 CreateBestFitAlignment behavior, test
+  `reads_the_application_best_fit_line_stored_as_a_line`). The analyze
+  arm's PI walk cannot reduce that record, so it fell back to the stroked
+  preview polyline — 747 source vertices — and the writer faithfully
+  rebuilt it as **746 line elements** (a 32.7 KB record). The
+  application's stored record keeps every element id inside a byte: a
+  chain whose ids reach 256 (the 8-bit BS form's ceiling) is a record the
+  application discards — 746 ids erased silently (the audit's single
+  nullOrErasedReference), and a 256-element chain (se_256) left the open
+  itself stuck on the host (HOST_BUSY, modal-blocking the queue;
+  pending-blocked leg, not retried). App-verified ceiling: 128 ids audit
+  clean (se_64/se_128 carriers); the recorded corpus reaches 71
+  (Assembly-1c Main Street); NO recorded application example stores an
+  id above 255 — the 16-bit id form is unrecorded territory (D007).
+- **FIX** (src/classes/civil/create/alignment.rs): the writer refuses a
+  chain whose element ids would leave 1..=255 — refused BEFORE anything
+  is written (early check in `add_alignment_of_kind` so no companion/
+  node child dangles; the funnel check in `write_alignment_of` backs
+  every other caller, same message). "Existing Road - Southeast" now
+  refuses with the honest NOTE (like Main Road's recorded curve-fit
+  refusal) instead of writing a record the application erases.
+  Fixture test
+  `an_element_chain_beyond_the_applications_byte_ids_is_refused`
+  (257 vertices refused; 256 vertices stand and round-trip ids 1..=255).
+- **VERIFY (codec-side)**: rebuilt Quantities-6 — 5 alignments (was 6
+  written/5 app-visible), zero dangling refs (the class-body scan that
+  was already empty on both the built and the oracle), every other
+  family count unchanged (arc 123, line 1032, lwpolyline 322, insert
+  227, pipe 46, structure 51, connector 180, tin 2, parcel 1, block
+  records 202, profiles 2); ownership inserts 227==227. The app-visible
+  census cannot change: the erased record was already invisible to the
+  application, so the refusal trades a silent erase for an honest NOTE.
+- **SUITE**: 3455 passed / 0 failed (baseline 3454 + the fixture test).
+  clippy -D warnings: 619 hits before and after (all pre-existing).
+- [SHIP] PR branch d011/alignment-byte-ids (off upstream/main,
+  file-clean): only the guard + its fixture test.
+
 ## SUITE + SHIP
 
 - [SUITE] parity/packetfix @ be299045: **3454 passed / 0 failed, exit 0**
