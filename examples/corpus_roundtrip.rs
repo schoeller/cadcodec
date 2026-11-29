@@ -2000,10 +2000,26 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
             // the matching record when the set carries the ring (56b499ac).
             // Solo shape (no parcel_segment family): add_parcel keeps the
             // created-from-object record.
-            let res = if has_parcel_segments {
-                acadrust::classes::civil::add_parcel_without_segment(&mut doc, s, &vertices, None)
+            //
+            // Packet G wiring (the #725 form, E-2): the composed
+            // survey-set shape — the manifest carries BOTH the file's
+            // parcel-segment records AND a multi-parcel set whose rings
+            // share those boundaries (Assembly-1a: 56 parcels over 102
+            // records) — builds through add_parcel_meeting: the meet form
+            // of the site's split machinery, the rings the plain writer
+            // refuses with "crosses or touches" resolve the way the
+            // application's topology engine resolves them. The single-
+            // parcel composed shape (Align-2/3/4: the parcel boundary IS
+            // the file's one record) keeps the E-1 adoption form
+            // (add_parcel_without_segment, bit-exact on 56b499ac).
+            let parcel_count = f["items"].as_array().map(|a| a.len()).unwrap_or(0);
+            let map_unit = |r: Result<Vec<Handle>, _>| r.map(|_| ());
+            let res = if has_parcel_segments && parcel_count > 1 {
+                map_unit(acadrust::classes::civil::add_parcel_meeting(&mut doc, s, &vertices, None))
+            } else if has_parcel_segments {
+                acadrust::classes::civil::add_parcel_without_segment(&mut doc, s, &vertices, None).map(|_: Handle| ())
             } else {
-                add_parcel(&mut doc, s, &vertices, None)
+                add_parcel(&mut doc, s, &vertices, None).map(|_: Handle| ())
             };
             match res {
                 Ok(_) => {}
