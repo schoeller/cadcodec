@@ -1,0 +1,64 @@
+{
+  "round": "packetfix",
+  "date": "2026-11-29",
+  "base": "origin/parity/tin-harvest-fix@d011af16",
+  "branch": "parity/packetfix",
+  "commit": "be299045",
+  "fixes": [
+    {
+      "id": "I-3",
+      "finding": "connector NULL pair refs (2 of 182 built connectors, Quantities-6)",
+      "root_cause": "connect_pipe wrote a connector per pipe END (pair=0 for an open end); the oracle holds ONE connector per CONNECTED end (PP33/PP34: 1 own connector each, 180/180 paired overall)",
+      "fix": "src create/network.rs connect_pipe — the open end writes nothing; PR hakanaktt/acadrust#751",
+      "verification": "built CONNECTOR 182->180 == oracle app-census; pipe 46/46 + structure 51/51 BIT-EXACT; no null-pair connector codec-side"
+    },
+    {
+      "id": "K-1",
+      "finding": "the group's LAST sample line refuses 'the station is off the alignment' (SPO SL19, SDB SL91)",
+      "root_cause": "NOT last-ulp drift: the bound compared against a plain CHORD sum; the oracle's last line stands at the alignment's ARC length (SPO AL0 chord 1729.048554433 vs arc 1729.048573328; SL18's recorded station = the arc length exactly)",
+      "fix": "src create/sample_lines.rs — arc-aware length (corridor::alignment_length); PR hakanaktt/acadrust#752",
+      "verification": "SPO sample_line 19/19 + section 38/38 BIT-EXACT (were 18/18-!=); SDB 91/91 + 273/273 BIT-EXACT"
+    },
+    {
+      "id": "K-2",
+      "finding": "sections built for the FIRST surface only (oracle: one section per line x surface, SPO 19x2=38, SDB 91x3=273)",
+      "root_cause": "the example's build looped surface_handles[0]",
+      "fix": "examples/corpus_roundtrip.rs — loop every surface (rides parity/packetfix)",
+      "verification": "section 38/38 and 273/273 BIT-EXACT; app-census AECC_SECTION 38==38 / 273==273"
+    },
+    {
+      "id": "K-3",
+      "finding": "section_view owning-group resolved '' on the SDB form; all 53 views silently skipped",
+      "root_cause": "NOT a name-slot form (the group name 'SLG-1' decodes fine): the VIEW's references never carry the group handle — the view names its SAMPLE LINE (refs[3], kind 5) plus the line's sections; the group-name match resolved ''",
+      "fix": "examples/corpus_roundtrip.rs — the view's group resolves THROUGH its line (analyze, symmetric on the built file); views join their built lines by the oracle line handle (family-level 'lines'); rides parity/packetfix",
+      "verification": "section_view 53/53 BIT-EXACT (was MISSING); app-census AECC_GRAPH_SECTION_VIEW 53==53 + AECC_SECTIONDATABAND_LABELGROUP 53==53"
+    },
+    {
+      "id": "L-1",
+      "finding": "the unnamed-site parcel carrier (Survey-4D): all 33 parcel_segments refuse 'site missing'; site renamed 'SITE'/desc dropped",
+      "root_cause": "add_site refused empty names; the example keyed sites by NAME — the oracle's site[158] is unnamed (name '', desc 'Administrator') and carries all 8 parcels + 33 lot lines",
+      "fix": "src create/site.rs add_site accepts an empty name (PR hakanaktt/acadrust#753) + the example resolves sites by ordinal key SITE{i} (name stays a second key; rides parity/packetfix)",
+      "verification": "site 159/159 BIT-EXACT (unnamed site + desc preserved); parcel_segment 33/33 BIT-EXACT (was 0); app-census AECC_PARCEL_SEGMENT 33==33"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "I-6 (new, recorded)",
+      "finding": "the app audit's nullOrErasedReferences=1 on the built Quantities-6 does NOT stem from the connectors (packetI's attribution was wrong)",
+      "evidence": "isolation builds: no-network build (no pipes/structures/connectors) still audits 1; no-alignment/profile build audits 0; the connector-fixed full build still audits 1. SPO/SDB/Survey-4D builds audit 0.",
+      "localization": "the rebuilt ALIGNMENT records of this carrier (the #735-adjacent curve-fit family: Main Road refused, 6 rebuilt); the exact dangling reference is unidentified — recorded, not fixed in this round"
+    }
+  ],
+  "census_gate": {
+    "Quantities-6": "23/23 EXACT",
+    "Sections-Project-Objects": "22/22 EXACT",
+    "Sections-Data-Band": "21/21 EXACT",
+    "Survey-4D": "8/8 EXACT"
+  },
+  "suite": "3454 passed / 0 failed on parity/packetfix@be299045 (baseline 3452 + 2 new regression tests); PR branches 3446/3447/3449 / 0 failed",
+  "prs": [
+    "https://github.com/hakanaktt/acadrust/pull/751",
+    "https://github.com/hakanaktt/acadrust/pull/752",
+    "https://github.com/hakanaktt/acadrust/pull/753"
+  ]
+}
