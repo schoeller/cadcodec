@@ -1,5 +1,9 @@
 {
-  "source": "/tmp/opencode/packetH_work/Profile-1.dwg",
+  "source": "/tmp/opencode/livegates_work/corpus/Profile-1.dwg",
+  "header_units": {
+    "insertion_units": 6,
+    "measurement": 1
+  },
   "codec_census": {
     "AcDb3dPolyline": 3,
     "AcDbPolyline": 136,
