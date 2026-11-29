@@ -1,0 +1,67 @@
+{
+ "base": "parity/packetH (origin/parity/tin-harvest-fix@d011af16 — the denominator-rule harvest + 16 refreshed manifests; upstream/main still @ d7c71f50 = the slot base; no merges needed, no fix branches pending on this lineage)",
+ "wave": "D017 PACKET H (2026-11-29): the next three UNTESTED-ELIGIBLE corpus files x full 3-layer roundtrip; autonomous packet continuation under the recorded night directive. Untested-eligible set computed = 33 files (62 ELIGIBLE per the wiring round minus 29 tested-eligible reconstructed from TASKS.md + the packet artifacts); only ONE never-tested family NAME exists in the set (AcDbText, Surface-8's alone) — coverage maximized at family-NAME level (Surface-8) and family-STATE level (Survey-4A empty-census/survey-DB state; Profile-1 leanest alignment+label-trio+TIN carrier).",
+ "format": "same shape as gap_closure_packetE/F.json",
+ "suite": "cargo test (sccache, CARGO_PROFILE_TEST_DEBUG=0, CARGO_INCREMENTAL=0, isolated CARGO_TARGET_DIR) on parity/packetH @ d011af16: 3452 passed / 0 failed, exit 0 (full log: /tmp/opencode/packetH_work/suite_packetH_full.log) — EXACTLY the packetF baseline (data-only packet, zero src changes)",
+ "pick_and_reconciliation": "Picks: Surface-8.dwg (novel AcDbText family + 3301-insert at-volume state), Survey-4A.dwg (empty-census Survey-4x state; analyze re-run on the post-#664/#747 lineage per the stale-list rule — census stays EXACTLY empty), Profile-1.dwg (leanest alignment+label-trio+TIN carrier, first fresh-alignment L1 post-#747 type-walk). MID-ROUND RECONCILIATION: the first Surface-8 full build ORPHANED during a session handoff and was killed (the full-build stall REAL); a dispatched successor stood down cleanly (no worktree edits/commits/bridge calls) and left adopted artifacts (Profile-1/Survey-4A L1 analyses + built files + subset manifests) — ALL ADOPTED RESULTS INDEPENDENTLY RE-VERIFIED by this worker (compare_verify re-run + fresh verify legs canonical-JSON-identical) before shipping. Credit: the successor's L1 analyses for Profile-1/Survey-4A.",
+ "files": [
+  {
+   "file": "Profile-1.dwg",
+   "pick_reason": "the leanest alignment carrier: {3dPolyline 3, Polyline 136, Alignment 1, GeomPoint/MinorStation/Station label trio 1+1+1, Tin 1} with NO circles, NO MText, NO graph profile — the trio+alignment+TIN combination in a form no tested file has; first fresh-alignment L1 on the post-#747 type-walk lineage",
+   "L1": "PASS: census gate == eligibility EXACT; polyline3d 3/3 + lwpolyline 136/136 + block_record 40/40 + alignment_label_group 3/3 BIT-EXACT (independently re-verified compare_verify); ownership leaked_members=0 leaked_into_layout=0 (fresh verify leg, canonical-JSON identical to the adopted analysis); only the two recorded residuals: tin derived diff (triangles 45934 vs 46094 = #11) + alignment vertices 2 last-ulp RAW diffs (the recorded pre-existing drift)",
+   "L2": "attrib -r verified ('A' only) BEFORE open; open oracle readOnly (Meters) NO dialog, audit 144/0/0; open built readOnly NO dialog, audit 144/0/0 — ZERO exceptions, nullOrErasedReferences 0 BOTH; close discardChanges:true (discardedChanges:false — never flagged modified)",
+   "L3": "FULL EQUALITY — ALL 7 CLASSES == : {AECC_ALIGNMENT 1, AECC_ALIGNMENT_GEOMPOINT_LABEL_GROUP 1, AECC_ALIGNMENT_MINOR_STATION_LABEL_GROUP 1, AECC_ALIGNMENT_STATION_LABEL_GROUP 1, AECC_TIN_SURFACE 1, LWPOLYLINE 136, POLYLINE 3}; ctx Drawing1 all-0 before==after; units built 'Undefined' vs oracle 'Meters' (D-2 repeats, 5th packet)",
+   "verdict": "PASS at L3 — full census equality; the E-3 fix behavior holds on the lean carrier (MinorStation group MANAGED app-side, no erase)"
+  },
+  {
+   "file": "Survey-4A.dwg",
+   "pick_reason": "the Survey-lineage state never roundtripped: eligibility census EMPTY; analyze re-run on the current lineage per the stale-list rule — model-space census stays EXACTLY empty even post-#664/#747 (no survey figures surface in model space; the survey-DB storage is outside the analyze arm's model-space census; only the count-only block_record family, 35). The EMPTY-CENSUS roundtrip state is itself never-tested — this file closes it",
+   "L1": "FULL PASS: census gate {} == eligibility EXACT; block_record 35/35 BIT-EXACT (independently re-verified); ownership 0/0; gaps: none",
+   "L2": "attrib -r verified BEFORE open; oracle audit 0/0/0 (model space EMPTY, 76 layers, 38 block defs); built audit 0/0/0 (1 layer, 37 block defs — empty-build norm); close discardChanges:true (false)",
+   "L3": "FULL EQUALITY (0==0) — an empty-census file builds, opens CLEAN in C3D 2027, audits clean, census equality holds; units built 'Feet' == oracle 'Feet'; ctx Drawing1 all-0",
+   "verdict": "PASS at L3 — the empty-census roundtrip state verified in-app; NO new survey-DB families surfaced (recorded as an observation, not a gap: the #664 figure decoder is Survey-3-container-scoped and Survey-4x DBs are not model-space entities)"
+  },
+  {
+   "file": "Surface-8.dwg",
+   "pick_reason": "the ONLY untested-eligible carrier of a never-tested family NAME (AcDbText 191) AND the block-insert AT-VOLUME state (3301 model-space inserts + 4k+ block members — the largest insert census ever roundtripped; eligibility: 'WIRING-CLOSED as Labels-1a at volume')",
+   "L1": "CARRIED-STATE PASS via the tin-EXCLUDED subset builds (the wiring-round fallback; the FULL build is INFEASIBLE-BUILD — see gaps H-2): census gate == eligibility EXACT {BlockReference 3301, Circle 1, Polyline 763, Text 191, Tin 1}; subset sub_s1_lwpolyline: built 887,428 B, ownership 0/0, lwpolyline 763/763 BIT-EXACT; subset sub_s2_circle: built 20,907 B, ownership 0/0, circle 1/1 BIT-EXACT; subset sub_s3_blocks_inserts: built 159,400 B, ownership leaked_members=0 leaked_into_layout=0 inserts 3301==3301, insert 3301/3301 + block_record 11/11 BIT-EXACT; AcDbText 191 = NO WRITER (gap H-1, no build leg possible); tin_surface (30,550 pts / 60,030 tris) = INFEASIBLE-BUILD (gap H-2 record)",
+   "L2": "subset L2 legs PENDING-HOST (see bridge_summary): the three tin-excluded subset built files staged to C:\\Temp\\corpus_built\\packetH\\ attrib-verified ('A' only, no R); the host main thread went BLOCKED (HOST_BUSY on every call, job ledger jobs 6-10 all failed-withdrawn, safeToRetry) BEFORE the subset opens — the last successful host op was >1h prior (NOT this session's); per the brief: no retry-spam, no dismissing what this session did not cause; polled get_job_status, finished codec-side, recorded pending-blocked",
+   "L3": "PENDING-HOST for the subset app censuses (expected: sub_s1 {LWPOLYLINE 763}, sub_s2 {CIRCLE 1}, sub_s3 {AECC_BLOCKREFERENCE 3301} == each subset's codec census); the L1/L3 codec verifies above are the carried-state result per the wiring-round precedent",
+   "verdict": "PASS at L1 (carried-state, tin-excluded) — L2/L3 app legs PENDING-HOST (host blocked, not by this session); tin family INFEASIBLE-BUILD; AcDbText unwritten (H-1)"
+  }
+ ],
+ "gaps": [
+  {
+   "id": "H-1",
+   "file": "Surface-8.dwg",
+   "family": "AcDbText (191 entities)",
+   "gap": "READ-side decode exists (the census counts 191 AcDbText exactly and the eligibility table recorded them), but the corpus bin has NO native text writer wired: the analyze gaps list 'no native writer wired into this bin'; the native family build list covers polyline3d/lwpolyline/circle/arc/line/mtext only — single-line TEXT entities have no items family and no build arm",
+   "class": "WRITER",
+   "implementability": "implementable — mechanical: a 'text' family handler mirroring the mtext handler (layer/value/insertion_point/height/style fields already decoded into the census at examples/corpus_roundtrip.rs:59,683-684 shape); ensure_text_style already exists on the build side (line 1712)",
+   "evidence": "corpus/manifests/surface_8.json gaps[] AcDbText count 191; examples/corpus_roundtrip.rs:1792 native family list; AcDbText is the ONLY family name in the 62-file ELIGIBLE set never covered by any tested file (computed over the 33-file tested set + eligibility.json)"
+  },
+  {
+   "id": "H-2",
+   "file": "Surface-8.dwg (record; the wiring-round finding reconfirmed on fresh data)",
+   "family": "tin_surface triangulation writer at 30k+ points (super-linear)",
+   "gap": "INFEASIBLE-BUILD (not a new gap — the SAME recorded wiring-round limitation, re-measured): the full Surface-8 build and the tin-only subset build BOTH grind on the 30,550-point / 60,030-triangle retriangulation (the stored-triangle-list parameter is a known #11-class derived diff everywhere else); the full build was killed at >45 min CPU (this session's own measurement: 32.5 min CPU when last sampled, still running; the orphaned first attempt stalled ~2h), the tin-only subset killed at ~40 min CPU with no output; the wiring round recorded the same verdict ('>35 min CPU, stopped honestly') and shipped the file's families via subset builds — exactly reproduced here",
+   "class": "SIZING",
+   "implementability": "uncertain — the tin points/triangles writer needs an algorithmic look at the 30k-point path (the retriangulation or the stored-triangle serialization is super-linear); every SMALLER tin in the corpus builds in seconds (Profile-1's 23k-pt/46k-tri tin completed inside its full build; Align-7B 10k-pt built in seconds), so the knee is between ~23k and ~30k points",
+   "evidence": "artifact 11-5x_wiring_round (the recorded '>35 min CPU, stopped honestly' + subset verdict); this packet: full build killed >45 min, sub_s4_tin killed ~40 min no-output; sub_s1/s2/s3 (tin-EXCLUDED) all completed and verified BIT-EXACT"
+  }
+ ],
+ "reconfirmed_pre_existing": [
+  "tin #11 rebuild retriangulation (Profile-1: 45934 vs 46094 derived triangles — the recorded signature)",
+  "alignment vertices last-ulp drift (Profile-1: 2 RAW vertex diffs — the recorded D018-1-tolerance class)",
+  "D-2 built units 'Undefined' (Profile-1 leg, 5th packet; NOTE Survey-4A's empty build carried units 'Feet' correctly)",
+  "block counts: built files carry fewer block definitions/layers than the oracle (Profile-1 42 vs 43 defs, 10 vs 141 layers; Survey-4A 37 vs 38) — the create-on-demand build norm, census-irrelevant, unflagged by prior packets"
+ ],
+ "census gates (codec analyze == eligibility.json families)": {
+  "Surface-8.dwg": "{AcDbBlockReference:3301, AcDbCircle:1, AcDbPolyline:763, AcDbText:191, AeccDbSurfaceTin:1} EXACT",
+  "Survey-4A.dwg": "{} EXACT (count-only block_record family 35)",
+  "Profile-1.dwg": "{AcDb3dPolyline:3, AcDbPolyline:136, AeccDbAlignment:1, GeomPoint/MinorStation/Station 1+1+1, AeccDbSurfaceTin:1} EXACT"
+ },
+ "bridge_summary": "port 7900 only; driver takes /tmp/opencode/bridge.lock ITSELF (run BARE); attrib -r + verify before EVERY built-file open (all 'A', no R); oracle + built + subsets open readOnly:true; every close discardChanges:true (all returned discardedChanges:false); ctx Drawing1 all-0 on all before/after probes (Profile-1, Survey-4A legs); d008 log /tmp/opencode/writere2/d008_log_packetH.jsonl; Profile-1 + Survey-4A legs clean end-to-end (~10 s/file, zero dialogs); Surface-8 subset legs PENDING-HOST: HOST_BUSY on every call (jobs 6-10 failed-withdrawn safeToRetry; last successful host op >1h prior, NOT this session) — per the brief: polled get_job_status, no retry-spam, finished codec-side; the subset opens may be re-run by any later worker (files staged + attrib-clean; driver /tmp/opencode/ct/packetH_sub_verify.py)",
+ "disk": "90 GB free at start; 89+ GB at ship (>15 floor)",
+ "artifacts": "manifests surface_8/survey_4a/profile_1 (corpus/manifests/) + this log + runlog copy pushed data-only on parity/packetH; analyses + built files + subset manifests /tmp/opencode/packetH_work/; built + subset files C:\\Temp\\corpus_built\\packetH\\ (attrib -r carried); d008 /tmp/opencode/writere2/d008_log_packetH.jsonl; suite log /tmp/opencode/packetH_work/suite_packetH_full.log"
+}
