@@ -624,6 +624,7 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     let mut arcs = Vec::new();
     let mut lines = Vec::new();
     let mut mtexts = Vec::new();
+    let mut texts = Vec::new();
     let mut inserts = Vec::new();
     let mut native_gaps: BTreeMap<String, usize> = BTreeMap::new();
     for e in doc.entities() {
@@ -641,6 +642,7 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
             EntityType::Arc(a) => arcs.push(a),
             EntityType::Line(l) => lines.push(l),
             EntityType::MText(m) => mtexts.push(m),
+            EntityType::Text(t) => texts.push(t),
             EntityType::Insert(i) => inserts.push(i.clone()),
             EntityType::Extended(_) => {}
             other => {
@@ -681,6 +683,22 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     if !mtexts.is_empty() {
         families.push(serde_json::json!({ "family": "mtext", "count": mtexts.len(), "items": mtexts.iter().map(|m| serde_json::json!({
             "layer": m.common.layer, "text": m.value, "location": j3(m.insertion_point), "height": jf(m.height),
+        })).collect::<Vec<_>>() }));
+    }
+    // Single-line text (packet H gap log H-1): the crate's typed AcDbText
+    // writer (write_text) is wired — harvest every stored-form field the
+    // writer emits so the rebuild round-trips the decode exactly. halign /
+    // valign are the writer's own BS 72/73 codes (Left/Baseline = 0); the
+    // alignment point is stored only when an alignment mode uses it (the
+    // reader's rule — left/baseline decodes to None and the writer emits
+    // the zero flag back for None).
+    if !texts.is_empty() {
+        families.push(serde_json::json!({ "family": "text", "count": texts.len(), "items": texts.iter().map(|t| serde_json::json!({
+            "layer": t.common.layer, "text": t.value, "position": j3(t.insertion_point), "height": jf(t.height),
+            "rotation": jf(t.rotation), "width_factor": jf(t.width_factor), "oblique_angle": jf(t.oblique_angle),
+            "style": t.style, "halign": t.horizontal_alignment as u8, "valign": t.vertical_alignment as u8,
+            "alignment_point": t.alignment_point.map(j3),
+            "normal": j3(t.normal), "thickness": jf(t.thickness), "generation_flags": t.generation_flags,
         })).collect::<Vec<_>>() }));
     }
 
@@ -1789,7 +1807,7 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
     }
 
     // Native entities first.
-    for name in ["polyline3d", "lwpolyline", "circle", "arc", "line", "mtext"] {
+    for name in ["polyline3d", "lwpolyline", "circle", "arc", "line", "mtext", "text"] {
         if let Some(f) = find(&fams, name) {
             for item in f["items"].as_array().unwrap_or(&vec![]) {
                 match name {
@@ -1845,6 +1863,40 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
                         m.insertion_point = v3(&item["location"]);
                         m.height = item["height"].as_f64().unwrap_or(1.0);
                         doc.add_entity(EntityType::MText(Box::new(m))).map_err(|e| e.to_string())?;
+                    }
+                    "text" => {
+                        let mut t = acadrust::entities::Text::new();
+                        t.common.layer = item["layer"].as_str().unwrap_or("0").to_string();
+                        t.value = item["text"].as_str().unwrap_or_default().to_string();
+                        t.insertion_point = v3(&item["position"]);
+                        t.height = item["height"].as_f64().unwrap_or(1.0);
+                        t.rotation = item["rotation"].as_f64().unwrap_or(0.0);
+                        t.width_factor = item["width_factor"].as_f64().unwrap_or(1.0);
+                        t.oblique_angle = item["oblique_angle"].as_f64().unwrap_or(0.0);
+                        t.style = item["style"].as_str().unwrap_or("Standard").to_string();
+                        t.horizontal_alignment = match item["halign"].as_u64().unwrap_or(0) {
+                            1 => acadrust::entities::text::TextHorizontalAlignment::Center,
+                            2 => acadrust::entities::text::TextHorizontalAlignment::Right,
+                            3 => acadrust::entities::text::TextHorizontalAlignment::Aligned,
+                            4 => acadrust::entities::text::TextHorizontalAlignment::Middle,
+                            5 => acadrust::entities::text::TextHorizontalAlignment::Fit,
+                            _ => acadrust::entities::text::TextHorizontalAlignment::Left,
+                        };
+                        t.vertical_alignment = match item["valign"].as_u64().unwrap_or(0) {
+                            1 => acadrust::entities::text::TextVerticalAlignment::Bottom,
+                            2 => acadrust::entities::text::TextVerticalAlignment::Middle,
+                            3 => acadrust::entities::text::TextVerticalAlignment::Top,
+                            _ => acadrust::entities::text::TextVerticalAlignment::Baseline,
+                        };
+                        t.alignment_point = item.get("alignment_point").filter(|p| p.is_array()).map(v3);
+                        t.normal = item.get("normal").and_then(|n| n.as_array()).map(|_| v3(&item["normal"])).unwrap_or(Vector3::UNIT_Z);
+                        t.thickness = item["thickness"].as_f64().unwrap_or(0.0);
+                        t.generation_flags = item["generation_flags"].as_i64().unwrap_or(0) as i16;
+                        // The style the text names must exist in the table —
+                        // the writer resolves the handle there (NULL when
+                        // absent, which the reader reads back as Standard).
+                        ensure_text_style(&mut doc, &t.style);
+                        doc.add_entity(EntityType::Text(t)).map_err(|e| e.to_string())?;
                     }
                     _ => {}
                 }

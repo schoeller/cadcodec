@@ -1,0 +1,5945 @@
+{
+ "source": "Surface-8.dwg text-family subset (H-1: full-build tin leg is the recorded infeasible build; subset per the packetH/wiring-round verification table)",
+ "codec_census": {
+  "AcDbBlockReference": 3301,
+  "AcDbCircle": 1,
+  "AcDbPolyline": 763,
+  "AcDbText": 191,
+  "AeccDbSurfaceTin": 1
+ },
+ "mcp_census": null,
+ "doc_census": {
+  "AcDbBlockReference": 3301,
+  "AcDbCircle": 1,
+  "AcDbHatch": 17,
+  "AcDbLine": 5,
+  "AcDbPolyline": 781,
+  "AcDbText": 191,
+  "AeccDbSurfaceTin": 1
+ },
+ "object_census": {
+  "AECC_ALIGNMENT_DESIGN_CHECK_SET": 2,
+  "AECC_ALIGNMENT_LABEL_SET": 2,
+  "AECC_ALIGNMENT_PARCEL_NODE": 1,
+  "AECC_ALIGNMENT_STYLE": 2,
+  "AECC_APPURTENANCE_STYLE": 2,
+  "AECC_ASSEMBLY_STYLE": 2,
+  "AECC_BRIDGE_PROJECTION_LABEL_SET": 2,
+  "AECC_BRIDGE_PROJECTION_STYLE": 2,
+  "AECC_BUILDING_SITE_STYLE": 2,
+  "AECC_CANT_DIAGRAM_VIEW_STYLE": 2,
+  "AECC_CATCHMENT_STYLE": 2,
+  "AECC_CLASS_FOLDER_NODE": 12,
+  "AECC_CLASS_NODE": 218,
+  "AECC_CONTOURVIEW": 1,
+  "AECC_CORRIDOR_STYLE": 2,
+  "AECC_DISP_REP_ALIGNMENT": 1,
+  "AECC_DISP_REP_ALIGNMENT_CANT_INFO_LABEL": 1,
+  "AECC_DISP_REP_ALIGNMENT_CANT_LABEL_GROUP": 1,
+  "AECC_DISP_REP_ALIGNMENT_CSV": 1,
+  "AECC_DISP_REP_ALIGNMENT_CURVE_LABEL": 1,
+  "AECC_DISP_REP_ALIGNMENT_DESIGNSPEED_LABEL_GROUP": 1,
+  "AECC_DISP_REP_ALIGNMENT_GEOMPT_LABEL_GROUP": 1,
+  "AECC_DISP_REP_ALIGNMENT_INDEXED_PI_LABEL": 1,
+  "AECC_DISP_REP_ALIGNMENT_MINOR_STATION_LABEL_GROUP": 1,
+  "AECC_DISP_REP_ALIGNMENT_PI_LABEL": 1,
+  "AECC_DISP_REP_ALIGNMENT_SPIRAL_LABEL": 1,
+  "AECC_DISP_REP_ALIGNMENT_STAEQU_LABEL_GROUP": 1,
+  "AECC_DISP_REP_ALIGNMENT_STATION_LABEL_GROUP": 1,
+  "AECC_DISP_REP_ALIGNMENT_STATION_OFFSET_LABEL": 1,
+  "AECC_DISP_REP_ALIGNMENT_SUPERELEVATION_LABEL_GROUP": 1,
+  "AECC_DISP_REP_ALIGNMENT_TABLE": 1,
+  "AECC_DISP_REP_ALIGNMENT_TANGENT_LABEL": 1,
+  "AECC_DISP_REP_ALIGNMENT_VERTICAL_GEOMPT_LABELING": 1,
+  "AECC_DISP_REP_APPURTENANCE": 1,
+  "AECC_DISP_REP_APPURTENANCE_CSV": 1,
+  "AECC_DISP_REP_APPURTENANCE_LABELING": 1,
+  "AECC_DISP_REP_APPURTENANCE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_APPURTENANCE_SECTION_LABELING": 1,
+  "AECC_DISP_REP_ASSEMBLY": 1,
+  "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE": 1,
+  "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_PROFILE": 1,
+  "AECC_DISP_REP_AUTO_CORRIDOR_FEATURE_LINE_SECTION": 1,
+  "AECC_DISP_REP_AUTO_FEATURE_LINE": 1,
+  "AECC_DISP_REP_AUTO_FEATURE_LINE_CSV": 1,
+  "AECC_DISP_REP_AUTO_FEATURE_LINE_PROFILE": 1,
+  "AECC_DISP_REP_AUTO_FEATURE_LINE_SECTION": 1,
+  "AECC_DISP_REP_BRIDGE_ABUTMENT": 1,
+  "AECC_DISP_REP_BRIDGE_ABUTMENT_FROFILE": 1,
+  "AECC_DISP_REP_BRIDGE_ABUTMENT_LABELING": 1,
+  "AECC_DISP_REP_BRIDGE_DECK": 1,
+  "AECC_DISP_REP_BRIDGE_DECK_FROFILE": 1,
+  "AECC_DISP_REP_BRIDGE_DECK_LABELING": 1,
+  "AECC_DISP_REP_BRIDGE_FEATURE": 1,
+  "AECC_DISP_REP_BRIDGE_FEATURE_FROFILE": 1,
+  "AECC_DISP_REP_BRIDGE_FOUNDATION": 1,
+  "AECC_DISP_REP_BRIDGE_FOUNDATION_FROFILE": 1,
+  "AECC_DISP_REP_BRIDGE_FOUNDATION_LABELING": 1,
+  "AECC_DISP_REP_BRIDGE_GENERICOBJ": 1,
+  "AECC_DISP_REP_BRIDGE_GENERICOBJ_FROFILE": 1,
+  "AECC_DISP_REP_BRIDGE_GENERICOBJ_LABELING": 1,
+  "AECC_DISP_REP_BRIDGE_GIRDER": 1,
+  "AECC_DISP_REP_BRIDGE_GIRDER_FROFILE": 1,
+  "AECC_DISP_REP_BRIDGE_GIRDER_GROUP_LABELING": 1,
+  "AECC_DISP_REP_BRIDGE_GRIDER_LABELING": 1,
+  "AECC_DISP_REP_BRIDGE_PIER": 1,
+  "AECC_DISP_REP_BRIDGE_PIER_FROFILE": 1,
+  "AECC_DISP_REP_BRIDGE_PIER_LABELING": 1,
+  "AECC_DISP_REP_BUILDINGSITE": 1,
+  "AECC_DISP_REP_BUILDINGUTIL_CONNECTOR": 1,
+  "AECC_DISP_REP_CANT_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_CANT_DIAGRAM_VIEW": 1,
+  "AECC_DISP_REP_CATCHMENT_AREA": 1,
+  "AECC_DISP_REP_CATCHMENT_AREA_LABEL": 1,
+  "AECC_DISP_REP_COGO_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_CORRIDOR": 1,
+  "AECC_DISP_REP_CROSSING_PIPE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_CROSSING_PRESSURE_PIPE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_CSVSTATIONSLIDER": 1,
+  "AECC_DISP_REP_CURVE_TABLE": 1,
+  "AECC_DISP_REP_DISTANCE_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_FACE": 1,
+  "AECC_DISP_REP_FEATURE": 1,
+  "AECC_DISP_REP_FEATURE_LABEL": 1,
+  "AECC_DISP_REP_FEATURE_LINE": 1,
+  "AECC_DISP_REP_FEATURE_LINE_CSV": 1,
+  "AECC_DISP_REP_FEATURE_LINE_PROFILE": 1,
+  "AECC_DISP_REP_FEATURE_LINE_SECTION": 1,
+  "AECC_DISP_REP_FITTING": 1,
+  "AECC_DISP_REP_FITTING_CSV": 1,
+  "AECC_DISP_REP_FITTING_LABELING": 1,
+  "AECC_DISP_REP_FITTING_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_FITTING_SECTION_LABELING": 1,
+  "AECC_DISP_REP_FLOW_SEGMENT_LABEL": 1,
+  "AECC_DISP_REP_GENERAL_SEGMENT_LABEL": 1,
+  "AECC_DISP_REP_GRADING": 1,
+  "AECC_DISP_REP_GRAPH": 1,
+  "AECC_DISP_REP_GRAPHPROFILE_NETWORKPART": 1,
+  "AECC_DISP_REP_GRAPHPROFILE_PRESSUREPART": 1,
+  "AECC_DISP_REP_GRID_SURFACE": 1,
+  "AECC_DISP_REP_GRID_SURFACE_CSV": 1,
+  "AECC_DISP_REP_HORGEOMETRY_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_HYDRO_REGION": 1,
+  "AECC_DISP_REP_INTERFERENCE_CHECK": 1,
+  "AECC_DISP_REP_INTERFERENCE_PART": 1,
+  "AECC_DISP_REP_INTERFERENCE_PART_SECTION": 1,
+  "AECC_DISP_REP_INTERSECTION": 1,
+  "AECC_DISP_REP_INTERSECTION_LOCATION_LABELING": 1,
+  "AECC_DISP_REP_LABELING": 1,
+  "AECC_DISP_REP_LEGEND_TABLE": 1,
+  "AECC_DISP_REP_LINE_BETWEEN_POINTS_LABEL": 1,
+  "AECC_DISP_REP_LINE_TABLE": 1,
+  "AECC_DISP_REP_LOTLINE_CSV": 1,
+  "AECC_DISP_REP_MASSHAULLINE": 1,
+  "AECC_DISP_REP_MASS_HAUL_VIEW": 1,
+  "AECC_DISP_REP_MATCHLINE_LABELING": 1,
+  "AECC_DISP_REP_MATCH_LINE": 1,
+  "AECC_DISP_REP_MATERIAL_SECTION": 1,
+  "AECC_DISP_REP_NETWORK": 1,
+  "AECC_DISP_REP_NOTE_LABEL": 1,
+  "AECC_DISP_REP_OFFSET_ELEV_LABEL": 1,
+  "AECC_DISP_REP_PARCEL_BOUNDARY": 1,
+  "AECC_DISP_REP_PARCEL_FACE_LABEL": 1,
+  "AECC_DISP_REP_PARCEL_SEGMENT": 1,
+  "AECC_DISP_REP_PARCEL_SEGMENT_LABEL": 1,
+  "AECC_DISP_REP_PARCEL_SEGMENT_TABLE": 1,
+  "AECC_DISP_REP_PARCEL_TABLE": 1,
+  "AECC_DISP_REP_PIPE": 1,
+  "AECC_DISP_REP_PIPENETWORK_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_PIPE_CSV": 1,
+  "AECC_DISP_REP_PIPE_LABELING": 1,
+  "AECC_DISP_REP_PIPE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_PIPE_SECTION_LABELING": 1,
+  "AECC_DISP_REP_PIPE_TABLE": 1,
+  "AECC_DISP_REP_POINT_ENT": 1,
+  "AECC_DISP_REP_POINT_GROUP": 1,
+  "AECC_DISP_REP_POINT_TABLE": 1,
+  "AECC_DISP_REP_PRESSURENETWORK_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_PRESSUREPIPENETWORK": 1,
+  "AECC_DISP_REP_PRESSURE_PART_TABLE": 1,
+  "AECC_DISP_REP_PRESSURE_PIPE": 1,
+  "AECC_DISP_REP_PRESSURE_PIPE_CSV": 1,
+  "AECC_DISP_REP_PRESSURE_PIPE_LABELING": 1,
+  "AECC_DISP_REP_PRESSURE_PIPE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_PRESSURE_PIPE_SECTION_LABELING": 1,
+  "AECC_DISP_REP_PROFILE": 1,
+  "AECC_DISP_REP_PROFILEDATA_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_PROFILE_CROSSING": 1,
+  "AECC_DISP_REP_PROFILE_CROSSING_LABEL": 1,
+  "AECC_DISP_REP_PROFILE_PROJECTION": 1,
+  "AECC_DISP_REP_PROFILE_PROJECTION_LABEL": 1,
+  "AECC_DISP_REP_PROFILE_VIEW": 1,
+  "AECC_DISP_REP_PROFILE_VIEW_DEPTH_LABEL": 1,
+  "AECC_DISP_REP_QUANTITY_TAKEOFF_AGGREGATE_EARTHWORK_TABLE": 1,
+  "AECC_DISP_REP_REHAB_NOTE_LABEL": 1,
+  "AECC_DISP_REP_REHAB_WARNING_MARKER": 1,
+  "AECC_DISP_REP_RIGHT_OF_WAY": 1,
+  "AECC_DISP_REP_SAMPLELINE_LABELING": 1,
+  "AECC_DISP_REP_SAMPLE_LINE": 1,
+  "AECC_DISP_REP_SAMPLE_LINE_GROUP": 1,
+  "AECC_DISP_REP_SECTION": 1,
+  "AECC_DISP_REP_SECTIONALDATA_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTIONDATA_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTIONSEGMENT_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTION_CORRIDOR": 1,
+  "AECC_DISP_REP_SECTION_CORRIDOR_POINT_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTION_CROSSING_LABEL": 1,
+  "AECC_DISP_REP_SECTION_GRADEBREAK_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTION_MINOR_OFFSET_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTION_OFFSET_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTION_PIPENETWORK": 1,
+  "AECC_DISP_REP_SECTION_PRESSUREPIPENETWORK": 1,
+  "AECC_DISP_REP_SECTION_PROJECTION": 1,
+  "AECC_DISP_REP_SECTION_PROJECTION_LABEL": 1,
+  "AECC_DISP_REP_SECTION_SEGMENT_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SECTION_VIEW": 1,
+  "AECC_DISP_REP_SECTION_VIEW_DEPTH_LABEL": 1,
+  "AECC_DISP_REP_SECTION_VIEW_QUANTITY_TAKEOFF_TABLE": 1,
+  "AECC_DISP_REP_SHEET": 1,
+  "AECC_DISP_REP_SPANNING_PIPE_LABELING": 1,
+  "AECC_DISP_REP_SPANNING_PIPE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_SPANNING_PRESSURE_PIPE_LABELING": 1,
+  "AECC_DISP_REP_SPANNING_PRESSURE_PIPE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_SPEED_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_STATION_ELEV_LABEL": 1,
+  "AECC_DISP_REP_STRUCTURE": 1,
+  "AECC_DISP_REP_STRUCTURE_CSV": 1,
+  "AECC_DISP_REP_STRUCTURE_LABELING": 1,
+  "AECC_DISP_REP_STRUCTURE_PROFILE_LABELING": 1,
+  "AECC_DISP_REP_STRUCTURE_SECTION_LABELING": 1,
+  "AECC_DISP_REP_SUBASSEMBLY": 1,
+  "AECC_DISP_REP_SUPERELEVATION_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SUPERELEVATION_DIAGRAM_VIEW": 1,
+  "AECC_DISP_REP_SURFACE_CONTOUR_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SURFACE_ELEVATION_LABEL": 1,
+  "AECC_DISP_REP_SURFACE_SLOPE_LABEL": 1,
+  "AECC_DISP_REP_SURVEY_FIGURE_LABEL_GROUP": 1,
+  "AECC_DISP_REP_SVFIGURE": 1,
+  "AECC_DISP_REP_SVFIGURE_CSV": 1,
+  "AECC_DISP_REP_SVFIGURE_PROFILE": 1,
+  "AECC_DISP_REP_SVFIGURE_SECTION": 1,
+  "AECC_DISP_REP_SVFIGURE_SEGMENT_LABEL": 1,
+  "AECC_DISP_REP_SVNETWORK": 1,
+  "AECC_DISP_REP_TANGENT_INTERSECTION_TABLE": 1,
+  "AECC_DISP_REP_TIN_SURFACE": 1,
+  "AECC_DISP_REP_TIN_SURFACE_CSV": 1,
+  "AECC_DISP_REP_VALIGNMENT_CRESTCURVE_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VALIGNMENT_CSV": 1,
+  "AECC_DISP_REP_VALIGNMENT_HAGEOMPT_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VALIGNMENT_LINE_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VALIGNMENT_MINOR_STATION_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VALIGNMENT_PVI_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VALIGNMENT_SAGCURVE_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VALIGNMENT_STATION_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VERTICALGEOMETRY_BAND_LABEL_GROUP": 1,
+  "AECC_DISP_REP_VIEWFRAME_LABELING": 1,
+  "AECC_DISP_REP_VIEW_FRAME": 1,
+  "AECC_EXTRAPOLATE_SURFACE_OP_OBJECT": 1,
+  "AECC_FEATURELINE_STYLE": 5,
+  "AECC_FEATURE_STYLE": 1,
+  "AECC_FITTING_STYLE": 2,
+  "AECC_FORMAT_MANAGER_OBJECT": 18,
+  "AECC_GRADEVIEW": 1,
+  "AECC_GRADING_CRITERIA": 2,
+  "AECC_GRADING_CRITERIA_SET": 2,
+  "AECC_GRADING_GROUP": 1,
+  "AECC_GRADING_STYLE": 2,
+  "AECC_IMPORT_STORM_SEWER_DEFAULTS": 2,
+  "AECC_INTERFERENCE_STYLE": 2,
+  "AECC_INTERSECTION_STYLE": 2,
+  "AECC_LABEL_COLLECTOR_STYLE": 333,
+  "AECC_LABEL_NODE": 1,
+  "AECC_LABEL_RADIAL_LINE_STYLE": 29,
+  "AECC_LABEL_TEXT_ITERATOR_CURVE_OR_SPIRAL_STYLE": 3,
+  "AECC_LABEL_TEXT_ITERATOR_STYLE": 1,
+  "AECC_LABEL_TEXT_STYLE": 226,
+  "AECC_LABEL_VECTOR_ARROW_STYLE": 5,
+  "AECC_LEGEND_TABLE_STYLE": 14,
+  "AECC_MASS_HAUL_LINE_STYLE": 2,
+  "AECC_MASS_HAUL_VIEW_STYLE": 2,
+  "AECC_MATCHLINE_STYLE": 2,
+  "AECC_MATERIAL_STYLE": 2,
+  "AECC_NAME_TEMPLATES_NODE": 1,
+  "AECC_NAME_TEMPLATES_ROOT": 1,
+  "AECC_NETWORK_PART_CATALOG_DEF_NODE": 1,
+  "AECC_NETWORK_PART_FAMILY_ITEM": 28,
+  "AECC_NETWORK_PART_LIST": 1,
+  "AECC_NETWORK_RULE": 13,
+  "AECC_PARCEL_NODE": 1,
+  "AECC_PARCEL_STYLE": 2,
+  "AECC_PART_PROPERTY_MAPPINGS": 1,
+  "AECC_PART_SIZE_FILTER": 28,
+  "AECC_PIPE_RULES": 2,
+  "AECC_PIPE_STYLE": 2,
+  "AECC_POINTCLOUD_STYLE": 2,
+  "AECC_POINTVIEW": 1,
+  "AECC_POINT_STYLE": 2,
+  "AECC_PRESSURE_PART_LIST": 2,
+  "AECC_PRESSURE_PIPE_STYLE": 2,
+  "AECC_PROFILESECTIONENTITY_STYLE": 2,
+  "AECC_PROFILE_DESIGN_CHECK_SET": 2,
+  "AECC_PROFILE_LABEL_SET": 2,
+  "AECC_PROFILE_STYLE": 2,
+  "AECC_PROFILE_VIEW_BAND_STYLE_SET": 2,
+  "AECC_PROFILE_VIEW_CANT_BAND_STYLE": 2,
+  "AECC_PROFILE_VIEW_DATA_BAND_STYLE": 2,
+  "AECC_PROFILE_VIEW_HORIZONTAL_GEOMETRY_BAND_STYLE": 2,
+  "AECC_PROFILE_VIEW_PIPE_NETWORK_BAND_STYLE": 2,
+  "AECC_PROFILE_VIEW_PRESSURE_NETWORK_BAND_STYLE": 2,
+  "AECC_PROFILE_VIEW_SECTIONAL_DATA_BAND_STYLE": 2,
+  "AECC_PROFILE_VIEW_STYLE": 2,
+  "AECC_PROFILE_VIEW_SUPERELEVATION_DIAGRAM_BAND_STYLE": 2,
+  "AECC_PROFILE_VIEW_VERTICAL_GEOMETRY_BAND_STYLE": 2,
+  "AECC_QUANTITY_TAKEOFF_CRITERIA": 2,
+  "AECC_REFERENCED_ITEM_HOST": 7,
+  "AECC_REFERENCED_STYLE_CACHE": 1,
+  "AECC_REFERENCED_STYLE_INFO_HOST": 1,
+  "AECC_REFERENCED_STYLE_INFO_INDEX": 1,
+  "AECC_REFERENCED_TEMPLATE_HOST": 1,
+  "AECC_REFERENCED_TEMPLATE_RECORD_LIST": 1,
+  "AECC_ROADWAYLINK_STYLE": 2,
+  "AECC_ROADWAYMARKER_STYLE": 14,
+  "AECC_ROADWAYSHAPE_STYLE": 2,
+  "AECC_ROADWAY_STYLE_SET": 2,
+  "AECC_ROOT_SETTINGS_NODE": 1,
+  "AECC_SAMPLE_LINE_GROUP_STYLE": 2,
+  "AECC_SAMPLE_LINE_STYLE": 2,
+  "AECC_SECTION_LABEL_SET": 2,
+  "AECC_SECTION_STYLE": 2,
+  "AECC_SECTION_VIEW_BAND_STYLE_SET": 2,
+  "AECC_SECTION_VIEW_DATA_BAND_STYLE": 2,
+  "AECC_SECTION_VIEW_ROAD_SURFACE_BAND_STYLE": 2,
+  "AECC_SECTION_VIEW_STYLE": 2,
+  "AECC_SETTINGS_NODE": 1375,
+  "AECC_SHEET_STYLE": 2,
+  "AECC_SLOPE_PATTERN_STYLE": 2,
+  "AECC_STATION_FORMAT_STYLE": 1,
+  "AECC_STRUCTURE_RULES": 2,
+  "AECC_STUCTURE_STYLE": 2,
+  "AECC_SUPERELEVATION_DIAGRAM_VIEW_STYLE": 2,
+  "AECC_SURFACE_STYLE": 3,
+  "AECC_SVFIGURE_STYLE": 2,
+  "AECC_SVNETWORK_STYLE": 2,
+  "AECC_TABLE_STYLE": 36,
+  "AECC_TAG_MANAGER": 1,
+  "AECC_TREE_NODE": 5,
+  "AECC_USER_DEFINED_ATTRIBUTE_CLASSIFICATION": 218,
+  "AECC_VALIGNMENT_STYLE_EXTENSION": 2,
+  "AECC_VIEW_FRAME_STYLE": 2,
+  "AECS_DISP_PROPS_MEMBER": 2,
+  "AECS_DISP_PROPS_MEMBER_LOGICAL": 1,
+  "AECS_DISP_PROPS_MEMBER_PLAN": 2,
+  "AECS_DISP_PROPS_MEMBER_PLAN_SKETCH": 1,
+  "AECS_DISP_PROPS_MEMBER_PROJECTED": 2,
+  "AECS_DISP_REP_MEMBER_ELEVATION_DESIGN": 1,
+  "AECS_DISP_REP_MEMBER_ELEVATION_DETAIL": 1,
+  "AECS_DISP_REP_MEMBER_LOGICAL": 1,
+  "AECS_DISP_REP_MEMBER_MODEL_DESIGN": 1,
+  "AECS_DISP_REP_MEMBER_MODEL_DETAIL": 1,
+  "AECS_DISP_REP_MEMBER_PLAN_DESIGN": 1,
+  "AECS_DISP_REP_MEMBER_PLAN_DETAIL": 1,
+  "AECS_DISP_REP_MEMBER_PLAN_SKETCH": 1,
+  "AEC_AECDBDISPREPBDGELEVLINEPLAN100": 1,
+  "AEC_AECDBDISPREPBDGELEVLINEPLAN50": 1,
+  "AEC_AECDBDISPREPBDGSECTIONLINEPLAN100": 1,
+  "AEC_AECDBDISPREPBDGSECTIONLINEPLAN50": 1,
+  "AEC_AECDBDISPREPCEILINGGRIDPLAN100": 1,
+  "AEC_AECDBDISPREPCEILINGGRIDPLAN50": 1,
+  "AEC_AECDBDISPREPCOLUMNGRIDPLAN100": 1,
+  "AEC_AECDBDISPREPCOLUMNGRIDPLAN50": 1,
+  "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN100": 1,
+  "AEC_AECDBDISPREPCURTAINWALLLAYOUTPLAN50": 1,
+  "AEC_AECDBDISPREPCURTAINWALLUNITPLAN100": 1,
+  "AEC_AECDBDISPREPCURTAINWALLUNITPLAN50": 1,
+  "AEC_AECDBDISPREPMVBLOCKREFPLAN100": 1,
+  "AEC_AECDBDISPREPMVBLOCKREFPLAN50": 1,
+  "AEC_AECDBDISPREPROOFPLAN100": 1,
+  "AEC_AECDBDISPREPROOFPLAN50": 1,
+  "AEC_AECDBDISPREPROOFSLABPLAN100": 1,
+  "AEC_AECDBDISPREPROOFSLABPLAN50": 1,
+  "AEC_AECDBDISPREPSLABPLAN100": 1,
+  "AEC_AECDBDISPREPSLABPLAN50": 1,
+  "AEC_AECDBDISPREPSPACEPLAN100": 1,
+  "AEC_AECDBDISPREPSPACEPLAN50": 1,
+  "AEC_AECDBDISPREPWALLPLAN100": 1,
+  "AEC_AECDBDISPREPWALLPLAN50": 1,
+  "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN100": 1,
+  "AEC_AECDBDISPREPWINDOWASSEMBLYPLAN50": 1,
+  "AEC_AECDBDISPREPZONE100": 1,
+  "AEC_AECDBDISPREPZONE50": 1,
+  "AEC_CVSECTIONVIEW": 1,
+  "AEC_DB_DISP_REP_DIM_GROUP_PLAN": 1,
+  "AEC_DB_DISP_REP_DIM_GROUP_PLAN100": 1,
+  "AEC_DB_DISP_REP_DIM_GROUP_PLAN50": 1,
+  "AEC_DISPREPAECDBDISPREPMASSELEMPLAN100": 1,
+  "AEC_DISPREPAECDBDISPREPMASSELEMPLAN50": 1,
+  "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN100": 1,
+  "AEC_DISPREPAECDBDISPREPMASSGROUPPLAN50": 1,
+  "AEC_DISPREPAECDBDISPREPOPENINGPLAN100": 1,
+  "AEC_DISPREPAECDBDISPREPOPENINGPLAN50": 1,
+  "AEC_DISPREPAECDBDISPREPOPENINGPLANREFLECTED": 1,
+  "AEC_DISPREPAECDBDISPREPOPENINGSILLPLAN": 1,
+  "AEC_DISPROPSMASSELEMPLANCOMMON": 2,
+  "AEC_DISPROPSMASSGROUPPLANCOMMON": 2,
+  "AEC_DISPROPSOPENINGPLANCOMMON": 1,
+  "AEC_DISPROPSOPENINGPLANCOMMONHATCHED": 2,
+  "AEC_DISPROPSOPENINGSILLPLAN": 1,
+  "AEC_DISP_PROPS_2D_SECTION": 1,
+  "AEC_DISP_PROPS_CLIP_VOLUME": 12,
+  "AEC_DISP_PROPS_CLIP_VOLUME_RESULT": 2,
+  "AEC_DISP_PROPS_DIM": 3,
+  "AEC_DISP_PROPS_DISPLAYTHEME": 1,
+  "AEC_DISP_PROPS_DOOR": 4,
+  "AEC_DISP_PROPS_DOOR_NOMINAL": 1,
+  "AEC_DISP_PROPS_DOOR_PLAN_100": 1,
+  "AEC_DISP_PROPS_DOOR_PLAN_50": 1,
+  "AEC_DISP_PROPS_DOOR_THRESHOLD_PLAN": 1,
+  "AEC_DISP_PROPS_DOOR_THRESHOLD_SYMBOL_PLAN": 1,
+  "AEC_DISP_PROPS_EDITINPLACEPROFILE_MODEL": 1,
+  "AEC_DISP_PROPS_ENT": 7,
+  "AEC_DISP_PROPS_ENT_REF": 1,
+  "AEC_DISP_PROPS_GRID_ASSEMBLY_MODEL": 3,
+  "AEC_DISP_PROPS_GRID_ASSEMBLY_PLAN": 9,
+  "AEC_DISP_PROPS_LAYOUT_CURVE": 1,
+  "AEC_DISP_PROPS_LAYOUT_GRID2D": 11,
+  "AEC_DISP_PROPS_LAYOUT_GRID3D": 1,
+  "AEC_DISP_PROPS_MASKBLOCK": 2,
+  "AEC_DISP_PROPS_MASS_ELEM_MODEL": 3,
+  "AEC_DISP_PROPS_MASS_GROUP": 3,
+  "AEC_DISP_PROPS_MATERIAL": 1,
+  "AEC_DISP_PROPS_OPENING": 2,
+  "AEC_DISP_PROPS_POLYGON_MODEL": 1,
+  "AEC_DISP_PROPS_POLYGON_TRUECOLOUR": 1,
+  "AEC_DISP_PROPS_RAILING_MODEL": 1,
+  "AEC_DISP_PROPS_RAILING_PLAN": 1,
+  "AEC_DISP_PROPS_ROOF": 5,
+  "AEC_DISP_PROPS_ROOFSLAB": 1,
+  "AEC_DISP_PROPS_ROOFSLAB_PLAN": 3,
+  "AEC_DISP_PROPS_SCHEDULE_TABLE": 1,
+  "AEC_DISP_PROPS_SLAB": 1,
+  "AEC_DISP_PROPS_SLAB_PLAN": 3,
+  "AEC_DISP_PROPS_SLICE": 1,
+  "AEC_DISP_PROPS_SPACE_DECOMPOSED": 1,
+  "AEC_DISP_PROPS_SPACE_MODEL": 1,
+  "AEC_DISP_PROPS_SPACE_PLAN": 4,
+  "AEC_DISP_PROPS_STAIR_MODEL": 1,
+  "AEC_DISP_PROPS_STAIR_PLAN": 2,
+  "AEC_DISP_PROPS_STAIR_PLAN_OVERLAPPING": 1,
+  "AEC_DISP_PROPS_WALL_GRAPH": 1,
+  "AEC_DISP_PROPS_WALL_MODEL": 1,
+  "AEC_DISP_PROPS_WALL_PLAN": 4,
+  "AEC_DISP_PROPS_WALL_SCHEM": 1,
+  "AEC_DISP_PROPS_WINDOW": 4,
+  "AEC_DISP_PROPS_WINDOW_ASSEMBLY_SILL_PLAN": 1,
+  "AEC_DISP_PROPS_WINDOW_NOMINAL": 1,
+  "AEC_DISP_PROPS_WINDOW_PLAN_100": 1,
+  "AEC_DISP_PROPS_WINDOW_PLAN_50": 1,
+  "AEC_DISP_PROPS_WINDOW_SILL_PLAN": 1,
+  "AEC_DISP_PROPS_ZONE": 3,
+  "AEC_DISP_REP_2D_SECTION": 1,
+  "AEC_DISP_REP_ANCHOR": 1,
+  "AEC_DISP_REP_ANCHOR_BUB_TO_GRID": 1,
+  "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_MODEL": 1,
+  "AEC_DISP_REP_ANCHOR_BUB_TO_GRID_RCP": 1,
+  "AEC_DISP_REP_ANCHOR_ENT_TO_NODE": 1,
+  "AEC_DISP_REP_ANCHOR_EXT_TAG_TO_ENT": 1,
+  "AEC_DISP_REP_ANCHOR_TAG_TO_ENT": 1,
+  "AEC_DISP_REP_BDG_ELEVLINE_MODEL": 1,
+  "AEC_DISP_REP_BDG_ELEVLINE_RCP": 1,
+  "AEC_DISP_REP_BDG_SECTIONLINE_MODEL": 1,
+  "AEC_DISP_REP_BDG_SECTIONLINE_PLAN": 2,
+  "AEC_DISP_REP_BDG_SECTIONLINE_RCP": 1,
+  "AEC_DISP_REP_BDG_SECTION_MODEL": 1,
+  "AEC_DISP_REP_BDG_SECTION_SUBDIV": 1,
+  "AEC_DISP_REP_CEILING_GRID": 1,
+  "AEC_DISP_REP_CEILING_GRID_MODEL": 1,
+  "AEC_DISP_REP_CEILING_GRID_RCP": 1,
+  "AEC_DISP_REP_CLIP_VOLUME_MODEL": 1,
+  "AEC_DISP_REP_CLIP_VOLUME_PLAN": 1,
+  "AEC_DISP_REP_CLIP_VOLUME_RESULT": 1,
+  "AEC_DISP_REP_CLIP_VOLUME_RESULT_SUBDIV": 1,
+  "AEC_DISP_REP_COLUMN_GRID": 1,
+  "AEC_DISP_REP_COLUMN_GRID_MODEL": 1,
+  "AEC_DISP_REP_COLUMN_GRID_RCP": 1,
+  "AEC_DISP_REP_COL_BLOCK": 1,
+  "AEC_DISP_REP_COL_CIRCARC2D": 1,
+  "AEC_DISP_REP_COL_CONCOINCIDENT": 1,
+  "AEC_DISP_REP_COL_CONCONCENTRIC": 1,
+  "AEC_DISP_REP_COL_CONEQUALDISTANCE": 1,
+  "AEC_DISP_REP_COL_CONMIDPOINT": 1,
+  "AEC_DISP_REP_COL_CONNECTOR": 1,
+  "AEC_DISP_REP_COL_CONNORMAL": 1,
+  "AEC_DISP_REP_COL_CONPARALLEL": 1,
+  "AEC_DISP_REP_COL_CONPERPENDICULAR": 1,
+  "AEC_DISP_REP_COL_CONSYMMETRIC": 1,
+  "AEC_DISP_REP_COL_CONTANGENT": 1,
+  "AEC_DISP_REP_COL_DIMANGLE": 1,
+  "AEC_DISP_REP_COL_DIMDIAMETER": 1,
+  "AEC_DISP_REP_COL_DIMDISTANCE": 1,
+  "AEC_DISP_REP_COL_DIMLENGTH": 1,
+  "AEC_DISP_REP_COL_DIMMAJORRADIUS": 1,
+  "AEC_DISP_REP_COL_DIMMINORRADIUS": 1,
+  "AEC_DISP_REP_COL_ELLIPARC2D": 1,
+  "AEC_DISP_REP_COL_LAYOUTDATA": 1,
+  "AEC_DISP_REP_COL_LINE2D": 1,
+  "AEC_DISP_REP_COL_MODIFIER_ADD": 1,
+  "AEC_DISP_REP_COL_MODIFIER_CUTPLANE": 1,
+  "AEC_DISP_REP_COL_MODIFIER_EXTRUSION": 1,
+  "AEC_DISP_REP_COL_MODIFIER_GROUP": 1,
+  "AEC_DISP_REP_COL_MODIFIER_PATH": 1,
+  "AEC_DISP_REP_COL_MODIFIER_SUBTRACT": 1,
+  "AEC_DISP_REP_COL_MODIFIER_TRANSITION": 1,
+  "AEC_DISP_REP_COL_POINT2D": 1,
+  "AEC_DISP_REP_COL_PROFILE": 1,
+  "AEC_DISP_REP_COL_WORKPLANE": 1,
+  "AEC_DISP_REP_COL_WORKPLANE_REF": 1,
+  "AEC_DISP_REP_CONFIG": 1,
+  "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_MODEL": 1,
+  "AEC_DISP_REP_CURTAIN_WALL_LAYOUT_PLAN": 1,
+  "AEC_DISP_REP_CURTAIN_WALL_UNIT_MODEL": 1,
+  "AEC_DISP_REP_CURTAIN_WALL_UNIT_PLAN": 1,
+  "AEC_DISP_REP_DCM_DIMRADIUS": 1,
+  "AEC_DISP_REP_DISPLAYTHEME": 1,
+  "AEC_DISP_REP_DOOR_ELEV": 1,
+  "AEC_DISP_REP_DOOR_MODEL": 1,
+  "AEC_DISP_REP_DOOR_NOMINAL": 1,
+  "AEC_DISP_REP_DOOR_PLAN": 1,
+  "AEC_DISP_REP_DOOR_PLAN_50": 1,
+  "AEC_DISP_REP_DOOR_PLAN_HEKTO": 1,
+  "AEC_DISP_REP_DOOR_RCP": 1,
+  "AEC_DISP_REP_DOOR_THRESHOLD_PLAN": 1,
+  "AEC_DISP_REP_DOOR_THRESHOLD_SYMBOL_PLAN": 1,
+  "AEC_DISP_REP_EDITINPLACEPROFILE": 1,
+  "AEC_DISP_REP_ENT_REF": 1,
+  "AEC_DISP_REP_LAYOUT_CURVE": 1,
+  "AEC_DISP_REP_LAYOUT_GRID2D": 1,
+  "AEC_DISP_REP_LAYOUT_GRID3D": 1,
+  "AEC_DISP_REP_MASKBLOCK_REF": 1,
+  "AEC_DISP_REP_MASKBLOCK_REF_RCP": 1,
+  "AEC_DISP_REP_MASS_ELEM_MODEL": 1,
+  "AEC_DISP_REP_MASS_ELEM_RCP": 1,
+  "AEC_DISP_REP_MASS_ELEM_SCHEM": 1,
+  "AEC_DISP_REP_MASS_GROUP_MODEL": 1,
+  "AEC_DISP_REP_MASS_GROUP_PLAN": 1,
+  "AEC_DISP_REP_MASS_GROUP_RCP": 1,
+  "AEC_DISP_REP_MATERIAL": 1,
+  "AEC_DISP_REP_MVBLOCK_REF": 1,
+  "AEC_DISP_REP_MVBLOCK_REF_MODEL": 1,
+  "AEC_DISP_REP_MVBLOCK_REF_RCP": 1,
+  "AEC_DISP_REP_OPENING": 1,
+  "AEC_DISP_REP_OPENING_MODEL": 1,
+  "AEC_DISP_REP_POLYGON_MODEL": 1,
+  "AEC_DISP_REP_POLYGON_TRUECOLOUR": 1,
+  "AEC_DISP_REP_RAILING_MODEL": 1,
+  "AEC_DISP_REP_RAILING_PLAN": 1,
+  "AEC_DISP_REP_RAILING_PLAN_100": 1,
+  "AEC_DISP_REP_RAILING_PLAN_50": 1,
+  "AEC_DISP_REP_ROOFSLAB_MODEL": 1,
+  "AEC_DISP_REP_ROOFSLAB_PLAN": 1,
+  "AEC_DISP_REP_ROOF_MODEL": 1,
+  "AEC_DISP_REP_ROOF_PLAN": 1,
+  "AEC_DISP_REP_ROOF_RCP": 1,
+  "AEC_DISP_REP_SCHEDULE_TABLE": 1,
+  "AEC_DISP_REP_SET": 8,
+  "AEC_DISP_REP_SLAB_MODEL": 1,
+  "AEC_DISP_REP_SLAB_PLAN": 1,
+  "AEC_DISP_REP_SLICE": 1,
+  "AEC_DISP_REP_SPACE_DECOMPOSED": 1,
+  "AEC_DISP_REP_SPACE_MODEL": 1,
+  "AEC_DISP_REP_SPACE_PLAN": 1,
+  "AEC_DISP_REP_SPACE_RCP": 1,
+  "AEC_DISP_REP_SPACE_VOLUME": 1,
+  "AEC_DISP_REP_STAIR_MODEL": 1,
+  "AEC_DISP_REP_STAIR_PLAN": 1,
+  "AEC_DISP_REP_STAIR_PLAN_100": 1,
+  "AEC_DISP_REP_STAIR_PLAN_50": 1,
+  "AEC_DISP_REP_STAIR_PLAN_OVERLAPPING": 1,
+  "AEC_DISP_REP_STAIR_RCP": 1,
+  "AEC_DISP_REP_WALL_GRAPH": 1,
+  "AEC_DISP_REP_WALL_MODEL": 1,
+  "AEC_DISP_REP_WALL_PLAN": 1,
+  "AEC_DISP_REP_WALL_RCP": 1,
+  "AEC_DISP_REP_WALL_SCHEM": 1,
+  "AEC_DISP_REP_WINDOWASSEMBLY_SILL_PLAN": 1,
+  "AEC_DISP_REP_WINDOW_ASSEMBLY_MODEL": 1,
+  "AEC_DISP_REP_WINDOW_ASSEMBLY_PLAN": 1,
+  "AEC_DISP_REP_WINDOW_ELEV": 1,
+  "AEC_DISP_REP_WINDOW_MODEL": 1,
+  "AEC_DISP_REP_WINDOW_NOMINAL": 1,
+  "AEC_DISP_REP_WINDOW_PLAN": 1,
+  "AEC_DISP_REP_WINDOW_PLAN_100": 1,
+  "AEC_DISP_REP_WINDOW_PLAN_50": 1,
+  "AEC_DISP_REP_WINDOW_RCP": 1,
+  "AEC_DISP_REP_WINDOW_SILL_PLAN": 1,
+  "AEC_DISP_REP_ZONE": 1,
+  "AEC_DISP_ROPS_RAILING_PLAN_100": 1,
+  "AEC_DISP_ROPS_RAILING_PLAN_50": 1,
+  "AEC_DISP_ROPS_STAIR_PLAN_100": 1,
+  "AEC_DISP_ROPS_STAIR_PLAN_50": 1,
+  "AEC_VARS_DWG_SETUP": 1
+ },
+ "families": [
+  {
+   "family": "text",
+   "count": 191,
+   "items": [
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "608.1",
+     "position": [
+      978335.5631288616,
+      178353.80201432554,
+      608.12
+     ],
+     "height": 5.0,
+     "rotation": 5.7348291038224325e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978344.4916859529,
+      178356.30206552934,
+      608.12
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "608.9",
+     "position": [
+      978338.5190976821,
+      178515.20098224975,
+      608.94
+     ],
+     "height": 5.0,
+     "rotation": 5.7348486349730305e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978348.4000357258,
+      178517.7010389155,
+      608.94
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "609.3",
+     "position": [
+      978338.3986837793,
+      178648.46009671007,
+      609.27
+     ],
+     "height": 5.0,
+     "rotation": 5.73486111349884e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978348.398669442,
+      178650.96015405864,
+      609.27
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "610.4",
+     "position": [
+      978337.9739065061,
+      178835.6488466775,
+      610.41
+     ],
+     "height": 5.0,
+     "rotation": 5.734878718040165e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978347.6167493116,
+      178838.1489019781,
+      610.41
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "608.4",
+     "position": [
+      978340.6142498846,
+      179174.07663182975,
+      608.41
+     ],
+     "height": 5.0,
+     "rotation": 5.7349136885951775e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978350.7332831663,
+      179176.5766898616,
+      608.41
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "606.4",
+     "position": [
+      978353.1229024766,
+      179306.94589280966,
+      606.37
+     ],
+     "height": 5.0,
+     "rotation": 5.73494409832781e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978363.2419357582,
+      179309.4459508418,
+      606.37
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "603.8",
+     "position": [
+      978379.0294166325,
+      179557.05452776002,
+      603.83
+     ],
+     "height": 5.0,
+     "rotation": 5.735004568751721e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978389.0294022949,
+      179559.55458511005,
+      603.83
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "601.5",
+     "position": [
+      978303.6955246766,
+      179556.273664989,
+      601.51
+     ],
+     "height": 5.0,
+     "rotation": 5.734896774509121e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978313.219319863,
+      179558.77371960704,
+      601.51
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "613.3",
+     "position": [
+      978270.08968814,
+      179146.33600233987,
+      613.29
+     ],
+     "height": 5.0,
+     "rotation": 5.73480953944765e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978279.6134833266,
+      179148.83605695708,
+      613.29
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "612.1",
+     "position": [
+      978268.0330645697,
+      178956.0172365634,
+      612.08
+     ],
+     "height": 5.0,
+     "rotation": 5.73478843537814e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978276.4854311849,
+      178958.51728503598,
+      612.08
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "627.8",
+     "position": [
+      978221.1573597374,
+      178764.13798082178,
+      627.83
+     ],
+     "height": 5.0,
+     "rotation": 5.734702999531453e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978231.1573454005,
+      178766.63803816878,
+      627.83
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "636.0",
+     "position": [
+      978217.2506375078,
+      178444.07006070713,
+      636.04
+     ],
+     "height": 5.0,
+     "rotation": 5.734668051300556e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978227.250623171,
+      178446.5701180538,
+      636.04
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "567.6",
+     "position": [
+      978717.5908232816,
+      178390.1461720115,
+      567.59
+     ],
+     "height": 5.0,
+     "rotation": 5.735380501013625e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978727.471761324,
+      178392.64622868248,
+      567.59
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "566.2",
+     "position": [
+      978672.9207464763,
+      178485.50502544057,
+      566.24
+     ],
+     "height": 5.0,
+     "rotation": 5.735325509321955e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978682.9207321379,
+      178488.0050827938,
+      566.24
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "567.3",
+     "position": [
+      978758.8996301728,
+      178604.30522470898,
+      567.31
+     ],
+     "height": 5.0,
+     "rotation": 5.735460123100774e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978768.899615834,
+      178606.80528206355,
+      567.31
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "572.6",
+     "position": [
+      978632.3983528999,
+      178621.50365524573,
+      572.56
+     ],
+     "height": 5.0,
+     "rotation": 5.735279940178121e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978642.2792909426,
+      178624.00371191572,
+      572.56
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "571.4",
+     "position": [
+      978683.4354907775,
+      178720.76358110763,
+      571.42
+     ],
+     "height": 5.0,
+     "rotation": 5.735363404501994e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978693.0783335818,
+      178723.26363641288,
+      571.42
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "577.7",
+     "position": [
+      978638.5271382435,
+      178833.70231642376,
+      577.72
+     ],
+     "height": 5.0,
+     "rotation": 5.735308848373647e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978648.5271239051,
+      178836.20237377682,
+      577.72
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "578.5",
+     "position": [
+      978794.0676498514,
+      178801.6543173947,
+      578.46
+     ],
+     "height": 5.0,
+     "rotation": 5.735529190315537e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978804.0676355124,
+      178804.15437474998,
+      578.46
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "578.0",
+     "position": [
+      978851.1185096147,
+      178724.27548760734,
+      578.04
+     ],
+     "height": 5.0,
+     "rotation": 5.735604425822074e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978861.1184952756,
+      178726.77554496337,
+      578.04
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "582.9",
+     "position": [
+      978587.0550998814,
+      178933.74105932942,
+      582.86
+     ],
+     "height": 5.0,
+     "rotation": 5.735244156633056e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978596.9360379241,
+      178936.24111599906,
+      582.86
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "587.5",
+     "position": [
+      978707.3055616928,
+      178995.49203169195,
+      587.47
+     ],
+     "height": 5.0,
+     "rotation": 5.735422826533673e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978717.3055473542,
+      178997.99208904614,
+      587.47
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "581.7",
+     "position": [
+      978933.6641002491,
+      178792.27598176978,
+      581.66
+     ],
+     "height": 5.0,
+     "rotation": 5.7357292779523685e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978943.1878954334,
+      178794.77603639575,
+      581.66
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "590.9",
+     "position": [
+      978768.3840608546,
+      179056.06233031463,
+      590.93
+     ],
+     "height": 5.0,
+     "rotation": 5.735516671853632e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978778.2649988966,
+      179058.56238698697,
+      590.93
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "591.9",
+     "position": [
+      978697.7399829945,
+      179074.04139620092,
+      591.85
+     ],
+     "height": 5.0,
+     "rotation": 5.735416814667894e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978707.1447305606,
+      179076.5414501411,
+      591.85
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "592.5",
+     "position": [
+      978923.0257725617,
+      178999.79448239217,
+      592.54
+     ],
+     "height": 5.0,
+     "rotation": 5.735733045471956e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978933.0257582222,
+      179002.29453974948,
+      592.54
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "598.6",
+     "position": [
+      978828.5734675812,
+      179120.93259071268,
+      598.59
+     ],
+     "height": 5.0,
+     "rotation": 5.735608626857921e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978838.454405623,
+      179123.43264738593,
+      598.59
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "589.1",
+     "position": [
+      978605.2051503656,
+      179163.1397378914,
+      589.13
+     ],
+     "height": 5.0,
+     "rotation": 5.735291594425475e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978614.1337074558,
+      179165.63978909934,
+      589.13
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "592.2",
+     "position": [
+      978501.743640544,
+      179159.22858122093,
+      592.22
+     ],
+     "height": 5.0,
+     "rotation": 5.735142963472638e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978511.7436262061,
+      179161.72863857233,
+      592.22
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "598.0",
+     "position": [
+      978705.7432776744,
+      179218.24053300804,
+      598.03
+     ],
+     "height": 5.0,
+     "rotation": 5.735442122536534e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978715.7432633357,
+      179220.74059036243,
+      598.03
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "597.1",
+     "position": [
+      978626.3023761904,
+      179436.30816442159,
+      597.15
+     ],
+     "height": 5.0,
+     "rotation": 5.735347554581905e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978635.2309332804,
+      179438.80821563,
+      597.15
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "590.6",
+     "position": [
+      978590.1816674025,
+      179269.0488668091,
+      590.63
+     ],
+     "height": 5.0,
+     "rotation": 5.7352807291241655e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978600.0626054452,
+      179271.54892347913,
+      590.63
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "591.4",
+     "position": [
+      978513.0388697021,
+      179347.20745967448,
+      591.37
+     ],
+     "height": 5.0,
+     "rotation": 5.73517750579948e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978522.6817125069,
+      179349.70751497796,
+      591.37
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "591.0",
+     "position": [
+      978538.9564220599,
+      179496.09676706337,
+      590.99
+     ],
+     "height": 5.0,
+     "rotation": 5.735229135281985e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978548.4802172455,
+      179498.59682168456,
+      590.99
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "592.3",
+     "position": [
+      978589.2794350977,
+      179579.72679182442,
+      592.32
+     ],
+     "height": 5.0,
+     "rotation": 5.7353081729143055e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978599.2794207593,
+      179582.22684917747,
+      592.32
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "601.4",
+     "position": [
+      978432.5364505654,
+      179573.86502851752,
+      601.41
+     ],
+     "height": 5.0,
+     "rotation": 5.735083704109606e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978442.1792933705,
+      179576.3650838201,
+      601.41
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "597.0",
+     "position": [
+      978501.7382732063,
+      179682.8951005611,
+      597.04
+     ],
+     "height": 5.0,
+     "rotation": 5.735192671392532e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978511.7382588682,
+      179685.39515791298,
+      597.04
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "594.1",
+     "position": [
+      978645.0604644726,
+      179625.0571249101,
+      594.09
+     ],
+     "height": 5.0,
+     "rotation": 5.735392233301826e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978653.9890215625,
+      179627.55717611892,
+      594.09
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "598.3",
+     "position": [
+      978694.7898533007,
+      179551.1981933612,
+      598.26
+     ],
+     "height": 5.0,
+     "rotation": 5.7354570855746835e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978704.7898389619,
+      179553.69825071574,
+      598.26
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "602.4",
+     "position": [
+      978775.1808096125,
+      179560.1890576107,
+      602.39
+     ],
+     "height": 5.0,
+     "rotation": 5.735574202249427e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978785.2998428924,
+      179562.6891156492,
+      602.39
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "608.0",
+     "position": [
+      978916.7723392684,
+      179334.31218579452,
+      608.0
+     ],
+     "height": 5.0,
+     "rotation": 5.735756781350604e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978926.7723249289,
+      179336.81224315206,
+      608.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "631.9",
+     "position": [
+      979040.0744381729,
+      179655.15146417383,
+      631.87
+     ],
+     "height": 5.0,
+     "rotation": 5.735963322318059e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979049.4791857376,
+      179657.65151811918,
+      631.87
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "632.5",
+     "position": [
+      979130.1398844313,
+      179598.88287652508,
+      632.45
+     ],
+     "height": 5.0,
+     "rotation": 5.736087078963357e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979140.1398700909,
+      179601.38293388594,
+      632.45
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "631.7",
+     "position": [
+      979184.5470273478,
+      179512.12407618348,
+      631.69
+     ],
+     "height": 5.0,
+     "rotation": 5.7361575674640344e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979194.0708225311,
+      179514.62413081352,
+      631.69
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "629.1",
+     "position": [
+      979085.1029503912,
+      179433.57345313302,
+      629.06
+     ],
+     "height": 5.0,
+     "rotation": 5.7360064246393754e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979094.0315074796,
+      179436.07350434733,
+      629.06
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600.6",
+     "position": [
+      978808.2514019097,
+      179320.24103189167,
+      600.56
+     ],
+     "height": 5.0,
+     "rotation": 5.7355993926278235e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978818.1323399516,
+      179322.74108856483,
+      600.56
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600.3",
+     "position": [
+      978832.3632677628,
+      179233.8718839603,
+      600.32
+     ],
+     "height": 5.0,
+     "rotation": 5.73562607026396e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978842.3632534236,
+      179236.37194131652,
+      600.32
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "582.7",
+     "position": [
+      978801.0964451932,
+      178920.0636110719,
+      582.66
+     ],
+     "height": 5.0,
+     "rotation": 5.735550427937283e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978811.0964308542,
+      178922.56366842738,
+      582.66
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "586.3",
+     "position": [
+      978810.4758277292,
+      178981.42331096542,
+      586.26
+     ],
+     "height": 5.0,
+     "rotation": 5.735569673340651e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978820.4758133902,
+      178983.9233683211,
+      586.26
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "597.7",
+     "position": [
+      978904.2648458595,
+      179088.11367946502,
+      597.72
+     ],
+     "height": 5.0,
+     "rotation": 5.735714422275142e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978914.26483152,
+      179090.61373682212,
+      597.72
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "622.7",
+     "position": [
+      979188.7639225275,
+      179211.2161299255,
+      622.69
+     ],
+     "height": 5.0,
+     "rotation": 5.736134678565748e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979198.763908187,
+      179213.71618728683,
+      622.69
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "622.4",
+     "position": [
+      979319.17574154,
+      179141.65809215824,
+      622.35
+     ],
+     "height": 5.0,
+     "rotation": 5.736315593504104e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979329.2947748182,
+      179144.15815020425,
+      622.35
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "628.6",
+     "position": [
+      979258.441520848,
+      179360.88593377912,
+      628.56
+     ],
+     "height": 5.0,
+     "rotation": 5.736248747970714e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979268.3224588882,
+      179363.3859904587,
+      628.56
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "626.8",
+     "position": [
+      979207.5230608408,
+      179297.57577078606,
+      626.76
+     ],
+     "height": 5.0,
+     "rotation": 5.736169787196633e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979217.5230465003,
+      179300.07582814773,
+      626.76
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "627.3",
+     "position": [
+      979341.6831209124,
+      179307.2772477264,
+      627.26
+     ],
+     "height": 5.0,
+     "rotation": 5.7363634278976925e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979351.6831065714,
+      179309.77730508999,
+      627.26
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "591.8",
+     "position": [
+      978518.6314725962,
+      179000.95982422493,
+      591.81
+     ],
+     "height": 5.0,
+     "rotation": 5.735152884009196e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978528.155267782,
+      179003.4598788454,
+      591.81
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "593.4",
+     "position": [
+      978620.4254825474,
+      179086.15043134577,
+      593.37
+     ],
+     "height": 5.0,
+     "rotation": 5.7353067379148e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978630.544515828,
+      179088.65048938157,
+      593.37
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "597.7",
+     "position": [
+      978760.4540551633,
+      179148.6816241153,
+      597.75
+     ],
+     "height": 5.0,
+     "rotation": 5.7355135677960265e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978770.4540408244,
+      179151.1816814704,
+      597.75
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "602.2",
+     "position": [
+      978889.4137036357,
+      179197.92277855458,
+      602.17
+     ],
+     "height": 5.0,
+     "rotation": 5.735704034304319e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978899.4136892963,
+      179200.4228359116,
+      602.17
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "612.5",
+     "position": [
+      979024.3295292667,
+      179249.12398551186,
+      612.54
+     ],
+     "height": 5.0,
+     "rotation": 5.735902571317533e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979033.8533244506,
+      179251.6240401395,
+      612.54
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "628.1",
+     "position": [
+      979164.8237853772,
+      179361.27485011818,
+      628.11
+     ],
+     "height": 5.0,
+     "rotation": 5.736114124944048e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979173.7523424653,
+      179363.77490133344,
+      628.11
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "632.1",
+     "position": [
+      979258.6129129335,
+      179457.4152877504,
+      632.13
+     ],
+     "height": 5.0,
+     "rotation": 5.73625795151335e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979267.5414700212,
+      179459.91533896697,
+      632.13
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "637.0",
+     "position": [
+      979226.2796352254,
+      179634.4437440718,
+      637.0
+     ],
+     "height": 5.0,
+     "rotation": 5.736229174101479e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979236.2796208847,
+      179636.94380143404,
+      637.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "633.6",
+     "position": [
+      979064.6072972667,
+      179750.90111143558,
+      633.61
+     ],
+     "height": 5.0,
+     "rotation": 5.736007094056955e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979074.4882353075,
+      179753.40116811276,
+      633.61
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "551.8",
+     "position": [
+      979005.9281438555,
+      178405.68938279268,
+      551.8
+     ],
+     "height": 5.0,
+     "rotation": 5.735796578711123e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979015.4519390397,
+      178408.1894374193,
+      551.8
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "548.9",
+     "position": [
+      979073.7329182966,
+      178226.2113578527,
+      548.95
+     ],
+     "height": 5.0,
+     "rotation": 5.735876289808342e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979083.6138563377,
+      178228.7114145286,
+      548.95
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "547.6",
+     "position": [
+      979163.7422374383,
+      178302.98188284907,
+      547.61
+     ],
+     "height": 5.0,
+     "rotation": 5.736012745960291e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979173.6231754791,
+      178305.4819395263,
+      547.61
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "542.6",
+     "position": [
+      979248.8535175191,
+      178187.6236289746,
+      542.6
+     ],
+     "height": 5.0,
+     "rotation": 5.736124010448327e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979258.7344555596,
+      178190.12368565294,
+      542.6
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "534.0",
+     "position": [
+      979291.8572674663,
+      177919.17590939705,
+      534.01
+     ],
+     "height": 5.0,
+     "rotation": 5.736161098808148e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979301.8572531258,
+      177921.67596675863,
+      534.01
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "542.2",
+     "position": [
+      979166.4755316532,
+      178074.53343381375,
+      542.22
+     ],
+     "height": 5.0,
+     "rotation": 5.735995249242546e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979176.475517313,
+      178077.03349117367,
+      542.22
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "537.7",
+     "position": [
+      979211.0266795021,
+      177967.45465828144,
+      537.67
+     ],
+     "height": 5.0,
+     "rotation": 5.736049065770045e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979221.0266651618,
+      177969.95471564188,
+      537.67
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "538.2",
+     "position": [
+      979344.6852990731,
+      178117.5251983408,
+      538.24
+     ],
+     "height": 5.0,
+     "rotation": 5.73625509873587e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979354.6852847324,
+      178120.0252557033,
+      538.24
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "532.1",
+     "position": [
+      979370.7676525057,
+      178029.98607442252,
+      532.12
+     ],
+     "height": 5.0,
+     "rotation": 5.736283901193756e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979379.6962095933,
+      178032.48612563932,
+      532.12
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "526.6",
+     "position": [
+      979504.247506714,
+      177826.76896751017,
+      526.6
+     ],
+     "height": 5.0,
+     "rotation": 5.73645636779094e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979514.1284447537,
+      177829.2690241918,
+      526.6
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "526.8",
+     "position": [
+      979396.2673904542,
+      177918.99711212798,
+      526.77
+     ],
+     "height": 5.0,
+     "rotation": 5.736310324172044e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979406.2673761133,
+      177921.49716949105,
+      526.77
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525.7",
+     "position": [
+      979480.6768007253,
+      177986.2176364188,
+      525.74
+     ],
+     "height": 5.0,
+     "rotation": 5.736437836594437e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979490.6767863841,
+      177988.71769378314,
+      525.74
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "522.4",
+     "position": [
+      979588.4185259446,
+      177922.9092980962,
+      522.36
+     ],
+     "height": 5.0,
+     "rotation": 5.736586626267847e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979598.5375592221,
+      177925.40935614496,
+      522.36
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "517.2",
+     "position": [
+      979689.8451358808,
+      177800.20127834997,
+      517.23
+     ],
+     "height": 5.0,
+     "rotation": 5.7367208639776e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979699.3689310626,
+      177802.70133298537,
+      517.23
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "511.7",
+     "position": [
+      979773.1727328617,
+      177672.02308758622,
+      511.66
+     ],
+     "height": 5.0,
+     "rotation": 5.736828756608611e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979782.2203375672,
+      177674.52313949083,
+      511.66
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "503.1",
+     "position": [
+      979877.9728971942,
+      177574.6149415567,
+      503.13
+     ],
+     "height": 5.0,
+     "rotation": 5.736969085311706e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979886.9014542802,
+      177577.11499277962,
+      503.13
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "488.9",
+     "position": [
+      979907.9717692604,
+      177455.52608491038,
+      488.88
+     ],
+     "height": 5.0,
+     "rotation": 5.737000352158593e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979917.8527072987,
+      177458.02614159737,
+      488.88
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "487.9",
+     "position": [
+      980422.1816140994,
+      177528.69151884023,
+      487.89
+     ],
+     "height": 5.0,
+     "rotation": 5.73774508933539e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980432.0625521359,
+      177531.19157553458,
+      487.89
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "456.5",
+     "position": [
+      980680.9219566694,
+      177617.6739058983,
+      456.5
+     ],
+     "height": 5.0,
+     "rotation": 5.738125043041035e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980690.921942324,
+      177620.17396327952,
+      456.5
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "571.9",
+     "position": [
+      980189.0918333131,
+      178086.82511523605,
+      571.85
+     ],
+     "height": 5.0,
+     "rotation": 5.737464512957775e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980198.4965808741,
+      178089.3251691955,
+      571.85
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "571.5",
+     "position": [
+      980102.3817149508,
+      178181.75348589523,
+      571.51
+     ],
+     "height": 5.0,
+     "rotation": 5.737349289426356e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980111.905510131,
+      178184.25354053662,
+      571.51
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "620",
+     "position": [
+      978266.154589251,
+      178525.55767437565,
+      625.0
+     ],
+     "height": 5.0,
+     "rotation": 4.846205757848233,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978269.4899245724,
+      178519.52011949752,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "620",
+     "position": [
+      978247.6918972847,
+      178795.54039769166,
+      625.0
+     ],
+     "height": 5.0,
+     "rotation": 4.871209135271554,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978251.1771336212,
+      178789.5881159198,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      978404.8164451312,
+      179313.95564863784,
+      600.0
+     ],
+     "height": 5.0,
+     "rotation": 1.5699525926129574,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978402.321870026,
+      179320.3863271134,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      978770.4726820294,
+      179471.40585797167,
+      600.0
+     ],
+     "height": 5.0,
+     "rotation": 5.0480741353253995,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978774.9508194193,
+      179466.15963874932,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "625",
+     "position": [
+      978995.7503537768,
+      179508.12603417732,
+      625.0
+     ],
+     "height": 5.0,
+     "rotation": 4.99077707070434,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978999.9207139023,
+      179502.6319803883,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "625",
+     "position": [
+      979251.5085031907,
+      179255.21996892898,
+      625.0
+     ],
+     "height": 5.0,
+     "rotation": 5.939354112181886,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979258.4035522306,
+      179255.40659515734,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      978593.0624699779,
+      178611.7876193776,
+      575.0
+     ],
+     "height": 5.0,
+     "rotation": 1.1408908851501292,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978593.4692882476,
+      178618.67318613044,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      978430.7165707946,
+      178639.16865183614,
+      600.0
+     ],
+     "height": 5.0,
+     "rotation": 1.3906560355404054,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978429.4088160682,
+      178645.94111875654,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      978989.2486170335,
+      178662.79940526903,
+      575.0
+     ],
+     "height": 5.0,
+     "rotation": 5.956978987587995,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      978996.1393060815,
+      178663.1075206004,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      979074.8099142793,
+      178947.78439464475,
+      600.0
+     ],
+     "height": 5.0,
+     "rotation": 5.228442342374027,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979080.1565348202,
+      178943.42662234648,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      979558.7226070426,
+      178662.63132619014,
+      600.0
+     ],
+     "height": 5.0,
+     "rotation": 5.919941024737633,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979565.6199796256,
+      178662.68407147034,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      980189.3153108713,
+      178448.9539706012,
+      600.0
+     ],
+     "height": 5.0,
+     "rotation": 6.241320526111018,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980195.8428809555,
+      178451.18272796975,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "625",
+     "position": [
+      980242.24882898,
+      178672.96629237675,
+      625.0
+     ],
+     "height": 5.0,
+     "rotation": 5.979842645509619,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980249.1306730335,
+      178673.43185980993,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      980131.3155712677,
+      178230.1241185437,
+      575.0
+     ],
+     "height": 5.0,
+     "rotation": 5.373261038506493,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980137.2351071555,
+      178226.58355001785,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525",
+     "position": [
+      980204.025305673,
+      177667.75000192734,
+      525.0
+     ],
+     "height": 5.0,
+     "rotation": 0.263494656320172,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980209.5808588304,
+      177671.8380772359,
+      525.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "500",
+     "position": [
+      980214.4874700512,
+      177565.2257911558,
+      500.0
+     ],
+     "height": 5.0,
+     "rotation": 0.21833276094805473,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980220.2219211027,
+      177569.05888413003,
+      500.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "550",
+     "position": [
+      980158.9931081596,
+      177835.6723507045,
+      550.0
+     ],
+     "height": 5.0,
+     "rotation": 5.802489634559115,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980165.8491421423,
+      177834.9164878596,
+      550.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "500",
+     "position": [
+      979838.8883688573,
+      177525.03225062144,
+      500.0
+     ],
+     "height": 5.0,
+     "rotation": 0.8686193838987405,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979841.131867262,
+      177531.5547689634,
+      500.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "650",
+     "position": [
+      979407.9379000274,
+      177296.54491354822,
+      650.0
+     ],
+     "height": 5.0,
+     "rotation": 5.416154859942237,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979414.0038130808,
+      177293.26143529487,
+      650.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "625",
+     "position": [
+      979450.6129792347,
+      177357.85776787117,
+      625.0
+     ],
+     "height": 5.0,
+     "rotation": 5.654840555817869,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979457.283219853,
+      177356.10151597948,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      979499.1174273732,
+      177426.1978973513,
+      600.0
+     ],
+     "height": 5.0,
+     "rotation": 5.595876561884955,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979505.6725803324,
+      177424.05162143832,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      979533.7244777264,
+      177498.6901122952,
+      575.0
+     ],
+     "height": 5.0,
+     "rotation": 5.451257026777363,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979539.901887603,
+      177495.62153969094,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "550",
+     "position": [
+      979570.1771123204,
+      177569.85575422973,
+      550.0
+     ],
+     "height": 5.0,
+     "rotation": 5.460028842217805,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979576.3812011464,
+      177566.8414860844,
+      550.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525",
+     "position": [
+      979635.0450991091,
+      177694.69063251812,
+      525.0
+     ],
+     "height": 5.0,
+     "rotation": 5.263220244973193,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979640.5400102319,
+      177690.52140208983,
+      525.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525",
+     "position": [
+      979664.8929966091,
+      177971.05685325706,
+      525.0
+     ],
+     "height": 5.0,
+     "rotation": 5.509001315125828,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979671.2372044465,
+      177968.3499070943,
+      525.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "550",
+     "position": [
+      979624.8001010678,
+      178208.72686742386,
+      550.0
+     ],
+     "height": 5.0,
+     "rotation": 6.183974713283262,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979631.4446808611,
+      178210.5778374352,
+      550.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      979595.279059401,
+      178440.73057353613,
+      575.0
+     ],
+     "height": 5.0,
+     "rotation": 5.876824428379997,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      979602.1722952207,
+      178440.48597070173,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "BRUSH",
+     "position": [
+      980593.4758104874,
+      178863.38465394673,
+      650.16
+     ],
+     "height": 10.0,
+     "rotation": 5.738119113317103e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980616.8091151298,
+      178868.38478783608,
+      650.16
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "BRUSH",
+     "position": [
+      980680.3526863765,
+      179179.5235434158,
+      650.95
+     ],
+     "height": 10.0,
+     "rotation": 5.738274237932829e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980703.6859910181,
+      179184.52367730878,
+      650.95
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "GRAVEL",
+     "position": [
+      980609.7644077553,
+      179236.41237576707,
+      672.83
+     ],
+     "height": 10.0,
+     "rotation": 5.738174536864843e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980637.1453314449,
+      179241.41253288367,
+      672.83
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "692.1",
+     "position": [
+      980313.8458973872,
+      179428.06764173284,
+      692.1
+     ],
+     "height": 10.0,
+     "rotation": 5.737770856083271e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980331.7030115552,
+      179433.06774419293,
+      692.1
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "682.3",
+     "position": [
+      980565.8614346144,
+      179614.9893023824,
+      682.28
+     ],
+     "height": 10.0,
+     "rotation": 5.738151535968828e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980585.8614059233,
+      179619.98941714535,
+      682.28
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "672.7",
+     "position": [
+      980474.4088815247,
+      179854.34665435957,
+      672.67
+     ],
+     "height": 10.0,
+     "rotation": 5.738043056625445e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980494.4088528341,
+      179859.34676912034,
+      672.67
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "682.6",
+     "position": [
+      980449.1036879371,
+      179194.08076780182,
+      682.64
+     ],
+     "height": 10.0,
+     "rotation": 5.737943111561104e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980468.865564009,
+      179199.08088119442,
+      682.64
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "677.3",
+     "position": [
+      980607.5435502798,
+      179412.6011320255,
+      677.34
+     ],
+     "height": 10.0,
+     "rotation": 5.738192012812483e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980627.5435215886,
+      179417.60124678927,
+      677.34
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "652.0",
+     "position": [
+      980370.8789333905,
+      178857.90211192772,
+      652.01
+     ],
+     "height": 10.0,
+     "rotation": 5.737800107329949e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980390.8789047011,
+      178862.90222668363,
+      652.01
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "512.5",
+     "position": [
+      980927.2107486625,
+      177997.28424567674,
+      512.53
+     ],
+     "height": 10.0,
+     "rotation": 5.738516025936573e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980946.2583390173,
+      178002.28435498173,
+      512.53
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "444.5",
+     "position": [
+      981056.7012621332,
+      177728.34753568406,
+      444.52
+     ],
+     "height": 10.0,
+     "rotation": 5.738674916264614e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981076.7012334395,
+      177733.34765045746,
+      444.52
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "443.4",
+     "position": [
+      981181.5225780159,
+      177800.28849418205,
+      443.37
+     ],
+     "height": 10.0,
+     "rotation": 5.738861325002712e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981201.7606445594,
+      177805.28861032557,
+      443.37
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "407.9",
+     "position": [
+      981699.7174777861,
+      177985.86321792993,
+      407.95
+     ],
+     "height": 10.0,
+     "rotation": 5.739623515810436e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981719.4793538495,
+      177990.86333135574,
+      407.95
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "422.7",
+     "position": [
+      981277.2411814013,
+      177761.28985504297,
+      422.73
+     ],
+     "height": 10.0,
+     "rotation": 5.738994577170046e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981297.241152706,
+      177766.28996982277,
+      422.73
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "500.1",
+     "position": [
+      981319.719520526,
+      178209.08734265337,
+      500.05
+     ],
+     "height": 10.0,
+     "rotation": 5.739100552366604e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981337.5766346874,
+      178214.0874451372,
+      500.05
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "440.6",
+     "position": [
+      981944.4532919485,
+      178424.92310037694,
+      440.6
+     ],
+     "height": 10.0,
+     "rotation": 5.740017524051971e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981964.21516801,
+      178429.92321381054,
+      440.6
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "513.8",
+     "position": [
+      981442.2471329563,
+      178410.79741243672,
+      513.77
+     ],
+     "height": 10.0,
+     "rotation": 5.739295288862542e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981461.2947233071,
+      178415.79752175655,
+      513.77
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "523.9",
+     "position": [
+      981298.98294773,
+      178384.57594335638,
+      523.89
+     ],
+     "height": 10.0,
+     "rotation": 5.739085700532922e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981318.7448237961,
+      178389.57605677156,
+      523.89
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "537.7",
+     "position": [
+      980880.5363114795,
+      178193.6224043687,
+      537.66
+     ],
+     "height": 10.0,
+     "rotation": 5.738466910182755e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980900.5362827869,
+      178198.62251913795,
+      537.66
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "531.2",
+     "position": [
+      981166.5774685882,
+      178346.24467174456,
+      531.16
+     ],
+     "height": 10.0,
+     "rotation": 5.73889327548551e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981185.6250589411,
+      178351.2447810567,
+      531.16
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "541.7",
+     "position": [
+      981436.8625425594,
+      178860.60434573193,
+      541.67
+     ],
+     "height": 10.0,
+     "rotation": 5.739331104264307e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981455.9101329101,
+      178865.60445505244,
+      541.67
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "522.1",
+     "position": [
+      981513.3562179327,
+      178555.35725801458,
+      522.14
+     ],
+     "height": 10.0,
+     "rotation": 5.739409678916508e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981531.2133320924,
+      178560.35736050396,
+      522.14
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "497.6",
+     "position": [
+      981659.0126201849,
+      178458.06959468542,
+      497.57
+     ],
+     "height": 10.0,
+     "rotation": 5.739609723704241e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981678.7744962485,
+      178463.06970811097,
+      497.57
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "358.6",
+     "position": [
+      982758.5563172858,
+      179204.8072444003,
+      358.62
+     ],
+     "height": 10.0,
+     "rotation": 5.74126174074817e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982778.318193341,
+      179209.80735785846,
+      358.62
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "618.8",
+     "position": [
+      981305.4126201585,
+      179818.77643144067,
+      618.84
+     ],
+     "height": 10.0,
+     "rotation": 5.739234929983315e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981324.4602105097,
+      179823.77654075934,
+      618.84
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "606.4",
+     "position": [
+      981201.0609060904,
+      179928.06450915124,
+      606.38
+     ],
+     "height": 10.0,
+     "rotation": 5.739096024626035e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981221.2989726327,
+      179933.06462529954,
+      606.38
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "597.9",
+     "position": [
+      981571.1888289347,
+      179801.5796036024,
+      597.91
+     ],
+     "height": 10.0,
+     "rotation": 5.739613854658696e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981590.9507049981,
+      179806.579717028,
+      597.91
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "591.8",
+     "position": [
+      981706.9955967535,
+      179573.78268340402,
+      591.83
+     ],
+     "height": 10.0,
+     "rotation": 5.739788289112421e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981726.043187102,
+      179578.78279273323,
+      591.83
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "553.0",
+     "position": [
+      981772.3469850629,
+      180193.33929431599,
+      553.04
+     ],
+     "height": 10.0,
+     "rotation": 5.739942529821248e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981792.3469563628,
+      180198.33940911473,
+      553.04
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "488.0",
+     "position": [
+      982153.0441633626,
+      180515.7015066779,
+      488.0
+     ],
+     "height": 10.0,
+     "rotation": 5.740521227926724e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982173.0441346596,
+      180520.70162148823,
+      488.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "437.8",
+     "position": [
+      982591.4677039956,
+      180219.74852391076,
+      437.79
+     ],
+     "height": 10.0,
+     "rotation": 5.741121458591225e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982611.4676752897,
+      180224.74863873312,
+      437.79
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "413.1",
+     "position": [
+      982722.2882208127,
+      179715.63338794006,
+      413.06
+     ],
+     "height": 10.0,
+     "rotation": 5.74126042991592e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982739.1929540109,
+      179720.6334849946,
+      413.06
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "446.7",
+     "position": [
+      982481.5745202821,
+      180519.75525100812,
+      446.66
+     ],
+     "height": 10.0,
+     "rotation": 5.740992820171147e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982501.5744915768,
+      180524.75536582788,
+      446.66
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "417.6",
+     "position": [
+      982260.8744570665,
+      178580.705693547,
+      417.64
+     ],
+     "height": 10.0,
+     "rotation": 5.740486871536094e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982279.6839521733,
+      178585.70580152274,
+      417.64
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "573.5",
+     "position": [
+      981706.4669236167,
+      179209.81511688398,
+      573.55
+     ],
+     "height": 10.0,
+     "rotation": 5.739751177024059e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981726.4668949177,
+      179214.81523167892,
+      573.55
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "568.2",
+     "position": [
+      981914.4442481318,
+      179496.8155876822,
+      568.18
+     ],
+     "height": 10.0,
+     "rotation": 5.740077863116562e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981934.4442194311,
+      179501.81570248367,
+      568.18
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "622.6",
+     "position": [
+      980995.4337511228,
+      179251.3966645852,
+      622.64
+     ],
+     "height": 10.0,
+     "rotation": 5.738733424262989e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981015.1956271906,
+      179256.39677799342,
+      622.64
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "450",
+     "position": [
+      981054.2670873442,
+      177797.658349239,
+      450.0
+     ],
+     "height": 10.0,
+     "rotation": 0.4763260930210599,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981063.4004566949,
+      177807.99699938076,
+      450.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "475",
+     "position": [
+      981017.6292572817,
+      177898.80450208316,
+      475.0
+     ],
+     "height": 10.0,
+     "rotation": 0.5980782195610711,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981025.4393705227,
+      177910.17588078635,
+      475.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "500",
+     "position": [
+      980990.3081084621,
+      177962.38729317999,
+      500.0
+     ],
+     "height": 10.0,
+     "rotation": 0.6735417708900433,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980997.2386835578,
+      177974.31512832694,
+      500.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525",
+     "position": [
+      980936.4870594033,
+      178089.0669399498,
+      525.0
+     ],
+     "height": 10.0,
+     "rotation": 0.6302520901331176,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980943.9273324935,
+      178100.6836717963,
+      525.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "550",
+     "position": [
+      980846.5592806109,
+      178319.92538994207,
+      550.0
+     ],
+     "height": 10.0,
+     "rotation": 0.6689233851702787,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980853.5448689415,
+      178331.8210899267,
+      550.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      980781.4047063744,
+      178472.28112699286,
+      575.0
+     ],
+     "height": 10.0,
+     "rotation": 0.8252372022007712,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980786.453226207,
+      178485.1192954739,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      980729.5904755695,
+      178590.51539017525,
+      600.0
+     ],
+     "height": 10.0,
+     "rotation": 1.1570167880273685,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980730.1819439833,
+      178604.29785321944,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "625",
+     "position": [
+      980612.5329413164,
+      178717.80623977006,
+      625.0
+     ],
+     "height": 10.0,
+     "rotation": 1.2610105907410476,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980611.6905056299,
+      178731.5756415204,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "650",
+     "position": [
+      980486.2209846864,
+      178950.12792612586,
+      650.0
+     ],
+     "height": 10.0,
+     "rotation": 0.616698508371209,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980493.8180179038,
+      178961.64275173208,
+      650.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "675",
+     "position": [
+      980444.0085687428,
+      179087.14400917894,
+      675.0
+     ],
+     "height": 10.0,
+     "rotation": 0.07806417500395896,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980456.4366311184,
+      179093.13144502716,
+      675.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "375",
+     "position": [
+      981953.1202580727,
+      178026.91804882098,
+      375.0
+     ],
+     "height": 10.0,
+     "rotation": 0.7077241678496121,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981959.639141994,
+      178039.07577372616,
+      375.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "400",
+     "position": [
+      981852.3841108225,
+      178080.64773003728,
+      400.0
+     ],
+     "height": 10.0,
+     "rotation": 0.6064732893875294,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981860.0984864507,
+      178092.08427370724,
+      400.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "425",
+     "position": [
+      981783.1480533099,
+      178158.3250292989,
+      425.0
+     ],
+     "height": 10.0,
+     "rotation": 0.5688078273985269,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981791.2876182979,
+      178169.46296466654,
+      425.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "450",
+     "position": [
+      981710.6041337386,
+      178232.48270156354,
+      450.0
+     ],
+     "height": 10.0,
+     "rotation": 0.9819766017075193,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981713.586748621,
+      178245.95155938118,
+      450.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "475",
+     "position": [
+      981648.4297368894,
+      178306.0010108941,
+      475.0
+     ],
+     "height": 10.0,
+     "rotation": 0.7251369683206635,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981654.7359432145,
+      178318.27039898947,
+      475.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "500",
+     "position": [
+      981572.871692318,
+      178386.11433684884,
+      500.0
+     ],
+     "height": 10.0,
+     "rotation": 0.6966309244280832,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981579.5250409719,
+      178398.1989996136,
+      500.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525",
+     "position": [
+      981438.1848797998,
+      178563.85815579258,
+      525.0
+     ],
+     "height": 10.0,
+     "rotation": 0.6837717397470126,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981444.9930729946,
+      178575.85626513828,
+      525.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "550",
+     "position": [
+      981218.3029231981,
+      178744.2312325471,
+      550.0
+     ],
+     "height": 10.0,
+     "rotation": 0.8462205285070378,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981223.0809639298,
+      178757.1725017745,
+      550.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      981125.9878491838,
+      178873.19548440026,
+      575.0
+     ],
+     "height": 10.0,
+     "rotation": 1.238212210685879,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981125.4595252834,
+      178886.9805123765,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      981063.6110625968,
+      178997.68465621077,
+      600.0
+     ],
+     "height": 10.0,
+     "rotation": 0.9112379175778335,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981067.5381930196,
+      179010.90901892094,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "625",
+     "position": [
+      980904.8776609391,
+      179246.504241276,
+      625.0
+     ],
+     "height": 10.0,
+     "rotation": 0.4121251163415198,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980914.6555095105,
+      179256.23562348835,
+      625.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "650",
+     "position": [
+      980827.1586598902,
+      179392.42081822155,
+      650.0
+     ],
+     "height": 10.0,
+     "rotation": 1.2183752518145603,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980826.9038750345,
+      179406.2136137006,
+      650.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "675",
+     "position": [
+      980423.7739515413,
+      179806.65521376528,
+      675.0
+     ],
+     "height": 10.0,
+     "rotation": 6.187685162398929,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      980437.0492838207,
+      179810.4064369422,
+      675.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "400",
+     "position": [
+      982489.9956093896,
+      178931.4908182795,
+      400.0
+     ],
+     "height": 10.0,
+     "rotation": 1.204621762947315,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982489.9305417095,
+      178945.28581333734,
+      400.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "425",
+     "position": [
+      982398.5182934316,
+      178994.8313370248,
+      425.0
+     ],
+     "height": 10.0,
+     "rotation": 1.2868934247142296,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982397.3197885636,
+      179008.5743246378,
+      425.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "450",
+     "position": [
+      982314.9268898237,
+      179028.88808175205,
+      450.0
+     ],
+     "height": 10.0,
+     "rotation": 1.2033515993417374,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982314.8793440921,
+      179042.68314832865,
+      450.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "475",
+     "position": [
+      982234.6934932951,
+      179075.20679126185,
+      475.0
+     ],
+     "height": 10.0,
+     "rotation": 1.198072170229438,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982234.7187779638,
+      179089.0019166014,
+      475.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "500",
+     "position": [
+      982174.7440723095,
+      179131.66589927897,
+      500.0
+     ],
+     "height": 10.0,
+     "rotation": 1.2852516804461,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982173.5681315176,
+      179145.41083600867,
+      500.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525",
+     "position": [
+      982123.8020492967,
+      179196.4039474089,
+      525.0
+     ],
+     "height": 10.0,
+     "rotation": 1.1632633409334625,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982124.3074138466,
+      179210.18983617678,
+      525.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "550",
+     "position": [
+      982024.7589571825,
+      179276.01103139532,
+      550.0
+     ],
+     "height": 10.0,
+     "rotation": 0.9043943957211278,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982028.7764961534,
+      179289.20820924008,
+      550.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      981816.2487292285,
+      179403.95629376994,
+      575.0
+     ],
+     "height": 10.0,
+     "rotation": 1.3853641672769477,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981813.7049340688,
+      179417.51487882278,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "600",
+     "position": [
+      981407.621445569,
+      179742.0774618783,
+      600.0
+     ],
+     "height": 10.0,
+     "rotation": 0.5679071324010512,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981415.7710391368,
+      179753.20806146364,
+      600.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      981773.6818649626,
+      179899.4123570043,
+      575.0
+     ],
+     "height": 10.0,
+     "rotation": 5.071367687850918,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981782.8800941262,
+      179889.13136956625,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "550",
+     "position": [
+      981869.401137196,
+      179996.37873035888,
+      550.0
+     ],
+     "height": 10.0,
+     "rotation": 5.214204578770212,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981879.9692087905,
+      179987.5118264335,
+      550.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "525",
+     "position": [
+      981955.5992825002,
+      180112.13477762486,
+      525.0
+     ],
+     "height": 10.0,
+     "rotation": 5.250025838645822,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981966.4781302894,
+      180103.652042616,
+      525.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "500",
+     "position": [
+      982038.7065287253,
+      180390.7201752708,
+      500.0
+     ],
+     "height": 10.0,
+     "rotation": 5.192030188359136,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982049.07540017,
+      180381.6211298588,
+      500.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "475",
+     "position": [
+      982168.7876927966,
+      180668.4584014086,
+      475.0
+     ],
+     "height": 10.0,
+     "rotation": 5.63415853057698,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982182.0526804518,
+      180664.67076032815,
+      475.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "475",
+     "position": [
+      982418.0605137036,
+      179884.64428641825,
+      475.0
+     ],
+     "height": 10.0,
+     "rotation": 4.883860230263078,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982425.1810303179,
+      179872.82885728535,
+      475.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "450",
+     "position": [
+      982583.9716700044,
+      179905.93511107695,
+      450.0
+     ],
+     "height": 10.0,
+     "rotation": 4.6706649462469505,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982588.4310221683,
+      179892.88059841932,
+      450.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "425",
+     "position": [
+      982700.8241187243,
+      179915.32893195003,
+      425.0
+     ],
+     "height": 10.0,
+     "rotation": 4.515401206650223,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      982703.2110697553,
+      179901.7418576798,
+      425.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "575",
+     "position": [
+      981427.7731874866,
+      179363.612221846,
+      575.0
+     ],
+     "height": 10.0,
+     "rotation": 0.6318477756835984,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981435.1949144611,
+      179375.2408112344,
+      575.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    },
+    {
+     "layer": "_Aerial_C-TOPO-ANNO",
+     "text": "0.0",
+     "position": [
+      981355.3806351201,
+      179177.47124236822,
+      0.0
+     ],
+     "height": 10.0,
+     "rotation": 5.7392467799784954e-06,
+     "width_factor": 1.0,
+     "oblique_angle": 0.0,
+     "style": "Standard",
+     "halign": 1,
+     "valign": 2,
+     "alignment_point": [
+      981365.8567968998,
+      179182.47130249356,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "thickness": 0.0,
+     "generation_flags": 0
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "family": "tin_surface.triangulation",
+   "count": 1,
+   "missing": "parameter: the stored triangle list (the points writer retriangulates)",
+   "implementable": "uncertain \u2014 check whether TinOperation has a faces op"
+  }
+ ]
+}
