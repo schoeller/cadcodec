@@ -48,4 +48,88 @@
 
 - [start] 2026-11-29: branch created at d011af16; disk 54G free (>15 floor).
 - [probes] harness_f rebuilt against the worktree; oracle probes recorded above.
-- [src+example fixes] (this commit).
+- [src+example fixes] commit be299045 (network.rs, sample_lines.rs, site.rs,
+  rt_infra_networks.rs, corpus_roundtrip.rs).
+
+## L1 — census gate + build + compare (bin be299045)
+
+- Census gate vs eligibility.json: Quantities-6 **23/23**, SPO **22/22**,
+  SDB **21/21**, Survey-4D **8/8** — ZERO decode drift (decode untouched).
+- Builds: SPO **ZERO NOTEs** (was 1, SL19); SDB **ZERO NOTEs** (was 1,
+  SL91); Survey-4D only the recorded E-2 meet-refusal family (5 NOTEs — the
+  'site missing' ×33 and 'a site needs a name' notes are gone);
+  Quantities-6 only the recorded Main Road/label-group set (the
+  pipe/connect notes gone).
+- compare_verify (exact f64):
+  - SPO: **sample_line 19/19 + section 38/38 BIT-EXACT** (were 18/18-!=);
+    9 further families BIT-EXACT; residuals = the recorded set (alignment
+    last-ulp RAW ×2, tin derived #11, assembly origin derived, corridor
+    decode-only).
+  - SDB: **sample_line 91/91 + section 273/273 + section_view 53/53
+    BIT-EXACT** (views were MISSING entirely); residuals = the recorded
+    set.
+  - Survey-4D: **parcel_segment 33/33 + site 159/159 BIT-EXACT** (segments
+    were 0; site carried 'SITE' + dropped desc); parcel 3≠8 = the recorded
+    E-2 meet-refusal family (unchanged count).
+  - Quantities-6: **pipe 46/46 + structure 51/51 + pipe_network 1/1
+    BIT-EXACT**, connectors 180; residuals = the recorded set (block_record
+    202≠201 = I-5 sphere marker, alignment 6≠7 Main Road refusal, profile
+    cascade, label groups refused, tin derived).
+
+## L2/L3 — bridge legs (driver /tmp/opencode/ct/packetfix_verify.py, BARE,
+flock self-held; attrib -r verified 'A'-only before every built open)
+
+- 8 opens ALL NO dialog, 8 closes discardChanges:true ALL
+  discardedChanges:false, d008 log
+  /tmp/opencode/writere2/d008_log_packetfix.jsonl; ctx invariants held.
+- SPO: audit 202/0 vs 106/0 — L3 diffs = EXACTLY the recorded gap set
+  (SPO frame-None view form, SECTION_CORRIDOR/SUBASSEMBLY/VAlignment/
+  SAMPLELINE_LABELING/MVBLOCK_REF); SAMPLE_LINE + SECTION left the diff
+  set (K-1 + K-2 app-exact).
+- SDB: audit 665/0 vs built 0/0 — L3 diffs = EXACTLY the recorded
+  zero-carrier set (GRADEBREAK 53, DEPTH_LABEL 3, SHEET 14,
+  SECTION_CORRIDOR 91, VAlignment 8, CORRIDOR, SUBASSEMBLY,
+  SAMPLELINE_LABELING); **GRAPH_SECTION_VIEW 53==53 and
+  SECTIONDATABAND_LABELGROUP 53==53 app-exact** (K-3).
+- Survey-4D: audit 0/0 — L3 diffs = {AECC_PARCEL 167 vs 162 (the recorded
+  E-2 family), GRADING 5, SVFIGURE 8, GENERAL_SEGMENT_LABEL 36 (census-side,
+  no writers)}; **AECC_PARCEL_SEGMENT left the diff set (33==33)** (L-1).
+- Quantities-6: audit oracle 2208/0, built 1992/**1** — L3: CONNECTOR
+  **180==180**, PIPE 46==46, STRUCTURE 51==51, NETWORK 1==1, ARC 123==123,
+  LINE 1032==1032, LWPOLYLINE 322==322, INSERT 227==227, PARCEL 1==1, TIN
+  2==2 app-exact; diffs = the packetI-branch graphic carries not on this
+  base (TEXT/POLYLINE/SOLID/LEADER/HATCH/TABLE) + the recorded
+  Main-Road/label-group set.
+- **AUDIT ATTRIBUTION CORRECTION (I-6, new — recorded)**: the built
+  Quantities-6's single nullOrErasedReference is NOT the connectors.
+  Isolation builds through the app: no-network build (no
+  pipes/structures/connectors at all) still audits **1**; no-alignment/
+  no-profile build audits **0**; profiles-only-removed still audits 1 →
+  the flag localizes to the carrier's REBUILT ALIGNMENT records (the
+  #735-adjacent curve-fit family). Packet I's attribution ("2 of 182
+  connectors") is disproved; the residual pre-exists every build of this
+  carrier and is NOT one of the five dispatched defects — recorded, not
+  fixed. The five fixes themselves are all app-exact on their classes.
+
+## SUITE + SHIP
+
+- [SUITE] parity/packetfix @ be299045: **3454 passed / 0 failed, exit 0**
+  (baseline 3452 + 2 new regression tests:
+  the_last_line_stands_at_the_arcs_length,
+  an_unnamed_site_stands_and_keeps_its_description). PR branches (off
+  upstream/main d7c71f50, file-clean separation): connector 3446/0,
+  arcaware 3447/0, unnamed-sites 3449/0. clippy -D warnings: touched-file
+  hits all pre-existing (verified against the base).
+- [SHIP] pushed origin: parity/packetfix (be299045 + data 26c0f3f9:
+  4 manifests + gap_closure_packetfix.json + this runlog) and 3 PR
+  branches. PRs (base upstream/main, all MERGEABLE, CI started):
+  - **#751** I-3 connector-per-connected-end —
+    https://github.com/hakanaktt/acadrust/pull/751
+  - **#752** K-1 arc-aware station bound —
+    https://github.com/hakanaktt/acadrust/pull/752
+  - **#753** L-1 unnamed sites —
+    https://github.com/hakanaktt/acadrust/pull/753
+  K-2/K-3 (example/builder wiring) ride parity/packetfix per dispatch.
+- [DISK] target pruned after the suite passed (11G freed); **df: 69G
+  free** on /tmp at close (95%→93%); CI check-back automation scheduled
+  (aut_225111eef001Nb2mAgwZNLTZpb).
