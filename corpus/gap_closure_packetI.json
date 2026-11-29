@@ -1,0 +1,101 @@
+{
+ "base": "parity/packetI (origin/parity/tin-harvest-fix @ d011af16 — the freshest lineage: the tin drawn-subset denominator harvest + the #698 graded-site manifest coverage; no upstream/main changes fetched newer)",
+ "wave": "D017 PACKET I corpus roundtrip (2026-11-28/29): 3 untested-eligible files x full L1/L2/L3. The pick maximized UNTESTED-FAMILY coverage: in the ELIGIBLE untested pool ZERO untested families remain (every eligible-untested file re-covers tested families), so the round targeted the DEFERRED carriers holding the 64 families with zero tested-carrier coverage (precedent: Pipe Networks-3B / Grading-3A / the night packets — DEFERRED files, full 3-layer roundtrips, out-of-scope families gap-logged). The dispatch's alternates (Corridor-1a, Pipe Networks-1C/2*) carry ZERO untested families — all covered by the Assembly-1a / Pipe Networks-3B manifests.",
+ "format": "same shape as gap_closure_packetF.json: per-file census gates + L1/L2/L3 verdicts; gap entries carry id/file/family/gap/class/implementability/evidence",
+ "example_wiring": "commit b87397bf (data-side, the baaad227/eb6326e1 precedent): the corpus_roundtrip pilot bin now carries the four SIMPLE graphic families the pilot never wrote — text, polyline2d (AcDb2dPolyline), solid, leader (field-subset carries; compare_verify FAM2RX extended). Rationale: the pick's headline file Quantities-6 holds SIX families with zero tested carriers; hatch (boundary-path carry design) and table (block-record reference carry) are NOT wired — recorded as gaps. Verified: all four carries BIT-EXACT first build. Both smaller manifests re-harvested under the wired bin: BYTE-IDENTICAL (the wiring does not touch their families).",
+ "pick": [
+  "Quantities-6.dwg — 2208 entities; SIX zero-tested-carrier families (AcDb2dPolyline 57, AcDbHatch 43, AcDbLeader 4, AcDbSolid 1, AcDbText 86, AcDbTable 1 — AcDbTable has only 2 corpus carriers) + the dispatch's 46-pipe network VOLUME shape (46 AECC_PIPE / 51 AECC_STRUCTURE / 180 connectors vs Pipe Networks-3B's ~11 pipes). Dominates Quantities-1 (same shape + AcDbTable + 3.5x hatches).",
+  "Labels-2b.dwg — the alignment label-group families the round never carried: AECC_ALIGNMENT_CURVE_LABEL 4 + AECC_ALIGNMENT_TANGENT_LABEL 3 (zero tested carriers; 8 corpus files); trio Station/MinorStation/GeomPoint 1+1+3 + Alignment 1 + BlockReference 3 as writer-covered regressions; 16 entities.",
+  "Grading-6.dwg — AECC_GENERAL_SEGMENT_LABEL 2: untested family with only 5 corpus carriers (Grading-6/7/8, Survey-4D/5B); FEATURE_LINE 1 + GRADING 1 (covered by the Grading-3A manifest) + Tin 1 as fresh-volume regressions; 17 entities."
+ ],
+ "census gates (codec analyze == eligibility.json families)": {
+  "Labels-2b.dwg": "PASS 8/8 EXACT (Alignment 1, CURVE 4, TANGENT 3, trio 1+1+3, BlockReference 3 — CURVE/TANGENT at census level, no writer families)",
+  "Grading-6.dwg": "PASS 8/8 EXACT (Polyline 4, Circle 3, MText 3, GENERAL_SEGMENT_LABEL 2, Face 2, FEATURE_LINE 1, GRADING 1, Tin 1)",
+  "Quantities-6.dwg": "PASS 23/23 EXACT (2208 entities incl. NETWORK 1, CONNECTOR 180, PIPE 46, STRUCTURE 51, 2dPolyline 57, Hatch 43, Leader 4, Solid 1, Table 1, Text 86)"
+ },
+ "files": [
+  {
+   "file": "Labels-2b.dwg",
+   "pick_reason": "the never-carried alignment label families (CURVE 4 + TANGENT 3) at the smallest carrier; exercises the #688-era label-group writer wiring against its first curve/tangent shape",
+   "L1": "GATE PASS but PARTIAL BUILD: block_record 43/43 + insert 3/3 BIT-EXACT, ownership guard 0/0 inserts 3/3; the alignment 'West Street' rebuild is REFUSED by the writer's fit validation ('a curve has no turn or is not positive, or the curves do not fit on the lines') — the decode emits 4 vertices with curve slots [None,None] whose v2->v3 segment is ANTI-parallel to v1->v2 (ratio -14.93/-14.97, a doubled-back vertex list: the arc-carrying geometry decodes as lines) — ALL 5 label groups cascade-skip ('alignment West Street missing'). 39507 bytes.",
+   "L2": "oracle open NO dialog, AUDIT 16/0/0; built open NO dialog, AUDIT 3/0/0 (3 model-space inserts, zero null/erased — the built file is CLEAN, the misses are decode-side); close discardChanges:true (discardedChanges:false)",
+   "L3": "NO EQUALITY — exactly the L1-predicted diffs: {AECC_ALIGNMENT 1->0, AECC_ALIGNMENT_CURVE_LABEL 4->0, AECC_ALIGNMENT_TANGENT_LABEL 3->0, STATION/MINORSTATION/GEOMPOINT trio 1+1+3->0}; INSERT 3==3; ctx Drawing1 identical before==after",
+   "verdict": "PARTIAL PASS — graphic layer exact at L1 and L2-clean; the alignment + all 12 label records ride on the curve-fit decode gap (gap I-1); census gate 8/8"
+  },
+  {
+   "file": "Grading-6.dwg",
+   "pick_reason": "AECC_GENERAL_SEGMENT_LABEL's smallest carrier; grading/feature-line fresh volume beside the Grading-3A manifest coverage",
+   "L1": "PASS, ZERO build NOTEs (104554 bytes): lwpolyline 4/4 + circle 3/3 + mtext 3/3 + block_record 40/40 + site 2/2 BIT-EXACT; tin_surface 1/1 count-exact (EG, 1212 == 1212 triangles) with 3592 derived triangle-INDEX diffs (stored list vs writer retriangulation — the pre-existing parameter, 0 RAW diffs); feature_line DECODE-ONLY (oracle 1, built 0); guard 0/0 inserts 0/0",
+   "L2": "oracle open NO dialog, AUDIT 17/0/0; built open NO dialog, AUDIT 13/0/0 ZERO null/erased; close discardChanges:true (discardedChanges:false)",
+   "L3": "NO EQUALITY — exactly the decode-only families: {AECC_GENERAL_SEGMENT_LABEL 2->0, AECC_GRADING 1->0, AECC_FEATURE_LINE 1->0}; CIRCLE 3==3, LWPOLYLINE 4==4, MTEXT 3==3, AECC_PARCEL 2==2, AECC_TIN_SURFACE 1==1; ctx Drawing1 identical before==after",
+   "verdict": "PASS at the written families (5/5 app-exact, L2-clean); the 3-class census delta IS the recorded gap (I-2: no GENERAL_SEGMENT_LABEL/GRADING/FEATURE_LINE writers in the pilot bin — feature_line marked write:false in the manifest family)"
+  },
+  {
+   "file": "Quantities-6.dwg",
+   "pick_reason": "the coverage + volume headline: six zero-tested-carrier graphic families and the network writer's biggest composed test (46 pipes / 51 structures / 180 connectors)",
+   "L1": "HEADLINE PASS: 12 families BIT-EXACT — arc 123, lwpolyline 322, line 1032, TEXT 86, POLYLINE2D 57, SOLID 1, LEADER 4 (the four new carries ALL BIT-EXACT first build), insert 227, STRUCTURE 51, PIPE 46, PIPE_NETWORK 1, site 1; ownership guard 0/0 inserts 227/227. Residuals: block_record 202 != 201 (built-only anonymous *A141 — the structure writer's SYNTHESIZED sphere-marker Solid3D, ACIS 7.0 sphere on layer 0; the oracle's sphere markers are asmheaded records on C-STRM-STRC); alignment 6 != 7 ('Main Road' refused — the SAME fit-validation refusal as Labels-2b, curves [arc,arc,arc,None,None]); profile 2 != 4 (cascade); alignment_label_group MISSING (14 refused record forms); assembly + corridor DECODE-ONLY; tin derived triangle-COUNT drift 11684 != 11967 and 800 != 818 (~2%, retriangulation at new volume); built census CONNECTOR 182 vs 180. 1536595 bytes.",
+   "L2": "oracle open NO dialog, AUDIT 2208 entities 0 null/erased; built open NO dialog (25.8 s — heavy file, no wedge), AUDIT 2142 entities nullOrErasedReferences 1 (oracle 0) — LOCALIZED codec-side: 2 of the built file's 182 connectors carry a NULL pair reference (handles 22369/22373; refs [(0,4),(0,3),(0,4),(22367|22371,5)] — owning part valid, both owning parts are AECC_PIPE Corrugated Metal records); the oracle's 180 connectors have ZERO null pairs. Close discardChanges:true (discardedChanges:false)",
+   "L3": "NO EQUALITY — written-family classes ALL == (ARC 123, LINE 1032, LWPOLYLINE 322, POLYLINE 57, SOLID 1, TEXT 86, LEADER 4, INSERT 227, AECC_PIPE 46, AECC_STRUCTURE 51, AECC_NETWORK 1, AECC_PARCEL 1, AECC_TIN_SURFACE 2); deltas: HATCH 43->0 + ACAD_TABLE 1->0 (unwired carries), AECC_ASSEMBLY 1->0 + AECC_SUBASSEMBLY 4->0 + AECC_CORRIDOR 1->0 (PKT-chained decode-only), AECC_ALIGNMENT 7->5 + AECC_PROFILE 4->2 (the Main Road refusal + cascade), label groups 14->0 (refused record forms), AECC_NETWORK_PART_CONNECTOR 180->182 (the +2 null-pair connectors); ctx Drawing1 identical before==after",
+   "verdict": "HEADLINE PASS at the written families (13/13 app-exact incl. the network volume shape and all four new carries); residuals are three distinct mechanisms: unwired carries (hatch/table), the curve-fit refusal cascade (Main Road), and the writer's connector pair synthesis (gap I-3)"
+  }
+ ],
+ "new gaps": [
+  {
+   "id": "I-1",
+   "file": "Labels-2b.dwg (shape) + Quantities-6.dwg ('Main Road')",
+   "family": "AeccDbAlignment rebuild — the curve-fit decode tail",
+   "gap": "the alignment decoder emits a vertex list whose curve slots decode None where the geometry turns (Labels-2b 'West Street': 4 vertices, curves [None,None], v2->v3 anti-parallel to v1->v2; Quantities-6 'Main Road': 7 vertices, curves [arc,arc,arc,None,None]) — the writer's fit validation then REFUSES the rebuild ('a curve has no turn or is not positive, or the curves do not fit on the lines') and every dependent record cascades (label groups 5 on 2b; profiles 2 + part of the label set on Quantities-6)",
+   "class": "DECODER (curve-fit family — the packet-F recorded 'alignment curve-fit' residual, now observed as a build REFUSAL + cascade, a new manifestation)",
+   "implementability": "likely — the refusal is the writer correctly rejecting inconsistent rebuilt geometry; the fix is decode-side (recover the arc from the doubled-back vertices or carry the stored element records), same family as #735's BestFitArc rebuild fix; NOTE: #735 was NOT in this lineage (dispatch) — if it touches this decode path, re-measure after the pending merge before designing",
+   "evidence": "packetI build logs NOTE lines (verbatim in /tmp/opencode/packetI_work/*.build.log); the anti-parallel ratio measured from the manifest vertices; L3 deltas exactly the dependent records"
+  },
+  {
+   "id": "I-2",
+   "file": "Grading-6.dwg (+ Quantities-6.dwg's assembly/corridor/subassembly)",
+   "family": "AECC_GENERAL_SEGMENT_LABEL 2; AECC_GRADING 1; AECC_FEATURE_LINE 1; AeccDbAssembly/AeccDbCorridor/AeccDbSubassembly",
+   "gap": "no pilot-bin writer families: GENERAL_SEGMENT_LABEL and GRADING decode at census only; feature_line decodes with items but the manifest family carries write:false (no standalone writer); assemblies/corridors/subassemblies are PKT-chained (recorded analyze gaps, unchanged)",
+   "class": "WRITER (known family; the packet adds the GENERAL_SEGMENT_LABEL carrier evidence — 2 records on the smallest of 5 carriers)",
+   "implementability": "GENERAL_SEGMENT_LABEL: uncertain — label-group record forms refused elsewhere (14 refused on Quantities-6), suggests the shared label-group record reader needs the general-segment shape; FEATURE_LINE: the manifest's write:false marks it designed-out of the pilot bin",
+   "evidence": "Grading-6 L3 deltas == exactly these 3 classes; manifest families/gaps sections"
+  },
+  {
+   "id": "I-3",
+   "file": "Quantities-6.dwg",
+   "family": "AECC_NETWORK_PART_CONNECTOR — connector pair synthesis",
+   "gap": "the built network carries 182 connectors vs the oracle's 180, and 2 of them (handles 22369/22373) hold a NULL pair reference with a valid owning part (both AECC_PIPE 'Corrugated Metal Pipe' records, refs (22201,5)/(22069,5)); the app audit counts nullOrErasedReferences 1 (oracle 0). Mechanism hypothesis (marked as hypothesis): the two pipes meet a PIPE rather than a structure (pipe-to-pipe connection) and the writers pair pipe-to-structure only",
+   "class": "WRITER (connect_pipe/structure connector pairing)",
+   "implementability": "likely — pair from the oracle's record form (the oracle's connector for the same ends shows the pair ref to copy); the +2 count itself also needs explaining (the writers emit a connector where the oracle carries none)",
+   "evidence": "harness probe output (connectors=180 with_null_pair_or_part=0 oracle; connectors=182 ...=2 built; owning-part decodes); app audit 1 vs 0"
+  },
+  {
+   "id": "I-4",
+   "file": "Quantities-6.dwg",
+   "family": "AcDbHatch 43 + AcDbTable 1 (unwired carries)",
+   "gap": "both decode (census-exact) but the pilot bin does not carry them: hatch needs a boundary-path carry design (paths/edges/associative refs), table needs its block-record reference carry; writers exist in-crate (write_hatch/write_table in dwg_stream_writers/object_writer/entities.rs) — the gap text in the manifest says 'no native writer wired into this bin; the crate writes some of these natively'",
+   "class": "WRITER (example-bin wiring, the b87397bf continuation)",
+   "implementability": "yes (mechanical after the carry design); the four sibling families (text/2dPolyline/solid/leader) were wired and verified BIT-EXACT in this packet as the pattern",
+   "evidence": "L3 deltas HATCH 43->0, ACAD_TABLE 1->0; analyze gaps section"
+  },
+  {
+   "id": "I-5",
+   "file": "Quantities-6.dwg",
+   "family": "block_record census +1 — the synthesized sphere-marker anonymous record",
+   "gap": "the built file has one MORE anonymous block record (*A141) than the oracle's canonical set (201): it holds the structure writer's synthesized sphere-marker Solid3D (ACIS 7.0 sphere, layer 0), while the oracle's sphere markers are asmheaded Solid3D records on C-STRM-STRC inside carried records; observed only as an L1 count drift here — the app audit's null/erased=1 is attributed to I-3's connectors, NOT to this record (built opens clean, 227/227 inserts resolve)",
+   "class": "WRITER (structure marker synthesis placement)",
+   "implementability": "uncertain — needs a look at when the structure writer creates a fresh anon record vs reusing the carried one; harmless at open (no wedge, no dialog), but it is a census drift",
+   "evidence": "manifest block_record sets: built-only *A141; member dumps (oracle *A140 asmheaded C-STRM-STRC vs built *A141 layer-0 sphere)"
+  }
+ ],
+ "reconfirmed_pre_existing": [
+  "tin triangulation parameter (Grading-6: 1212==1212 triangles, 3592 index diffs; Quantities-6: count drift 11684!=11967 / 800!=818 — the retriangulation family at new volume; both 0 RAW diffs on the carried fields)",
+  "alignment curve-fit (the I-1 refusal shape joins packet F's 'curves 4!=6' diff shape — same family, harsher manifestation)",
+  "TIN names [EG] correct on both new tin files (the N-1 closure holds)",
+  "D-2 built units header (observe: drawing_info of built files — recorded in l2l3 JSONs)",
+  "C-1 ownership guard 0/0 on ALL THREE files — EXTINCT (4th packet confirming)",
+  "the 14 refused alignment-label-group record forms on Quantities-6 (the analyze-side refused flag — the known label-group record-form pocket)"
+ ],
+ "bridge_summary": "port 7900 ONLY; driver /tmp/opencode/ct/packetI_verify.py takes /tmp/opencode/bridge.lock ITSELF, run BARE; attrib -r + attrib-verify (all 'A', no R) before EVERY built open; oracle opens readOnly:true; NO programmatic dismissal staged (brief rule — zero dialogs seen, zero wedges; no dismissal needed); every close discardChanges:true and ALL returned discardedChanges:false (nothing ever flagged modified); ctx get_civil_context before==after every leg, Drawing1 all-0 and byte-identical on all 3 legs (42 bridge calls total: 6 opens, 6 closes, 6 ctx, 12 census captures x2 sides, 6 audits — d008-logged to /tmp/opencode/writere2/d008_log_packetI.jsonl); serialized cleanly behind the concurrent packet-H/J workers via the flock",
+ "suite": "cargo test (sccache, CARGO_PROFILE_TEST_DEBUG=0, CARGO_INCREMENTAL=0) on parity/packetI post-legs (wiring b87397bf + manifests): 3452 passed / 0 failed, exit 0 (+ 14 doc-tests inside the count) — identical count to the packetF post-ship baseline (3452); full log /tmp/opencode/packetI_work/suite_full.log",
+ "disk": "65 GB free at ship (>15 floor)",
+ "artifacts": "built files + analyses + build logs /tmp/opencode/packetI_work/ and C:\\Temp\\corpus_built\\packetI\\ (attrib -r carried); l2l3 JSONs + ctx captures /tmp/opencode/packetI/; d008 log /tmp/opencode/writere2/d008_log_packetI.jsonl; oracle copies 444 md5-verified in /tmp/opencode/packetI_work/ (Quantities-6 acd7e06c…, Labels-2b 722dd277…, Grading-6 1741bb94…)"
+}
