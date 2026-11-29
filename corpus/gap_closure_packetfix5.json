@@ -1,0 +1,35 @@
+{
+ "base": "parity/packetfix5 (origin/parity/packetG@290a2304 \u2014 packet G's E-2 verification ground: the #725 merge d2d2ef0e + the packet G wiring a1badb76 + the packet G data)",
+ "wave": "D010 E-2 CLOSURE \u2014 THE DRAWN-RINGS WRITER: packet G's named closing shape 'per-parcel face carry + record reuse' \u2014 add_parcel_drawn_rings places the drawn rings each as its own parcel over its own face, overlapping neighbours WITHOUT cell-splitting, the decoded parcel-segment records REUSED (adopted where the extents match, E-1's rule), NO split machinery invoked",
+ "format": "same shape as gap_closure_packetG.json",
+ "design": {
+  "oracle_storage": "the census AeccDbFace 57 counts RECORDS (AECC_PARCEL holds sites and parcels in one record form; the app shows both as AeccDbFace): 1 site record + 56 parcel records, each carrying its DRAWN RING (the graphic's extents rectangle as drawn, 4 corners, closed) + its label point; 102 AECC_PARCEL_SEGMENT records, edge ids 1..102, each its extents rectangle + label point. Exactly 3 of 56 rings equal a segment's extents rectangle (parcel#10->record#10, #13->#16, #52->#11) \u2014 the E-1 ring_is_the_extents rule fires for exactly those; the other 53 rings have no matching record (the true boundaries are unions of lot lines whose geometry lives in the container's node/edge tables, NOT decoded \u2014 the union incidence is structurally undecodable from records). The 56 rings genuinely overlap as drawn: 233 of 1540 rectangle pairs overlap \u2014 the app stores them unarranged",
+  "writer": "add_parcel_drawn_rings(doc, site, rings: &[DrawnRing], layer) \u2014 batch (one call places the whole drawn set: a per-ring entry point would re-read the container through members_of, whose arrangement re-derivation cell-splits the overlaps and refuses the form). DrawnRing = typed inputs: the decoded ring corners + the decoded label point (no raw passthrough; create-form constants are write_parcel's own \u2014 the WC64 default parcel style, the default area label style). Record reuse: a ring whose extents rectangle the set carries joins UNDER that record (member_record), each record at most once; every other ring takes the reserved recordless slot (E-1's shape); no segment record is ever written by this writer. Face carry: each ring arranged ALONE (build on the single member) and the per-ring arrangements MERGED (arrangement::drawn_rings) \u2014 nodes/edges/half-edges concatenate, ring r's face renumbered r+2, outside face 1 keeps every ring's outer entries; NO crossing nodes, NO split pieces. Parcel records: write_parcel's form \u2014 number in ring order, one face id (2..57), the label AS GIVEN, the graphic sketching the ring closed (graphic_image rebuild from the decoded corners, the #665 pattern)",
+  "container": "write_container factored: write_container_arranged carries a GIVEN arrangement (the drawn-rings merge); write_container keeps deriving build() from the members (all prior behavior unchanged)"
+ },
+ "wiring": "examples/corpus_roundtrip.rs: the composed multi-parcel shape (parcel_segment family present AND >1 parcel \u2014 Assembly-1a is the only corpus manifest of that shape) now places the drawn set through add_parcel_drawn_rings (segments first, E-1's composition order). The single-parcel composed shape (Align-2/3/4) keeps E-1's add_parcel_without_segment; the solo shapes (Labels-Parcels, Parcel-2C) keep add_parcel. #725's add_parcel_meeting is untouched \u2014 a new entry point, not a replacement; no corpus shape routes to it any more",
+ "suite": "3455 passed / 0 failed (82 ignored, 342 test binaries, exit 0) \u2014 >= packet G's 3453 (+2 drawn-rings tests)",
+ "gates": {
+  "assembly_1a_L1": "census 13/13 EXACT (AeccDbFace 57==57, AECC_PARCEL_SEGMENT 102==102 \u2014 was 224/152 on packet G); parcel 56/56 BIT-EXACT (labels + drawn rings; was 223!=56); parcel_segment 102/102 BIT-EXACT; build ZERO NOTEs (packet G: 6 label-refusal NOTEs); ownership guard 0/0; 9 other families BIT-EXACT; pre-existing only: alignment 2 last-ulp pairs + curves[1..2] None!=arc (the recorded curve-fit gap), tin #11 retriangulation",
+  "twins": "Align-2/3 (E-1 path) + Labels-Parcels + Parcel-2C (solo paths): record-level IDENTICAL to base builds from origin/parity/packetG (source path normalized; 11/43 and 1/10 refusals unchanged \u2014 the recorded plain behavior); add_parcel_meeting untouched",
+  "app_leg": "see l2l3 field"
+ },
+ "reconfirmed_pre_existing": [
+  "tin #11 (the points writer retriangulates)",
+  "alignment curve-fit (2 last-ulp pairs + curves[1..2] None vs arc)",
+  "Align-2/3 parcel name/label (Parent_Tract \u2014 the recorded parcel-name note)"
+ ],
+ "gaps": [
+  {
+   "id": "E-2",
+   "file": "Assembly-1a.dwg",
+   "family": "parcel",
+   "gap": "CLOSED codec-side by the drawn-rings writer (this packet): packet G's named closing shape implemented \u2014 per-parcel face carry + record reuse, no arrangement. App-side: see the l2l3 field"
+  }
+ ],
+ "app_leg": {
+  "status": "PENDING-BLOCKED",
+  "detail": "the host queue is wedged by another worker's save_drawing job (blockedByDialog, an 'AutoCAD Message' since 10:19 UTC); the leg (attrib -r staged built, readOnly oracle+built opens, NATIVE census, audit, close discardChanges \u2014 driver /tmp/opencode/ct/packetfix5_verify.py, built staged C:\\Temp\\corpus_built\\packetfix5\\Assembly-1a.dwg attrib 'A' verified) will run when the queue clears; the built file is staged and attributed"
+ },
+ "pr": "https://github.com/hakanaktt/acadrust/pull/757 (stacked on #728 + #725; tip 81675c7e)"
+}
