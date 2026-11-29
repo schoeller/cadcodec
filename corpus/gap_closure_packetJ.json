@@ -1,0 +1,52 @@
+{
+ "base": "parity/packetJ (origin/parity/tin-harvest-fix @ d011af16 — the freshest lineage: the tin drawn-subset denominator harvest + the 16 refreshed manifests incl. grading_3a #698; upstream/main @ d7c71f50 not newer; no merges needed)",
+ "wave": "D017 PACKET J (2026-11-28/29): 3 state-unique untested-eligible corpus files × full L1/L2/L3. Family-NAME coverage was exhausted in the eligible-untested pool after packets H+I (recomputed tonight over eligibility.json @ bd2492d5: every family carried by any remaining untested-eligible file has ≥1 tested carrier); coverage resolved at the family-STATE level (packetH standard). NO src/ changes — data-only packet.",
+ "format": "same shape as gap_closure_packetF.json",
+ "suite": "cargo test (sccache, CARGO_PROFILE_TEST_DEBUG=0, CARGO_INCREMENTAL=0) on parity/packetJ post-legs: 3452 passed / 0 failed, exit 0, 342 suites (full log: /tmp/opencode/packetJ_work/suite_packetJ_full.log) — equals the packetF baseline",
+ "example_wiring": "NONE — the packet is data-only: examples/corpus_roundtrip.rs on the d011af16 lineage as-is (packetF's eb6326e1 composed-build wiring and all fix wiring already carried by the lineage branch).",
+ "pick_and_substitution": "Surface-6 + Labels-Alignments + Align-6A (rationale recorded in /tmp/opencode/packetJ_runlog.md BEFORE building). Avoided: packet H's in-flight trio (Surface-8/Survey-4A/Profile-1), packet I's in-flight trio (Quantities-6/Labels-2b/Grading-6), packet G's parcel ground (Parcel-1B/1C/1D/2A/2B), pure census twins (Grading-2, Surface-1B, 4B..7, Points-4b..4e, Align-6B/6D/7C, Labels-1a, Outer Boundary) and empty-census files (Points-1/1a, Project Management-2, Survey-4B/4C). NO substitutions needed — all three dispatched slots picked as computed.",
+ "census gates (codec analyze == eligibility.json families)": {
+  "Surface-6.dwg": "{cogo_point 2234, lwpolyline 1, tin_surface 1} EXACT (+ block_record 30 doc-wide); gaps: tin_surface.triangulation ONLY (#11, recorded)",
+  "Labels-Alignments.dwg": "{lwpolyline 1, site 1, alignment 2, alignment_label_group 4 (= MinorStation 2 + Station 2, the geompoint-ABSENT state)} EXACT (+ block_record 40); gaps: ZERO — the East Street label groups DECODE on this lineage",
+  "Align-6A.dwg": "{alignment 1, alignment_label_group 3 (trio 1/1/1), parcel_segment 1, site 1 (= Face 1), tin_surface 1} EXACT (+ block_record 54); gaps: tin_surface.triangulation ONLY (#11, recorded)"
+ },
+ "files": [
+  {
+   "file": "Surface-6.dwg",
+   "pick_reason": "the POINT-ONLY / NO-BREAKLINE surface state {COGO 2234, Polyline 1, Tin 1} — every tested surface carrier carries 3dPolyline breaklines and/or circles/block refs; the other untested surface twins are pure census twins of tested Surface-4A. First roundtrip of a points-only surface definition (fresh 2234-point volume).",
+   "L1": "PASS, ZERO build NOTEs: lwpolyline 1/1 + block_record 30/30 + cogo_point 2234/2234 all BIT-EXACT; tin_surface 0 RAW diffs, 1 derived diff (triangles 4252 vs 4385 — the #11 retriangulation residual, recorded); ownership guard leaked_members=0 leaked_into_layout=0 inserts 0/0",
+   "L2": "open NO dialog (readOnly, attrib -r verified 'A'-only before open); built AUDIT clean — nullOrErasedReferences 0; modelSpaceEntities 2236 == oracle 2236",
+   "L3": "FULL EQUALITY — oracle census {AECC_COGO_POINT 2234, AECC_TIN_SURFACE 1, LWPOLYLINE 1} == built EXACTLY; ctx Drawing1 invariant held before==after; close discardChanges:true (discardedChanges:false); built layers 2 vs oracle 65 + blockDefinitions 32 vs 33 (non-entity style-table baggage, the D-2 family — not census)",
+   "verdict": "PASS at L3 — full census equality on the never-tested points-only surface state"
+  },
+  {
+   "file": "Labels-Alignments.dwg",
+   "pick_reason": "the GEOMPOINT-ABSENT alignment label-group state {Polyline 1, Alignment 2, MinorStation 2, Station 2, Face 1} — the only corpus state where label groups ride 2 alignments with station/minor ONLY (every tested trio carrier has GeomPoint). First L1 for the #688 writer on a station/minor-only 2-alignment label set.",
+   "L1": "PASS with the RECORDED pre-existing residual: lwpolyline 1/1 + block_record 40/40 + site 1/1 BIT-EXACT; build NOTEs — alignment East Street does not REBUILD (curve-fit tail: 'a curve has no turn or is not positive, or the curves do not fit on the lines') so its 2 label groups (ALG0/ALG2) stay unbuilt → built alignment 1 != 2, alignment_label_group 2 != 4; the rebuilt alignment's own station+minor groups carry the built census. EXACTLY the eligibility NOTE on record ('the two East Street label groups stay unbuilt — the East Street alignment does not rebuild') = the #735 pending-merge curve-fit family; NOT a new flag. Ownership guard 0/0",
+   "L2": "open NO dialog (readOnly, attrib -r verified); built AUDIT clean — nullOrErasedReferences 0; modelSpaceEntities 5 (oracle 8 = the East Street alignment + its 2 groups)",
+   "L3": "EQUALITY on ALL REBUILT classes: {AECC_PARCEL 1==1, LWPOLYLINE 1==1} + the rebuilt alignment's trio 1==1; DIFFS exactly {AECC_ALIGNMENT (2,1), AECC_ALIGNMENT_STATION_LABEL_GROUP (2,1), AECC_ALIGNMENT_MINOR_STATION_LABEL_GROUP (2,1)} — ALL attributed to the recorded East Street curve-fit rebuild gap (#735 family, pending merge); ctx invariant held; close discardChanges:true (discardedChanges:false)",
+   "verdict": "PASS at L3 modulo the recorded #735 residual — the geompoint-absent label-group state roundtrips cleanly for every rebuilt class; the East Street rebuild gap stays on the #735 item, unchanged"
+  },
+  {
+   "file": "Align-6A.dwg",
+   "pick_reason": "the MINIMAL alignment composition (7 entities / 7 families: Alignment 1 + trio 1/1/1 + parcel_segment 1 + site 1 + tin 1) — the only untested Align-6-line member that is NOT a twin of a tested file (6B/6D twin tested 6C; 7C twins tested 7B); smallest alignment+parcel-segment+face+tin state in the corpus; fresh single-parcel_segment carrier on the post-E-1-fix writer.",
+   "L1": "PASS: alignment 1/1 + alignment_label_group 3/3 + parcel_segment 1/1 + site 1/1 + block_record 54/54 all BIT-EXACT; ONE informational build NOTE (parcel_segment Site 1: stored without a base curve (no graphic-image section) — rebuilt as stored; the item is BIT-EXACT); tin_surface 0 RAW diffs, 1 derived diff (triangles 1388 vs 1444 — #11, recorded); ownership guard 0/0; E-1 holds — zero parcel double-writes",
+   "L2": "open NO dialog (readOnly, attrib -r verified); built AUDIT clean — nullOrErasedReferences 0; modelSpaceEntities 7 == oracle 7",
+   "L3": "FULL EQUALITY — ALL 7 CLASSES == : oracle {AECC_ALIGNMENT 1, GEOMPOINT/MINOR_STATION/STATION_LABEL_GROUP 1+1+1, AECC_PARCEL 1, AECC_PARCEL_SEGMENT 1, AECC_TIN_SURFACE 1} == built EXACTLY; ctx invariant held; close discardChanges:true (discardedChanges:false)",
+   "verdict": "PASS at L3 — full census equality on the minimal-composition state"
+  }
+ ],
+ "headline_gates": {
+  "a_state_coverage": "CLOSED: three never-roundtripped family STATES measured — points-only surface (Surface-6, FULL EQUALITY), geompoint-absent 2-alignment label set (Labels-Alignments, clean modulo the recorded #735 East Street rebuild), minimal alignment+parcel_segment composition (Align-6A, FULL EQUALITY)",
+  "b_no_new_flags": "CLOSED: ZERO new findings — the only diffs across the packet are the two recorded residuals (#11 tin retriangulation on both tin carriers; #735-family East Street alignment curve-fit rebuild on Labels-Alignments, byte-for-byte the eligibility NOTE)",
+  "c_e1_e3_regression_watch": "CLOSED: the E-1 parcel writer shows zero double-writes on the fresh parcel_segment carrier; E-3-class MinorStation groups MANAGED app-side everywhere (1==1 on both label carriers); C-1 ownership guard 0/0 on ALL THREE built files"
+ },
+ "reconfirmed_pre_existing": [
+  "#11 tin triangulation parameter (Surface-6 triangles 4252 vs 4385; Align-6A 1388 vs 1444 — derived only, 0 RAW diffs both)",
+  "#735-family alignment curve-fit rebuild (Labels-Alignments East Street does not rebuild — exactly the recorded eligibility NOTE; the 6A alignment rebuilds clean)",
+  "D-2 built style-table baggage (built layers 2-4 vs oracle 65-159; blockDefinitions within 1 — non-entity, not census)",
+  "C-1 ownership: guard 0/0 on ALL THREE files — EXTINCT",
+  "E-1 parcel writer: parcel_segment BIT-EXACT 1/1 on the fresh minimal carrier, zero double-writes"
+ ],
+ "bridge_summary": "3 legs x 6 d008-logged calls = 18 calls ALL ok=True (d008: /tmp/opencode/writere2/d008_log_packetJ.jsonl; census/info/count/audit captured per side via ct_seq3 tags in /tmp/opencode/ct/cap.*); 6 opens ALL NO dialog (oracle + built readOnly:true); 6 closes discardChanges:true ALL discardedChanges:false; get_civil_context before/after EVERY leg, ctx0==ctx1 on all 3; attrib -r + attrib-verify ('A' only) before every built open; port 7900 only; driver /tmp/opencode/ct/packetJ_verify.py run BARE (takes /tmp/opencode/bridge.lock itself); no wedge, ZERO writes, zero dialogs; artifacts /tmp/opencode/packetJ/ + built staged C:\\Temp\\corpus_built\\packetJ\\"
+}
