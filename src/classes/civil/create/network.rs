@@ -205,6 +205,21 @@ pub(super) fn ensure_definition_with(
 /// `radius` touching the insertion point from below, on layer 0. The
 /// application places it at each part of the size and takes the part's
 /// extents from it.
+///
+/// The marker is required, not removable: every structure part definition
+/// the tutorial corpus stores references one or two such body blocks (2026
+/// 11-29 probe of Quantities-6 and Pipe Networks-2: 32 and 6 structure
+/// definitions, each hard-pointing two distinct anonymous single-Solid3D
+/// blocks; a definition without a body block appears in no oracle), and the
+/// application's own default parts list gives a new structure the Null
+/// Structure family whose bounding shape is this sphere. The one anonymous
+/// record the writer adds beyond an oracle's set is exactly this marker for
+/// the writer's Null Structure definition — the count drift the packets
+/// recorded (built Quantities-6 202 vs 201, Pipe Networks-2 20 vs 19) is
+/// that definition's bounding shape, present because the manifest builder
+/// rebuilds the network on the writer's default definition pair rather than
+/// the oracle's catalog definitions (the census-side `AECC_NETWORK_PART_DEF`
+/// gap), not a stray record.
 fn body_block(doc: &mut CadDocument, body: Option<crate::entities::acis::SatDocument>) -> Result<Handle, DxfError> {
     use crate::entities::{Block, BlockEnd, Solid3D};
     use crate::tables::BlockRecord;
