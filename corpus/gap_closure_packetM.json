@@ -1,0 +1,73 @@
+{
+  "base": "parity/packetM (origin/parity/tin-harvest-fix @ d011af16, data-only — no src changes)",
+  "wave": "D017 PACKET M corpus roundtrip (2026-11-29): 3 files x full L1/L2/L3 — Survey-5B (the state-unique parcel-segment labeling/table carrier the sweep mis-recorded as a twin), Parcel-3A (the profile-free #735 isolation + #688-family denominators in the cogo+parcel mass), Pipe Networks-2 (the pipe stack at its second, connector-ratio-distinct composition)",
+  "format": "same shape as gap_closure_packetC.json: per-file census gates + L1/L2/L3 verdicts; gap entries carry id/file/family/gap/class/implementability/evidence",
+  "suite": "cargo test (sccache, CARGO_PROFILE_TEST_DEBUG=0, CARGO_INCREMENTAL=0) on parity/packetM post-legs (data-only): 3452 passed / 0 failed, exit 0 (+ 14 doc-tests passed) — lineage d011af16, no src changes",
+  "bridge_protocol": "port 7900 only; flock /tmp/opencode/bridge.lock around every session (driver /tmp/opencode/ct/packetM_verify.py run BARE); attrib -r + attrib-verify ('A'-only) before EVERY built-file open; oracle + built open readOnly:true; get_civil_context before/after every leg (Drawing1 all-0 all legs); every close discardChanges:true; read-only C# inventory only (D008-logged to /tmp/opencode/writere2/d008_log_packetM.jsonl); ZERO dialogs on all 6 opens; audits 0 null-or-erased BOTH sides on all three files; model-space deltas reconcile EXACTLY with the census diffs on all three (31/12/125)",
+  "census gates (codec analyze @ d011af16 == recorded sweep census)": {
+    "Survey-5B.dwg": "{GENERAL_SEGMENT_LABEL:38, GRADING:5, PARCEL_SEGMENT:33, PARCEL_SEGMENT_LABEL:35, PARCEL_SEGMENT_TABLE:1, SVFIGURE:8, BlockReference:26, Line:1, MText:8, Face:167} EXACT (10/10)",
+    "Parcel-3A.dwg": "{COGO_POINT:2405, PARCEL_SEGMENT:78, Arc:62, Circle:21, Line:144, LwPolyline:4, Alignment:5, GeomPointLabeling:2, MinorStationLabeling:5, StationLabeling:5, Face:35, Tin:1} EXACT (12/12)",
+    "Pipe Networks-2.dwg": "{CSVGRID:1, NETWORK:1, NETWORK_PART_CONNECTOR:36, PIPE:9, STRUCTURE:10, VALIGNMENT_STATION_LABEL_GROUP:1, Alignment:2, GeomPoint:1, MinorStation:1, Station:2, Assembly:1, Corridor:1, Face:1, GraphProfile:1, ProfileDataBand:1, Subassembly:8, Tin:3, VAlignment:2} EXACT (18/18)"
+  },
+  "files": [
+    {
+      "file": "Survey-5B.dwg",
+      "pick_reason": "the coverage sweep's prose claimed 'Survey-5B == Survey-4D census-exact' but the recorded census files show 5B ADDS AECC_PARCEL_SEGMENT_LABEL 35 + AECC_PARCEL_SEGMENT_TABLE 1 (+2 GENERAL_SEGMENT_LABEL) — the only corpus carrier of the parcel-segment labeling/table pair; first-class recording + second-carrier cross-check of L's Survey-4D verdicts",
+      "L1": "census gate 10/10 EXACT (0 analyze gaps); block_record 41/41 + insert 26/26 + line 1/1 + mtext 8/8 BIT-EXACT; site 158/159 (site[158] name ''/desc 'Administrator' -> 'SITE'/'' — the same single-site delta Survey-4D recorded); parcel 8->3 (5x E-2 + 1x L-1); parcel_segment 33->0 + site-name refusal = L-1 reproducing exactly; survey_figure/GSL/GRADING/PSL/PST census-side (no bin writers)",
+      "L2": "open NO dialog; AUDIT oracle 322/0/0, built 197/0/0 ZERO exceptions (delta 125 == the census-side set + L-1/E-2 exactly); closed discardChanges:true",
+      "L3": "FULL-EQUALITY NO — diffs exactly the L1-predicted set: {PSL 35->0, PST 1->0, GSL 38->0, GRADING 5->0, SVFIGURE 8->0, PARCEL_SEGMENT 33->0, PARCEL 167->162}; ALL 3 geometry classes == (INSERT 26, LINE 1, MTEXT 8). PASS at L3 on every carried class",
+      "verdict": "PASS at L3 on every carried class; M-1 recorded census-side; L-1 + E-2 cross-confirmed on a second carrier"
+    },
+    {
+      "file": "Parcel-3A.dwg",
+      "pick_reason": "untested intersection of wired families: 5 alignments + 12 alignment label groups (#688-family denominators at their largest count outside the tested Align carriers) inside the 2767-ent cogo+parcel mass (2405 COGO + 78 segments); PROFILE-FREE by design — isolates the #735 alignment-leg that Intro-2's cascade confounded with its dependent profile stack",
+      "L1": "census gate 12/12 EXACT; arc 62/62 + line 144/144 + circle 21/21 + lwpolyline 4/4 + cogo_point 2405/2405 + parcel_segment 78/78 + block_record 33/33 + site 1/1 ALL BIT-EXACT (cogo+parcel mass bit-exact on a second carrier after Intro-2); alignment 5->1 (4x #735 curve-fit refusal, PROFILE-FREE); alignment_label_group 12->3 — the three Alignment-(1) groups (Station/MinorStation/GeomPoint) carried CONTENT BIT-EXACT (only build-ordinal keys shifted ALG5->ALG1/ALG10->ALG2, a naming artifact of the refused alignments); tin #11 triangle-index diffs; parcel 34->16 (18x E-2 at 78-segment volume)",
+      "L2": "open NO dialog; AUDIT oracle 2767/0/0, built 2736/0/0 ZERO exceptions (delta 31 == 13 alignment-stack + 18 E-2 exactly); closed discardChanges:true",
+      "L3": "FULL-EQUALITY NO — diffs exactly the L1-predicted set: {AECC_ALIGNMENT 5->1, STATION 5->1, MINOR_STATION 5->1, GEOMPOINT 2->1, AECC_PARCEL 35->17}; ALL 8 other classes == incl. COGO_POINT 2405==2405, PARCEL_SEGMENT 78==78, TIN_SURFACE 1==1. PASS at L3 on every carried class",
+      "verdict": "PASS at L3 on every carried class; M-2 isolation evidence recorded (the packet's key result)"
+    },
+    {
+      "file": "Pipe Networks-2.dwg",
+      "pick_reason": "the wired pipe/structure/network stack at its second composition: PIPE 9 / STRUCTURE 10 / NETWORK_PART_CONNECTOR 36 (the pool's largest connector count, 4.0/pipe vs tested 3B's part-mix) + 3 TIN surfaces in-carrier (tin writer at 3x); family set == tested 3B (volume-variant), picked over twin 1C (5/6) as the larger, ratio-distinct state",
+      "L1": "census gate 18/18 EXACT; the whole pipe stack BIT-EXACT at the new part-mix: pipe 9/9 + structure 10/10 + pipe_network 1/1 + connector 36/36 + alignment 2/2 + alignment_label_group 4/4 + profile 2/2 + profile_view 1/1 + site 1/1; block_record 19/19 bit-exact, built 20 = +1 anon '*A20' (I-5, attributed); CSVGRID + VALIGNMENT_STATION_LABEL_GROUP census-side; tin 3/3 carried, names + point sets EXACT (EG 778 pts, Corridor Surface 2624, ROAD1_SURF 0/0 shell), 2 of 3 with #11 triangle-index/count diffs (1388->1444, 4827->5152)",
+      "L2": "open NO dialog; AUDIT oracle 82/0/0, built 70/0/0 ZERO exceptions (delta 12 == the decode-only set exactly); closed discardChanges:true",
+      "L3": "FULL-EQUALITY NO — diffs exactly the recorded census-side/decode-only set: {VALIGNMENT_STATION_LABEL_GROUP 1->0, CSVGRID 1->0, ASSEMBLY 1->0, CORRIDOR 1->0, SUBASSEMBLY 8->0}; ALL 13 carried classes == incl. NETWORK 1==1, CONNECTOR 36==36, PIPE 9==9, STRUCTURE 10==10, TIN_SURFACE 3==3. PASS at L3 on every carried class — the pipe stack's second composition is app-exact",
+      "verdict": "PASS at L3 on every carried class (the packet's cleanest leg)"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "M-1",
+      "file": "Survey-5B.dwg (only carrier in the corpus)",
+      "family": "AECC_PARCEL_SEGMENT_LABEL (35) + AECC_PARCEL_SEGMENT_TABLE (1)",
+      "gap": "HARNESS-SCOPE (census-side, recorded first-class): the parcel-segment labeling/table pair has no bin analyze/build wiring and no writer; the corpus's ONLY carrier is Survey-5B at 35 labels + 1 table. Recorded at census so the coverage math carries it; a future harness-wiring round would pick this file. The sibling GENERAL_SEGMENT_LABEL 38 / GRADING 5 / SVFIGURE 8 / PARCEL_SEGMENT 33 state on this file is already recorded census-side (packet-L Survey-4D precedent).",
+      "class": "HARNESS-SCOPE (bin does not wire the families; no writer exists) — same class as packet-L's Survey-4D census-side recording",
+      "implementability": "implementable later — needs bin analyze/build wiring for the pair (survey/labeling harness scope), not a codec writer",
+      "evidence": "/tmp/opencode/packetM/packetM_work/Survey-5B.manifest.json (families + census), /tmp/opencode/packetM/l2l3_Survey-5B.dwg.json (L3 diffs)"
+    },
+    {
+      "id": "M-2",
+      "file": "Parcel-3A.dwg (isolation leg; sharpens the recorded #735 family)",
+      "family": "alignment writer curve-fit refusal (the #735 family) — PROFILE-FREE isolation",
+      "gap": "NEW EVIDENCE for the KNOWN #735 residual (not a new defect): packet-L's Intro-2 leg observed the curve-fit refusal cascade TOGETHER with its dependent stack (6 alignments -> 12 profiles -> 6 profile_views + data-bands + VAlignment label groups), leaving 'intrinsic to the alignment writer vs dependent-stack effect' open. Parcel-3A has NO profiles/views/bands/VAlignments — and 4/5 alignments STILL refuse with the identical error ('a curve has no turn or is not positive, or the curves do not fit on the lines'). The refusal is therefore INTRINSIC to the alignment writer's curve handling. Additionally: the 9 label groups whose parent alignments refuse are refused transitively ('alignment ... missing') — the #688-family writers are healthy (the 3 carried Alignment-(1) groups are content bit-exact and app-live 1/1/1).",
+      "class": "EVIDENCE (narrows the recorded #735 residual; no new code path implicated)",
+      "implementability": "feeds the standing #735 fix: the repro surface is now 'any alignment whose curves fail the fit check', independent of profile machinery",
+      "evidence": "/tmp/opencode/packetM/packetM_work/Parcel-3A.build.log (4x alignment + 9x label-group refusal NOTEs, zero profile machinery in the file); /tmp/opencode/packetM/l2l3_Parcel-3A.dwg.json (app census 5->1/5->1/5->1/2->1)"
+    },
+    {
+      "id": "M-3",
+      "file": "all three built files (Parcel-3A, Pipe Networks-2, Survey-5B)",
+      "family": "audit blockDefinitions vs codec block_record scope divergence",
+      "gap": "OPEN OBSERVATION (unknown, recorded per D007): the app audit's blockDefinitions count does not equal the codec's block_record count on the BUILT files (PN-2 app 10 vs codec 20; Survey-5B 43 vs 41; Parcel-3A 35 vs 33) while the ORACLE side diverges differently (PN-2 app 21 vs codec 19). Census and model-space legs are unaffected and fully reconciled; which side's definition scope is 'right' (layout-block filtering? xref/anonymous exclusion?) is UNKNOWN.",
+      "class": "OBSERVATION (no defect claim — needs a dedicated probe before any fix)",
+      "implementability": "unknown — needs a probe enumerating the app's block-definition list vs the codec record walk on one built file",
+      "evidence": "/tmp/opencode/packetM/l2l3_*.json (audit blocks in oracle/built info) vs /tmp/opencode/packetM_work/*.built_analysis.json (codec block_record counts)"
+    }
+  ],
+  "anomalies": [
+    "coverage-sweep correction: packet-L's prose 'Survey-5B == Survey-4D census-exact' is WRONG per the recorded census files (5B adds PARCEL_SEGMENT_LABEL 35 + PARCEL_SEGMENT_TABLE 1) — caught by re-auditing the sweep's own data before the pick; the pick rationale was recorded against the data, not the prose",
+    "first corpus_roundtrip build attempt was SIGTERM'd by the 600 s background-shell cap mid-example-compile (deps cached); incremental restart finished clean — no code impact",
+    "Parcel-3A oracle copy initially missing from the staging cp (Grading-8 was copied instead for the avoidance record); caught by the analyze leg's file-not-found, copied + md5-verified (d8123c2b…) before any leg ran",
+    "ctx0 on all legs caught Drawing1 active-and-empty (the benign concurrent-worker pattern packetL also recorded; no Drawing1 write anywhere)"
+  ]
+}
