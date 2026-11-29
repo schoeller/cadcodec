@@ -1,0 +1,82 @@
+{
+ "base": "parity/packetK (origin/parity/tin-harvest-fix @ d011af16 — the freshest lineage: tin drawn-subset denominator harvest + #698 graded-site manifest coverage; verified unchanged at fetch; upstream/main @ d7c71f50 not newer)",
+ "wave": "D017 PACKET K (2026-11-29): 3 untested-eligible-pool corpus files × full L1/L2/L3. Eligible-pool family-NAME coverage stays exhausted after H+I+J (29 untested-ELIGIBLE files remain, every one a census twin/variant of a tested file); per the packet-I precedent the round covered the ZERO-CARRIER families in DEFERRED carriers — the never-roundtripped SAMPLE-LINE/SECTION stack (11+ zero-carrier families, pilot-bin-wired core, no new wiring needed) — plus the eligible pool's one genuine writer-path state (the smallest meet-form parcel carrier).",
+ "format": "same shape as gap_closure_packetJ.json; NEW gap ids K-1..K-3 below; known residuals referenced, NOT re-flagged",
+ "example_wiring": "NONE — data-only packet: examples/corpus_roundtrip.rs on the d011af16 lineage as-is (the sample-line/section-stack analyze+build wiring already carried: sample_line_group/sample_line/section/section_view families, lines 1431–1550 + 2208–2246).",
+ "pick_and_substitution": "Sections-Project-Objects + Sections-Data-Band + Parcel-1B (rationale recorded in /tmp/opencode/packetK_runlog.md BEFORE building). Avoided: the H/I/J in-flight-and-done six+three, Mass Haul-1/2 (unique families census-only in the bin — no writers — and the rest of their census is the same section stack at bigger volume), Assembly-1b/1c (E-2 ground at 157 segments), Assembly-2a/2b (census-only label fams, PKT-chained subassembly), Part Builder-1b/2 (AECCU_COL_* unimplementable, recorded), Intro-2 (2.8k ents, all covered), and the eligible twins/empty-census remainder. NO substitutions needed.",
+ "census gates (codec analyze == eligibility.json families)": {
+  "Sections-Project-Objects.dwg": "22/22 EXACT, ZERO drift (incl. the never-roundtripped SAMPLE_LINE 19 / SECTION 38 / SECTION_CORRIDOR 19 / SampleLineGroup 2 / SampleLineLabeling 2 / GraphCrossSection 19 / SectionDataBandLabeling 19 / VAlignment crest+sag 4+4 / MvBlockRef 21); 15 manifest families, 9 gaps (all recorded families: #11 tin ×2, sample_line swath ×19, SectionCorridor, SPO-form GraphCrossSection frame-None, PKT assembly+subassembly, corridor decode-only, VAlignment crest/sag label groups)",
+  "Sections-Data-Band.dwg": "21/21 EXACT, ZERO drift; 12 manifest families incl. sample_line 91, section 273, AND section_view 53 with DECODED FRAMES + full band data (a second GraphCrossSection storage variant vs SPO's frame-None form); 8 gaps (same recorded families)",
+  "Parcel-1B.dwg": "2/2 EXACT, ZERO drift (PARCEL_SEGMENT 13, Face 3); 4 manifest families {block_record 33, site 1, parcel 2, parcel_segment 13}, ZERO gaps — the meet-form composed shape"
+ },
+ "files": [
+  {
+   "file": "Sections-Project-Objects.dwg",
+   "pick_reason": "FIRST roundtrip of the sample-line/section stack — 11+ zero-carrier families — at its SMALLEST corpus carrier (202 ents vs 489–955 elsewhere); plus AecDbMvBlockRef 21 (mv-block refs at real count, never roundtripped).",
+   "L1": "PASS: polyline3d 3/3 + circle 16/16 + line 2/2 + block_record 61/61 + insert 13/13 + site 1/1 + profile 4/4 + profile_view 2/2 + sample_line_group 2/2 ALL BIT-EXACT — sample_line_group is a FIRST-EVER carried family and lands bit-exact; assembly 0 RAW (1 derived: origin None — the recorded packet-I note); tin 0 RAW (derived 1388≠1444, 3423≠3440 — #11 recorded); alignment 2 RAW last-ulp vertex pairs (the recorded Profile-1 drift family); corridor DECODE-ONLY (recorded). ONE build NOTE: sample line SL19 'the station is off the alignment' → sample_line 18≠19 + section 18≠38 = the SL19 refusal cascade (NEW gap K-1). Ownership guard 0/0, inserts 13/13.",
+   "L2": "open NO dialog (readOnly, attrib -r verified 'A'-only before open); built AUDIT CLEAN — 85 model-space entities, nullOrErasedReferences 0 (oracle 202/0)",
+   "L3": "FULL-EQUALITY NO — diffs EXACTLY the L1-predicted gap set: {AECC_SECTION 38→18, AECC_SAMPLE_LINE 19→18} (K-1 SL19 cascade), {AECC_GRAPH_SECTION_VIEW 19→0, AECC_SECTIONDATABAND_LABELGROUP 19→0} (the SPO frame-None view form — recorded analyze gap, no wiring), {AECC_SECTION_CORRIDOR 19→0} (recorded), {AECC_SUBASSEMBLY 7→0} (PKT-chained), {VAlignment crest/sag 4+4→0} (no standalone writer — recorded), {AECC_SAMPLELINE_LABELING 2→0} (no standalone writer — recorded), {AECC_CORRIDOR 1→0} (decode-only). ALL 13 BUILT CLASSES == (ALIGNMENT 3, ASSEMBLY 1, PARCEL 1, PROFILE 4, PROFILE_VIEW 2, SAMPLE_LINE_GROUP 2, TIN 2, CIRCLE 16, INSERT 13, LINE 2, POLYLINE 3 — every carried class app-exact incl. the FIRST-EVER sample_line_group). ctx: ctx0 caught an interleave (another worker's drawing active at capture); Drawing1 invariant verified on the other two legs; close discardChanges:true (discardedChanges:false)",
+   "verdict": "PASS at L3 on every carried class — zero unexpected diffs; the stack opens CLEAN in the app (audit 0/0)"
+  },
+  {
+   "file": "Sections-Data-Band.dwg",
+   "pick_reason": "the section stack AT VOLUME (91/273/91/53/53) + three zero-carrier families SPO lacks (SECTION_GRADEBREAK_LABEL_GROUP 53, SECTION_VIEW_DEPTH_LABEL 3, SHEET 14); dominates its twins Grade-Label/Plan-Production-Sheets/Earthworks-1/2. First at-volume exercise of the wired section writer.",
+   "L1": "PASS with two NEW localization findings: block_record 32/32 + site 1/1 + profile 4/4 + profile_view 2/2 + sample_line_group 1/1 BIT-EXACT; alignment 1 RAW last-ulp pair; tin 0 RAW ×3 (#11); assembly 0 RAW/1 derived (recorded); corridor DECODE-ONLY. Build: ONE NOTE (sample line SL91 'the station is off the alignment' — the SAME last-line shape as SPO's SL19, gap K-1) → sample_line 90≠91; section 90≠273 = SL91 cascade PLUS gap K-2 (the build writes sections for the FIRST surface only; the oracle carries one section per line×surface: SPO 19×2=38, SDB 91×3=273); section_view MISSING in built = gap K-3 (the manifest's view items decode group:\"\" — the group NAME is not read — so the builder's group-match silently skips all 53 views, though the band data IS decoded and rides in the manifest). Ownership guard 0/0.",
+   "L2": "open NO dialog (readOnly, attrib -r verified); built AUDIT CLEAN — 197 model-space entities, nullOrErasedReferences 0 (oracle 665/0)",
+   "L3": "FULL-EQUALITY NO — diffs EXACTLY the L1-predicted set: {AECC_SECTION 273→90, AECC_SAMPLE_LINE 91→90} (K-1 SL91 cascade + K-2 per-surface sections), {AECC_GRAPH_SECTION_VIEW 53→0, AECC_SECTIONDATABAND_LABELGROUP 53→0} (K-3 group-name decode), {AECC_SECTION_GRADEBREAK_LABEL_GROUP 53→0, AECC_SECTION_VIEW_DEPTH_LABEL 3→0, AECC_SHEET 14→0} (zero-carrier census families, no writers in the bin — the pick's recorded census-side coverage), {AECC_SAMPLELINE_LABELING 1→0, AECC_CORRIDOR 1→0, AECC_SUBASSEMBLY 7→0, VAlignment crest/sag 8→0} (recorded). ALL 10 BUILT CLASSES == (ALIGNMENT 3, ASSEMBLY 1, PARCEL 1, PROFILE 4, PROFILEDATABAND_LABELGROUP 2, PROFILE_VIEW 2, SAMPLE_LINE_GROUP 1, TIN 3 — note the ProfileDataBand label groups carry 2==2 through the profile-view band wiring). ctx invariant HELD (Drawing1 before==after); close discardChanges:true (discardedChanges:false)",
+   "verdict": "PASS at L3 on every carried class — the at-volume stack (91 lines/90 sections/3 tins/665-ent oracle) opens CLEAN (audit 0/0); K-1/K-2/K-3 fully account for the deltas"
+  },
+  {
+   "file": "Parcel-1B.dwg",
+   "pick_reason": "the eligible pool's one genuine writer-path state: pure parcel-site composition {PARCEL_SEGMENT 13, Face 3} with NO alignment/labels/tin — per packet G's shape taxonomy the composed MULTI-parcel MEET path (add_parcel_meeting), only ever exercised at Assembly-1a's 56-ring volume (E-2 overshoot 224 vs 57). Parcel-1B is the FIRST parcel_segment>1 manifest besides Assembly-1a and the SMALLEST meet-form carrier: it measures the E-2 shape at 1/4 volume post-#725.",
+   "L1": "PASS: block_record 33/33 + site 1/1 + parcel_segment 13/13 ALL BIT-EXACT — the parcel-segment carry (E-1/#728 lineage) is clean at 13-item volume; parcel 1≠2 with ONE build NOTE ('the line crosses or touches a member it may not meet') — the meet machinery REFUSES one of the 2 parcels. NOT the Assembly-1a overshoot shape (no cell-splitting): at 13-segment volume a crossing pair is REFUSED instead — the E-2 family observed at a new carrier AND a new shape (refusal, not cells); recorded as E-2-at-new-carrier, NOT re-flagged (the no-re-flag rule). Ownership guard 0/0.",
+   "L2": "open NO dialog (readOnly, attrib -r verified); built AUDIT CLEAN — 15 model-space entities, nullOrErasedReferences 0 (oracle 16/0)",
+   "L3": "FULL-EQUALITY NO — diffs EXACTLY {AECC_PARCEL: 3 vs 2}; AECC_PARCEL_SEGMENT 13==13. The refused meet parcel is the ONLY diff — the E-2 family at a 13-segment carrier refuses (3-1=2) instead of cell-splitting (Assembly-1a's 57→224): new carrier+shape data for the E-2 record, attributed NOT re-flagged. ctx invariant HELD; close discardChanges:true (discardedChanges:false)",
+   "verdict": "PASS at L3 on the parcel-segment + site state (13==13 segments, audit 0/0); the single parcel diff is the E-2 meet refusal observed at minimal volume"
+  }
+ ],
+ "new_gaps": [
+  {
+   "id": "K-1",
+   "files": ["Sections-Project-Objects.dwg", "Sections-Data-Band.dwg"],
+   "family": "sample_line",
+   "gap": "the group's LAST sample line refuses at build: 'the station is off the alignment' (SPO SL19, SDB SL91 — the SAME line slot both files). The rebuilt alignment's geometry ends (a hair) short of the oracle's final station — consistent with the last-ulp vertex drift on the same alignments (RAW diffs recorded above).",
+   "class": "writer fit/range gate vs rebuilt alignment geometry",
+   "implementability": "yes — either carry the alignment length to full f64 (the drift is 1 ulp on vertices) or relax the station range check by an epsilon; cascade: the refused line's sections stay unwritten",
+   "evidence": "build NOTEs in /tmp/opencode/packetK_work/spo.build.log + sdb.build.log; 2/3 files, both the last line of the group"
+  },
+  {
+   "id": "K-2",
+   "files": ["Sections-Project-Objects.dwg", "Sections-Data-Band.dwg"],
+   "family": "section",
+   "gap": "the build writes sections for the FIRST surface only (add_sections(group, surfaces[0])); the oracle carries one section per sample line × surface (SPO 19×2=38, SDB 91×3=273).",
+   "class": "writer wiring (build arm), not the writer itself",
+   "implementability": "yes — loop the oracle's tin surfaces through add_sections per group",
+   "evidence": "manifest section counts vs built analysis counts (18/38, 90/273) with the K-1 lines removed"
+  },
+  {
+   "id": "K-3",
+   "files": ["Sections-Data-Band.dwg"],
+   "family": "section_view",
+   "gap": "the manifest's section_view items decode group:\"\" — the view's owning sample-line-group NAME is not read from the record — so the builder's group-match (examples/corpus_roundtrip.rs build arm) silently skips ALL 53 views (no NOTEs; MISSING in built). The view frames AND the full band-group data DO decode (SDB is the second GraphCrossSection storage variant; SPO's form decodes frame=None per the recorded analyze gap).",
+   "class": "decoder (section_view group field) + builder match",
+   "implementability": "yes — read the group name off the AECC_GRAPH_SECTION_VIEW record; add_section_view + the #702 band writer already exist",
+   "evidence": "sdb.manifest.json items group:\"\" vs sample_line_group name 'SLG-1'; built census AeccDbGraphCrossSection absent"
+  }
+ ],
+ "reconfirmed_pre_existing": [
+  "#11 tin retriangulation (SPO 1388/1444 + 3423/3440; SDB 1388/1444 + 3416/3430 + 2688/2702 — derived only, 0 RAW diffs all five surfaces)",
+  "alignment last-ulp vertex drift (SPO 2 RAW pairs; SDB 1 RAW pair — the recorded Profile-1 family; likely the K-1 root cause)",
+  "assembly origin-None derived diff + PKT-chained assembly/subassembly (recorded packet-I notes)",
+  "corridor DECODE-ONLY (recorded)",
+  "VAlignment crest/sag curve label groups: no standalone writer in the pilot bin (recorded)",
+  "E-2 parcel meet-economy (packet G): re-observed at Parcel-1B as a REFUSAL at 13-segment volume (not the 224-cell overshoot) — carrier+shape data for the E-2 record; NOT a new flag"
+ ],
+ "headline_gates": {
+  "a_state_coverage": "OPENED+MEASURED: the never-roundtripped sample-line/section stack at TWO volumes (SPO 202 / SDB 665) — sample_line_group BIT-EXACT at both, sample_line/section carried with K-1/K-2 localization, section_view characterized as TWO storage variants (frame-None SPO form / frame+band SDB form) with K-3 on the group-name decode; plus the meet-form parcel carrier at minimal volume (parcel_segment 13/13 BIT-EXACT)",
+  "b_no_new_flags": "3 NEW gaps recorded (K-1 sample-line last-station refusal, K-2 per-surface sections, K-3 section_view group-name decode) — all writer-wiring/decoder-localized, zero regressions in carried families; E-2 re-observation attributed, not re-flagged",
+  "c_ownership_regression_watch": "C-1 guard 0/0 on ALL THREE built files (inserts 13/13 on the mv-block+block-ref carrier)"
+ },
+ "bridge_summary": "3 legs x 6 d008-logged calls = 18 calls ALL ok=True (d008: /tmp/opencode/writere2/d008_log_packetK.jsonl; census/info/count/audit captured per side via ct_seq3 tags in /tmp/opencode/ct/cap.*); 6 opens ALL NO dialog (oracle + built readOnly:true); 6 closes discardChanges:true ALL discardedChanges:false; attrib -r + attrib-verify ('A' only) before every built open; audits 0 null-or-erased BOTH sides on ALL THREE files (SPO 85/202, SDB 197/665, Parcel-1B 15/16); port 7900 only; driver /tmp/opencode/ct/packetK_verify.py run BARE (takes /tmp/opencode/bridge.lock itself); no wedge, zero writes, zero dialogs. ctx invariant: HELD on SDB + Parcel-1B legs; the SPO leg's ctx0 caught a concurrent-worker interleave (another worker's drawing active at capture) — no Drawing1 write anywhere; artifacts /tmp/opencode/packetK/ + built staged C:\\Temp\\corpus_built\\packetK\\",
+ "suite": "cargo test (sccache, CARGO_PROFILE_TEST_DEBUG=0, CARGO_INCREMENTAL=0) on parity/packetK post-legs: 3452 passed / 0 failed, exit 0 (full log: /tmp/opencode/packetK_work/suite_packetK_full.log) — equals the packetI/J baseline"
+}
