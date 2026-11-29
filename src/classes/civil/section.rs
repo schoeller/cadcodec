@@ -11,6 +11,18 @@
 //! A surface section links each point to the next; a corridor section's
 //! links and the code data after them are not mapped.
 //!
+//! The stored link table carries the full chain, including the two links
+//! that touch the section's ±swath-edge points (`(0, 1)` and `(n-2, n-1)`),
+//! on every one of the 2596 `AECC_SECTION` sections the nine
+//! sections-family tutorial files store (2026-11-29 live-gates round:
+//! `codec_sec_*` vs the live `SectionPoint.SegmentTo` capture). The
+//! application's live getter reports a subset of the stored chain — never a
+//! link the record lacks — omitting `(0, 1)` on 1655 sections, the last link
+//! on 1479, and deeper left-prefix runs on 913 (the rule it applies is
+//! unnamed); the 931 sections whose getter does report the full chain agree
+//! with the stored form exactly, and every coordinate the getter reports is
+//! bit-exact against the record. Read the stored form: it is the superset.
+//!
 //! A section view (`AECC_GRAPH_SECTION_VIEW`) has the profile view's
 //! graph layout (see [`super::profile`]) with shorter band records:
 //!
