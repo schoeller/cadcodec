@@ -1076,20 +1076,22 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     if !faces.is_empty() {
         let sites: Vec<&(Handle, _)> = faces.iter().filter(|(_, a)| a.parcel_site().is_none()).collect();
         if !sites.is_empty() {
-            let items: Vec<Json> = sites.iter().map(|(_, a)| {
+            // Sites resolve by identity (the ordinal key), not by name: a
+            // drawing's sites need not be named (Survey-4D holds one named
+            // ""), and the parcels and lot lines name their site by the
+            // record the reference points at.
+            let items: Vec<Json> = sites.iter().enumerate().map(|(i, (_, a))| {
                 let (name, desc) = a.face_name().unwrap_or_default();
-                serde_json::json!({ "name": name, "desc": desc })
+                serde_json::json!({ "key": format!("SITE{i}"), "name": name, "desc": desc })
             }).collect();
             families.push(serde_json::json!({ "family": "site", "count": sites.len(), "items": items }));
         }
         let parcels: Vec<&(Handle, _)> = faces.iter().filter(|(_, a)| a.parcel_site().is_some()).collect();
         if !parcels.is_empty() {
-            let site_names: BTreeMap<u64, String> = sites.iter().filter_map(|(h, a)| {
-                Some((h.value(), a.face_name()?.0))
-            }).collect();
+            let site_keys: BTreeMap<u64, String> = sites.iter().enumerate().map(|(i, (h, _))| (h.value(), format!("SITE{i}"))).collect();
             let items: Vec<Json> = parcels.iter().map(|(_, a)| {
                 let (name, _alt) = a.face_name().unwrap_or_default();
-                let site = a.parcel_site().and_then(|s| site_names.get(&s).cloned()).unwrap_or_default();
+                let site = a.parcel_site().and_then(|s| site_keys.get(&s).cloned()).unwrap_or_default();
                 // W3-3: whether the outline re-decodes as a CLOSED ring
                 // (first vertex repeated at the end) — the writer #665
                 // embeds the face boundary ring; the manifest carries the
@@ -1112,9 +1114,10 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     // site record's HardOwnership reference (#5).
     let segments: Vec<Handle> = all_of(doc, "AECC_PARCEL_SEGMENT");
     if !segments.is_empty() {
-        let site_by_container: BTreeMap<u64, String> = faces.iter().filter(|(_, a)| a.parcel_site().is_none()).filter_map(|(h, a)| {
-            let (name, _) = a.face_name()?;
-            Some((a.typed_handles().get(5).map_or(0, |r| r.0), name))
+        // The segment's container names its site record (identity, not
+        // name — a site's name may be empty, Survey-4D).
+        let site_by_container: BTreeMap<u64, String> = faces.iter().filter(|(_, a)| a.parcel_site().is_none()).enumerate().filter_map(|(i, (h, a))| {
+            Some((a.typed_handles().get(5).map_or(0, |r| r.0), format!("SITE{i}")))
         }).collect();
         let mut items = Vec::new();
         for h in &segments {
@@ -1456,6 +1459,10 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
     // group's station list decodes empty on this drawing's groups). The
     // swath widths are a parameter gap — the manifest uses a nominal one.
     let slines = all_of(doc, "AECC_SAMPLE_LINE");
+    // The lines' ordinal keys and groups: a section view names its line,
+    // not its group (Sections-Data-Band: the view's only group-shaped
+    // reference is the sample line it shows).
+    let mut line_keys: BTreeMap<u64, (String, String)> = BTreeMap::new();
     if !slines.is_empty() {
         let mut items = Vec::new();
         for (i, h) in slines.iter().enumerate() {
@@ -1467,8 +1474,10 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
                 .unwrap_or_default();
             let station = a.sample_line_station().map(jf).unwrap_or(Json::Null);
             items.push(serde_json::json!({ "key": format!("SL{i}"), "group": group_key, "station": station }));
+            line_keys.insert(h.value(), (format!("SL{i}"), group_key));
         }
-        families.push(serde_json::json!({ "family": "sample_line", "count": slines.len(), "items": items }));
+        let handles: Vec<Json> = slines.iter().map(|h| Json::from(h.value())).collect();
+        families.push(serde_json::json!({ "family": "sample_line", "count": slines.len(), "items": items, "handles": handles }));
         gaps.push(gap("sample_line.swath", slines.len(), "parameter: the line's left/right swath widths (records not decoded; nominal 10/10 used)", "yes — read the vertex records the writer itself writes (add_sample_line_through)"));
     }
 
@@ -1520,10 +1529,15 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
             .enumerate()
             .map(|(i, h)| {
                 let a = arch_of(doc, *h).unwrap();
+                // The view's group through the sample line it names (its
+                // own references never carry the group handle — the SDB
+                // form: refs hold the line, the line's sections, the
+                // view's labels; the group resolved "" when matched
+                // against the group handles directly).
                 let group_key = a
                     .typed_handles()
                     .iter()
-                    .find_map(|(v, _k)| group_keys.iter().find(|(gh, _k)| gh.value() == *v).map(|(_gh, k)| k.clone()))
+                    .find_map(|(v, _k)| line_keys.get(v).map(|(_k, g)| g.clone()))
                     .unwrap_or_default();
                 let origin = a.section_view_frame().map(|f| j2(f.origin)).unwrap_or(Json::Null);
                 let bands = band_of_sview.get(&h.value()).cloned().unwrap_or_default();
@@ -1531,7 +1545,23 @@ fn analyze(doc: &acadrust::CadDocument, source: &str, mcp_census: Option<Json>) 
             })
             .collect();
         if items.iter().any(|i| i["origin"].is_array()) {
-            families.push(serde_json::json!({ "family": "section_view", "count": sviews.len(), "items": items }));
+            // The line each view shows (oracle handles, item order) — the
+            // build's join (family-level, never compared: handles differ
+            // across the rebuild).
+            let view_lines: Vec<Json> = sviews
+                .iter()
+                .map(|h| {
+                    arch_of(doc, *h)
+                        .map(|a| {
+                            a.typed_handles()
+                                .iter()
+                                .find_map(|(v, _k)| slines.iter().find(|l| l.value() == *v).map(|l| Json::from(l.value())))
+                                .unwrap_or(Json::Null)
+                        })
+                        .unwrap_or(Json::Null)
+                })
+                .collect();
+            families.push(serde_json::json!({ "family": "section_view", "count": sviews.len(), "items": items, "lines": view_lines }));
         } else {
             gaps.push(gap("AeccDbGraphCrossSection", sviews.len(), "parameter: the view frames (section_view_frame() decodes None on these records; the writer add_section_view needs the origin)", "yes — writer exists; extend the frame grammar to this record form"));
         }
@@ -1955,8 +1985,18 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
         for item in f["items"].as_array().unwrap_or(&vec![]) {
             let name = item["name"].as_str().unwrap_or_default();
             let desc = item["desc"].as_str().unwrap_or_default();
+            // Sites resolve by ordinal key (the name may be empty,
+            // Survey-4D); the name stays a second key so a manifest that
+            // still names sites by name builds unchanged.
             match add_site(&mut doc, name, desc) {
-                Ok(h) => { site_handles.insert(name.to_string(), h); }
+                Ok(h) => {
+                    if let Some(k) = item["key"].as_str() {
+                        site_handles.insert(k.to_string(), h);
+                    }
+                    if !name.is_empty() {
+                        site_handles.entry(name.to_string()).or_insert(h);
+                    }
+                }
                 Err(e) => notes.push(format!("site {name}: {e}")),
             }
         }
@@ -2219,8 +2259,10 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
         }
     }
     // Sample lines: station per line, nominal swath (a logged gap).
+    let mut line_built: std::collections::HashMap<u64, Handle> = Default::default();
     if let Some(f) = find(&fams, "sample_line") {
-        for item in f["items"].as_array().unwrap_or(&vec![]) {
+        let oracle_handles: Vec<u64> = f["handles"].as_array().cloned().unwrap_or_default().iter().filter_map(|v| v.as_u64()).collect();
+        for (i, item) in f["items"].as_array().unwrap_or(&vec![]).iter().enumerate() {
             let gkey = item["group"].as_str().unwrap_or_default().to_string();
             let Some(gi) = group_handles.iter().position(|(n, _g, _l, _c)| *n == gkey) else { continue };
             let Some(station) = item["station"].as_f64() else { continue };
@@ -2229,51 +2271,60 @@ fn build(manifest: &Json, out: &std::path::Path) -> Result<Vec<String>, String> 
             let sname = format!("SL{}", group_handles[gi].3 + 1);
             group_handles[gi].3 += 1;
             match add_sample_line(&mut doc, group_handles[gi].1, &sname, station, 10.0, 10.0, None) {
-                Ok(h) => group_handles[gi].2.push(h),
+                Ok(h) => {
+                    group_handles[gi].2.push(h);
+                    if let Some(oh) = oracle_handles.get(i) {
+                        line_built.insert(*oh, h);
+                    }
+                }
                 Err(e) => notes.push(format!("sample line {sname} at {station}: {e}")),
             }
         }
     }
-    // Sections sample the first surface.
-    if !surface_handles.is_empty() {
+    // Sections sample EVERY surface (one section per line × surface: the
+    // oracle carries 19×2 on Sections-Project-Objects, 91×3 on
+    // Sections-Data-Band; only the first surface was looped before — gap
+    // K-2).
+    for surface in &surface_handles {
         for (_name, group, _lines, _c) in &group_handles {
-            if let Err(e) = add_sections(&mut doc, *group, surface_handles[0]) {
+            if let Err(e) = add_sections(&mut doc, *group, *surface) {
                 notes.push(format!("sections: {e}"));
             }
         }
     }
     if let Some(f) = find(&fams, "section_view") {
         let items = f["items"].as_array().cloned().unwrap_or_default();
-        // Views are matched to sample lines by order within the group.
-        let mut per_group: std::collections::HashMap<String, Vec<(usize, &Json)>> = Default::default();
-        for (i, item) in items.iter().enumerate() {
-            let g = item["group"].as_str().unwrap_or_default().to_string();
-            per_group.entry(g).or_default().push((i, item));
-        }
-        for (gname, views) in per_group {
-            let Some((_n, _g, lines, _c)) = group_handles.iter().find(|(n, _g, _l, _c)| *n == gname) else { continue };
-            for (j, (_i, item)) in views.iter().enumerate() {
-                let Some(line) = lines.get(j).copied() else { continue };
-                let Some(origin) = item.get("origin").and_then(|v| v.is_array().then(|| v2(v))) else { continue };
-                let sname = format!("SV{}", j + 1);
-                match add_section_view(&mut doc, line, &sname, origin, None) {
-                    Ok(view) => {
-                        // The view's data band label groups (the #702
-                        // writer): the decoded group carries its labels
-                        // by fields; the band lands on the rebuilt view.
-                        for band in item["bands"].as_array().cloned().unwrap_or_default() {
-                            let Ok(group) = serde_json::from_value::<acadrust::classes::civil::SectionDataBandGroup>(band["group"].clone()) else {
-                                notes.push(format!("section_view {sname}: band group fields not read"));
-                                continue;
-                            };
-                            let layer = band["layer"].as_str().filter(|s| !s.is_empty());
-                            if let Err(e) = acadrust::classes::civil::add_section_data_band_label_group(&mut doc, view, layer, &group) {
-                                notes.push(format!("section_view {sname}: band: {e}"));
-                            }
+        let view_lines: Vec<Json> = f["lines"].as_array().cloned().unwrap_or_default();
+        // Each view names its sample line (the family's "lines" carries
+        // the oracle line handles in item order; gap K-3: matching the
+        // view's own references against the group handles resolved ""
+        // and silently skipped every view). A view of a line that failed
+        // to build is noted and skipped.
+        for (j, item) in items.iter().enumerate() {
+            let built_line = view_lines.get(j).and_then(|v| v.as_u64()).and_then(|oh| line_built.get(&oh).copied());
+            let Some(line) = built_line else {
+                notes.push(format!("section_view SV{}: its sample line did not build", j + 1));
+                continue;
+            };
+            let Some(origin) = item.get("origin").and_then(|v| v.is_array().then(|| v2(v))) else { continue };
+            let sname = format!("SV{}", j + 1);
+            match add_section_view(&mut doc, line, &sname, origin, None) {
+                Ok(view) => {
+                    // The view's data band label groups (the #702
+                    // writer): the decoded group carries its labels
+                    // by fields; the band lands on the rebuilt view.
+                    for band in item["bands"].as_array().cloned().unwrap_or_default() {
+                        let Ok(group) = serde_json::from_value::<acadrust::classes::civil::SectionDataBandGroup>(band["group"].clone()) else {
+                            notes.push(format!("section_view {sname}: band group fields not read"));
+                            continue;
+                        };
+                        let layer = band["layer"].as_str().filter(|s| !s.is_empty());
+                        if let Err(e) = acadrust::classes::civil::add_section_data_band_label_group(&mut doc, view, layer, &group) {
+                            notes.push(format!("section_view {sname}: band: {e}"));
                         }
                     }
-                    Err(e) => notes.push(format!("section_view {sname}: {e}")),
                 }
+                Err(e) => notes.push(format!("section_view {sname}: {e}")),
             }
         }
     }
