@@ -173,4 +173,17 @@ write anywhere).
 
 ## SUITE + SHIP
 
-(pending)
+- [SUITE] cargo test (sccache, CARGO_PROFILE_TEST_DEBUG=0, CARGO_INCREMENTAL=0) on
+  parity/packetL post-legs: **3452 passed / 0 failed, 0 FAILED lines**
+  (/tmp/opencode/packetL_work/suite_packetL_full.log) — identical to the
+  packetI/J/K baseline. (A foreign `cargo test --release reads_the_type_after_a_lanes_only`
+  from a concurrent worker was still running during my tally — not this slot's.)
+- Verdict summary:
+  | file | L1 | L2 | L3 | verdict |
+  |---|---|---|---|---|
+  | Intro-1 | gate 20/20 EXACT; 12 families BIT-EXACT incl. parcel_segment 102/102 (largest-ever) + pipe stack in-site; diffs = E-2 + recorded residuals | audit 201/0 | 16/20 classes == incl. NETWORK 1==1 + PART_CONNECTOR 28==28 | PASS at L3 on every carried class |
+  | Survey-4D | gate 8/8 EXACT; insert 26/26 + mtext/line/block_record BIT-EXACT; NEW gap L-1 (unnamed-site parcel carrier) | audit 197/0 | 3/3 geometry classes ==; parcel delta == L-1 + E-2 | PASS at L3 on the carried state |
+  | Intro-2 | gate 14/14 EXACT; cogo 2405/2405 + parcel_segment 78/78 + arc 62/62 BIT-EXACT at scale; #735 cascade at its largest (recorded) | audit 2682/0 | 8/11 classes ==; diffs == the #735 cascade + E-2 | PASS at L3 on every carried class |
+- [SHIP] pushed origin/parity/packetL (data-only: 3 manifests + gap_closure_packetL.json
+  + this runlog; commit 4b7f5118 on d011af16). Packet L COMPLETE.
+- [DISK] target pruned after suite pass; df reported in the final message.
