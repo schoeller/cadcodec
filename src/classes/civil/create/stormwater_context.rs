@@ -37,7 +37,9 @@
 //! identity component's third text is the object's *name* — typed input,
 //! not a constant.
 
-use super::support::{bits, invalid, put_object, put_plain_object, soft_pointer, Body};
+use super::support::{add_node_child, bits, invalid, put_object, put_plain_object, soft_pointer, Body, Ref};
+use super::templates::{run, write_templates, Piece::{Children, Run}, Target, Template};
+use crate::io::dwg::dwg_reference_type::DwgReferenceType::{HardPointer, SoftPointer};
 use crate::entities::EntityType;
 use crate::error::DxfError;
 use crate::objects::{Dictionary, ObjectType};
@@ -494,9 +496,219 @@ pub fn attach_schema_root(doc: &mut CadDocument) -> Result<Handle, DxfError> {
     Ok(root)
 }
 
+// -- the pond style family (the staged re-open of the adoption wall) ------
+
+/// Style tree key of the pond style collection (recorded: the application
+/// stores the collection under this key in its styles node; the sibling
+/// storage and channel collections sit at 0xBEA0 and 0xFE80).
+const POND_STYLE_KEY: i32 = 0xBE80;
+
+/// Provenance of the pond-style templates: the C3D Sample drawing
+/// `DE_Regenwassersteuerung_2027.dwg` (the "variants2027" capture), pond
+/// style handles 0x70A8 (the collection root, styles-node child 0xBE80)
+/// and 0x70A9 (the style a pond hard-points at), display representations
+/// 0x72BB/0x72BD. Cited per D013: a sample drawing, not the reference
+/// corpus — language/region-specific; used because it is the only drawing
+/// the pond-style family is known from at this version. The records are
+/// handle-templated: the payloads below are the captured main-data bits
+/// (constant across the 2027 captures — the app-saved `v6_saved.dwg`
+/// carries length-identical records), the references are rewritten to the
+/// drawing being written, the text stream is carried as captured. The two
+/// style bodies differ from each other only in a ~34-bit date-like field
+/// region; both are carried as captured (the recorded save-state, like
+/// every constant above — not per-record passthrough).
+///
+/// The pond style collection root's fields: the key `BL 0xBE80`, the
+/// child list (`Children`), then the class body.
+#[rustfmt::skip]
+const POND_STYLE_PARENT_HEAD: &str = "005f40000";
+/// The pond style's fields: the key `BL 0x1E`, then the child list.
+#[rustfmt::skip]
+const POND_STYLE_CHILD_HEAD: &str = "478";
+/// The shared class body after the child list (1391 bits, identical in
+/// both records except the date-like region at its start — both carried
+/// as captured, see the provenance note).
+#[rustfmt::skip]
+const POND_STYLE_PARENT_BODY: &str = "a820102000080808000203e20002c0022075634cdb8020f08000b000881d58d336e00a40\
+503950542543000000180007fffa80c00000000c80aa0a84a8600000030000ffff501800\
+00000190254150950c00000060001fffea030000000032092a0a84a8600000030000ffff\
+50180000000190154150950c00000060001fffea03000000003204a82a12a18000000c00\
+03fffd40600000000640d50542543000000180007fffa80c00000000d554";
+#[rustfmt::skip]
+const POND_STYLE_CHILD_BODY: &str = "a820102000080808000203e20002d40782b3c3ad5b8020f08000b000881d58d336e00a40\
+503950542543000000180007fffa80c00000000c80aa0a84a8600000030000ffff501800\
+00000190254150950c00000060001fffea030000000032092a0a84a8600000030000ffff\
+50180000000190154150950c00000060001fffea03000000003204a82a12a18000000c00\
+03fffd40600000000640d50542543000000180007fffa80c00000000d554";
+
+/// The display representation's class body (82 bits; both captured
+/// records are bit-identical).
+#[rustfmt::skip]
+const DISP_REP_POND_BODY: &str = "d3454150001505422f810";
+
+/// The styles' text stream as captured (17 texts: two attribution strings
+/// then empties — the application writes no style name).
+const POND_STYLE_STRINGS: &[&str] = &[
+    "", "Autodesk, Inc.", "Autodesk, Inc.", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
+];
+
+/// The pond style templates: the collection root (child key `0x1E`, the
+/// default-style id) and the style it owns. References after the child
+/// ownerships, in stream order: the parent soft-points at its style and
+/// hard-points each of its seven display components at layer 0 and the
+/// ByBlock linetype; the style hard-points each component at a display
+/// component record the reference drawing carries outside the mapped
+/// object set (an `AEC_LAYERKEY_STYLE` sibling, unmapped by the codec) —
+/// written null here, the form the records themselves use for absent
+/// records — and at the ByLayer linetype.
+#[rustfmt::skip]
+const POND_STYLE_TEMPLATES: &[Template] = &[
+    Template {
+        dxf: "AECC_POND_STYLE",
+        owner: Target::Null,
+        children: &[(0x1e, 1)],
+        fields: &[Run(34, POND_STYLE_PARENT_HEAD), Children, Run(1391, POND_STYLE_PARENT_BODY)],
+        refs: &[
+            (SoftPointer, Target::Record(1)),
+            (HardPointer, Target::Layer0), (HardPointer, Target::ByBlock), (HardPointer, Target::Null),
+            (HardPointer, Target::Layer0), (HardPointer, Target::ByBlock), (HardPointer, Target::Null),
+            (HardPointer, Target::Layer0), (HardPointer, Target::ByBlock), (HardPointer, Target::Null),
+            (HardPointer, Target::Layer0), (HardPointer, Target::ByBlock), (HardPointer, Target::Null),
+            (HardPointer, Target::Layer0), (HardPointer, Target::ByBlock), (HardPointer, Target::Null),
+            (HardPointer, Target::Layer0), (HardPointer, Target::ByBlock), (HardPointer, Target::Null),
+            (HardPointer, Target::Layer0), (HardPointer, Target::ByBlock), (HardPointer, Target::Null),
+        ],
+        strings: POND_STYLE_STRINGS,
+    },
+    Template {
+        dxf: "AECC_POND_STYLE",
+        owner: Target::Record(0),
+        children: &[],
+        fields: &[Run(10, POND_STYLE_CHILD_HEAD), Children, Run(1391, POND_STYLE_CHILD_BODY)],
+        refs: &[
+            (SoftPointer, Target::Null),
+            (HardPointer, Target::Null), (HardPointer, Target::ByLayer), (HardPointer, Target::Null),
+            (HardPointer, Target::Null), (HardPointer, Target::ByLayer), (HardPointer, Target::Null),
+            (HardPointer, Target::Null), (HardPointer, Target::ByLayer), (HardPointer, Target::Null),
+            (HardPointer, Target::Null), (HardPointer, Target::ByLayer), (HardPointer, Target::Null),
+            (HardPointer, Target::Null), (HardPointer, Target::ByLayer), (HardPointer, Target::Null),
+            (HardPointer, Target::Null), (HardPointer, Target::ByLayer), (HardPointer, Target::Null),
+            (HardPointer, Target::Null), (HardPointer, Target::ByLayer), (HardPointer, Target::Null),
+        ],
+        strings: POND_STYLE_STRINGS,
+    },
+];
+
+/// The entity's pond style hard pointer, `None` without one.
+fn pond_style_of(doc: &CadDocument, entity: Handle) -> Option<Handle> {
+    match doc.get_entity(entity) {
+        Some(EntityType::Extended(x)) => match &x.data {
+            crate::entities::ExtendedEntityData::Arch(a) => {
+                let sw = a.stormwater()?;
+                (sw.style != 0).then(|| Handle::new(sw.style))
+            }
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// **S1** — the pond style set and the pointer: the two captured
+/// `AECC_POND_STYLE` records (collection root + the style it owns), hung
+/// under the minimal NOD-anchored chain (the civil root tree node, the
+/// collection listed at its recorded key 0xBE80), and the pond's style
+/// hard pointer set at the owned style. Returns the style's handle.
+///
+/// This is the first bisection stage of the pond-style re-open: the
+/// records and the pointer only, no tree chain, no display family.
+pub fn attach_pond_style(doc: &mut CadDocument, entity: Handle) -> Result<Handle, DxfError> {
+    if pond_style_of(doc, entity).is_some() {
+        return Err(invalid("entity already points at a pond style"));
+    }
+    let root = super::support::ensure_civil(doc)?;
+    let handles = write_templates(doc, root, POND_STYLE_TEMPLATES)?;
+    add_node_child(doc, root, POND_STYLE_KEY, handles[0], "")?;
+    super::stormwater::set_pond_style(doc, entity, Some(handles[1]))?;
+    Ok(handles[1])
+}
+
+/// **S2** — S1 plus the captured tree-node chain: the styles node (an
+/// `AECC_TREE_NODE` at the root's styles key 31, the recorded key of the
+/// application's node) between the root and the pond collection, the
+/// collection its only child. The records, the pointer and the keys are
+/// the captured ones; the node's other 76 children (the sibling style
+/// collections the reference drawing carries) are deliberately not
+/// emitted — dangling soft ownerships would corrupt the audit.
+pub fn attach_pond_style_chain(doc: &mut CadDocument, entity: Handle) -> Result<Handle, DxfError> {
+    if pond_style_of(doc, entity).is_some() {
+        return Err(invalid("entity already points at a pond style"));
+    }
+    let root = super::support::ensure_civil(doc)?;
+    let styles = doc.allocate_handle();
+    super::support::put_object(doc, "AECC_TREE_NODE", styles, root, vec![], |w| {
+        w.write_bit_long(super::tree::KEY_STYLES);
+        w.write_bit_long(0);
+        w.write_bit_long(0);
+        bits(w, "010");
+    }, Body { refs: vec![], strings: vec![String::new()] })?;
+    super::support::set_root_entry(doc, super::tree::KEY_STYLES, styles)?;
+    let handles = write_templates(doc, styles, POND_STYLE_TEMPLATES)?;
+    add_node_child(doc, styles, POND_STYLE_KEY, handles[0], "")?;
+    super::stormwater::set_pond_style(doc, entity, Some(handles[1]))?;
+    Ok(handles[1])
+}
+
+/// **S3** — S2 plus the display-representation family: the NOD's
+/// `AEC_DISP_REPS` dictionary with the two captured `AECC_DISP_REP_POND`
+/// records (bit-identical in the capture), listed under the role names
+/// the application's own bootstrap writes (`AeccDbDispRepPond`,
+/// `AeccDbDispRepUndergroundStorage` — the storage class's representation
+/// is a pond display representation).
+pub fn attach_pond_style_families(doc: &mut CadDocument, entity: Handle) -> Result<Handle, DxfError> {
+    let style = attach_pond_style_chain(doc, entity)?;
+    const ENTRY: &str = "AEC_DISP_REPS";
+    let nod = doc.header.named_objects_dict_handle;
+    let dict = match doc.named_objects_dictionary().and_then(|d| d.get(ENTRY)) {
+        Some(h) => h,
+        None => {
+            let h = doc.allocate_handle();
+            let mut d = Dictionary::new();
+            d.handle = h;
+            d.owner = nod;
+            d.duplicate_cloning = 1;
+            doc.objects.insert(h, ObjectType::Dictionary(d));
+            match doc.objects.get_mut(&nod) {
+                Some(ObjectType::Dictionary(n)) => n.add_entry(ENTRY, h),
+                _ => return Err(invalid("drawing has no named objects dictionary")),
+            }
+            h
+        }
+    };
+    for name in ["AeccDbDispRepPond", "AeccDbDispRepUndergroundStorage"] {
+        let existing = match doc.objects.get(&dict) {
+            Some(ObjectType::Dictionary(d)) => d.get(name),
+            _ => None,
+        };
+        if existing.is_some() {
+            continue;
+        }
+        let handle = doc.allocate_handle();
+        super::support::put_object(doc, "AECC_DISP_REP_POND", handle, dict, vec![], |w| {
+            run(w, 82, DISP_REP_POND_BODY);
+        }, Body {
+            refs: vec![Ref(HardPointer, 0)],
+            strings: vec![String::new(), String::new(), String::new()],
+        })?;
+        match doc.objects.get_mut(&dict) {
+            Some(ObjectType::Dictionary(d)) => d.add_entry(name, handle),
+            _ => return Err(invalid("display-representation dictionary missing")),
+        };
+    }
+    Ok(style)
+}
+
 /// The entity's extension dictionary, `Err` without one.
-fn extension_dictionary(doc: &CadDocument, entity: Handle) -> Result<Handle, DxfError> {
-    let xdict = match doc.get_entity(entity) {
+fn extension_dictionary(doc: &CadDocument, entity: Handle) -> Result<Handle, DxfError> {    let xdict = match doc.get_entity(entity) {
         Some(EntityType::Extended(x)) => x.common.xdictionary_handle,
         _ => None,
     };
@@ -843,5 +1055,195 @@ mod tests {
         assert!(attach_component_versions(&mut doc, &["AeccDbGrading"]).is_err());
         // nothing was registered for a refused class list beyond the base
         assert!(register(&mut doc, "AECC_ENTITY_COMPONENT_VERSIONS").is_ok());
+    }
+
+    /// The captured pond-style payloads (the provenance cited at the
+    /// constants): full main-data bits after the version word, extracted
+    /// from the reference drawing — the independent oracle the written
+    /// records are checked against.
+    #[rustfmt::skip]
+    const CAPTURED_POND_STYLE_PARENT: &str = "000000000101111101000000000000000001000000010100011110101010000010000000\
+010000001000000000000000001000000010000000100000000000000000100000001111\
+100010000000000000001011000000000000100010000001110101011000110100110011\
+011011100000000010000011110000100000000000000010110000000000001000100000\
+011101010110001101001100110110111000000000101001000000010100000011100101\
+010000010101000010010101000011000000000000000000000000000110000000000000\
+000111111111111111101010000000110000000000000000000000000000000000110010\
+000000101010100000101010000100101010000110000000000000000000000000001100\
+000000000000001111111111111111010100000001100000000000000000000000000000\
+000001100100000010010101000001010100001001010100001100000000000000000000\
+000000011000000000000000011111111111111110101000000011000000000000000000\
+000000000000000011001000001001001010100000101010000100101010000110000000\
+000000000000000000001100000000000000001111111111111111010100000001100000\
+000000000000000000000000000001100100000001010101000001010100001001010100\
+001100000000000000000000000000011000000000000000011111111111111110101000\
+000011000000000000000000000000000000000011001000000100101010000010101000\
+010010101000011000000000000000000000000000110000000000000000111111111111\
+111101010000000110000000000000000000000000000000000110010000001101010100\
+000101010000100101010000110000000000000000000000000001100000000000000001\
+111111111111111010100000001100000000000000000000000000000000001101010101\
+01010";
+    #[rustfmt::skip]
+    const CAPTURED_POND_STYLE_CHILD: &str = "010001111010101010000010000000010000001000000000000000001000000010000000\
+100000000000000000100000001111100010000000000000001011010100000001111000\
+001010110011110000111010110101011011100000000010000011110000100000000000\
+000010110000000000001000100000011101010110001101001100110110111000000000\
+101001000000010100000011100101010000010101000010010101000011000000000000\
+000000000000000110000000000000000111111111111111101010000000110000000000\
+000000000000000000000000110010000000101010100000101010000100101010000110\
+000000000000000000000000001100000000000000001111111111111111010100000001\
+100000000000000000000000000000000001100100000010010101000001010100001001\
+010100001100000000000000000000000000011000000000000000011111111111111110\
+101000000011000000000000000000000000000000000011001000001001001010100000\
+101010000100101010000110000000000000000000000000001100000000000000001111\
+111111111111010100000001100000000000000000000000000000000001100100000001\
+010101000001010100001001010100001100000000000000000000000000011000000000\
+000000011111111111111110101000000011000000000000000000000000000000000011\
+001000000100101010000010101000010010101000011000000000000000000000000000\
+110000000000000000111111111111111101010000000110000000000000000000000000\
+000000000110010000001101010100000101010000100101010000110000000000000000\
+000000000001100000000000000001111111111111111010100000001100000000000000\
+00000000000000000000110101010101010";
+    #[rustfmt::skip]
+    const CAPTURED_DISP_REP_POND: &str = "110100110100010101000001010100000000000000010101000001010100001000101111\
+1000000100";
+
+    /// The pond's style handle through the typed decode (test helper).
+    fn pond_style(doc: &CadDocument, entity: Handle) -> Option<Handle> {
+        match doc.get_entity(entity) {
+            Some(EntityType::Extended(x)) => match &x.data {
+                ExtendedEntityData::Arch(a) => {
+                    let sw = a.stormwater()?;
+                    (sw.style != 0).then(|| Handle::new(sw.style))
+                }
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    fn base_pond(doc: &mut CadDocument) -> Handle {
+        let pond = super::super::stormwater::add_pond(doc, Vector3::new(495_600.6, 574_734.7, 476.7), &outline(476.7), None, None).unwrap();
+        attach_extension_dictionary(doc, pond).unwrap();
+        add_identity_component(doc, pond, "CODEC-POND-1").unwrap();
+        add_basic_analysis_parameters(doc, pond).unwrap();
+        add_outlet_details(doc, pond).unwrap();
+        add_connection_component(doc, pond, None).unwrap();
+        attach_component_versions(doc, &["AeccDbPond"]).unwrap();
+        attach_schema_root(doc).unwrap();
+        let connector = add_drainage_connector(doc, pond).unwrap();
+        set_connection_connector(doc, pond, Some(connector)).unwrap();
+        pond
+    }
+
+    fn node_children(doc: &CadDocument, node: Handle) -> Vec<(i32, Handle)> {
+        let o = match doc.objects.get(&node) {
+            Some(ObjectType::Arch(a)) => a.clone(),
+            _ => panic!("node missing"),
+        };
+        let (data, start, end) = o.main_stream().unwrap();
+        let mut b = crate::classes::civil::bits::Bits::new(data, start, end);
+        assert_eq!(b.bit_short().unwrap(), VERSION);
+        let _key = b.bit_long().unwrap();
+        let n = b.bit_long().unwrap();
+        let keys = (0..n).map(|_| b.bit_long().unwrap()).collect::<Vec<_>>();
+        o.typed_handles().into_iter().map(|(h, _)| h).zip(keys).map(|(h, k)| (k, Handle::new(h))).collect()
+    }
+
+    #[test]
+    fn the_pond_style_stages_carry_the_captured_templates() {
+        // S1: the styles + the pointer, hung under the minimal chain.
+        let mut doc = drawing();
+        let pond = base_pond(&mut doc);
+        let style = attach_pond_style(&mut doc, pond).unwrap();
+        assert_eq!(pond_style(&doc, pond), Some(style), "the pond points at the owned style");
+        let root = crate::classes::civil::create::support::ensure_civil(&mut doc).unwrap();
+        let root_children = node_children(&doc, root);
+        assert_eq!(root_children.iter().filter(|(k, _)| *k == 0xBE80).count(), 1, "the collection hangs at the recorded key");
+        let (collection, style_rec) = {
+            let h = root_children.iter().find(|(k, _)| *k == 0xBE80).unwrap().1;
+            let kids = node_children(&doc, h);
+            (h, kids.iter().find(|(k, _)| *k == 0x1E).map(|(_, h)| *h).expect("the owned style"))
+        };
+        assert_eq!(style_rec, style, "the collection's default style is the pond-pointed one");
+        assert_bits(&payload_bits(&doc, collection), CAPTURED_POND_STYLE_PARENT, "S1 parent");
+        assert_bits(&payload_bits(&doc, style), CAPTURED_POND_STYLE_CHILD, "S1 child");
+        assert!(attach_pond_style(&mut doc, pond).is_err(), "one style set per entity");
+
+        // The file round-trip: the templates survive bit-exactly and the
+        // pointer with them.
+        let back = write_read(&doc, "pond_s1");
+        assert_eq!(pond_style(&back, pond), Some(style));
+        assert_bits(&payload_bits(&back, collection), CAPTURED_POND_STYLE_PARENT, "S1 parent (file)");
+        assert_bits(&payload_bits(&back, style), CAPTURED_POND_STYLE_CHILD, "S1 child (file)");
+        let refs: Vec<(u64, u8)> = match back.objects.get(&style) {
+            Some(ObjectType::Arch(a)) => a.typed_handles(),
+            _ => panic!("style missing"),
+        };
+        assert_eq!(refs.len(), 22, "the style's reference stream");
+        assert_eq!(refs[0], (0, 4), "the style's soft pointer is written null (the captured form)");
+        assert_eq!(refs[2], (back_line_type(&back, "ByLayer"), 5), "component linetype ByLayer");
+
+        // S2: the styles node between the root and the collection.
+        let mut doc = drawing();
+        let pond = base_pond(&mut doc);
+        let style2 = attach_pond_style_chain(&mut doc, pond).unwrap();
+        let root = crate::classes::civil::create::support::ensure_civil(&mut doc).unwrap();
+        let root_children = node_children(&doc, root);
+        assert!(root_children.iter().all(|(k, _)| *k != 0xBE80), "S2 hangs nothing directly under the root");
+        let styles = root_children.iter().find(|(k, _)| *k == 31).map(|(_, h)| *h).expect("the styles node");
+        let styles_children = node_children(&doc, styles);
+        let collection2 = styles_children.iter().find(|(k, _)| *k == 0xBE80).map(|(_, h)| *h).expect("the collection under the styles node");
+        assert_bits(&payload_bits(&doc, collection2), CAPTURED_POND_STYLE_PARENT, "S2 parent");
+        assert_bits(&payload_bits(&doc, style2), CAPTURED_POND_STYLE_CHILD, "S2 child");
+        assert_eq!(pond_style(&doc, pond), Some(style2));
+
+        // S3: the display-representation family.
+        let style3 = attach_pond_style_families(&mut doc, pond);
+        assert!(style3.is_err(), "S3 after S2 on the same entity is refused (the pointer is set)");
+        let mut doc = drawing();
+        let pond = base_pond(&mut doc);
+        let style3 = attach_pond_style_families(&mut doc, pond).unwrap();
+        let nod = doc.header.named_objects_dict_handle;
+        let dict = match doc.objects.get(&nod) {
+            Some(ObjectType::Dictionary(d)) => d.get("AEC_DISP_REPS").expect("the display dictionary"),
+            _ => panic!("nod missing"),
+        };
+        let entries: Vec<String> = match doc.objects.get(&dict) {
+            Some(ObjectType::Dictionary(d)) => d.entries.iter().map(|(k, _)| k.clone()).collect(),
+            _ => panic!("display dictionary missing"),
+        };
+        assert_eq!(entries, vec!["AeccDbDispRepPond", "AeccDbDispRepUndergroundStorage"]);
+        for name in &entries {
+            let h = match doc.objects.get(&dict) {
+                Some(ObjectType::Dictionary(d)) => d.get(name).unwrap(),
+                _ => unreachable!(),
+            };
+            assert_bits(&payload_bits(&doc, h), CAPTURED_DISP_REP_POND, "S3 display representation");
+            let refs: Vec<(u64, u8)> = match doc.objects.get(&h) {
+                Some(ObjectType::Arch(a)) => a.typed_handles(),
+                _ => panic!("display representation missing"),
+            };
+            assert_eq!(refs, vec![(0, 5)], "the representation's captured null hard pointer");
+        }
+        assert_eq!(pond_style(&doc, pond), Some(style3));
+        let back = write_read(&doc, "pond_s3");
+        assert_eq!(pond_style(&back, pond), Some(style3), "the style pointer survives the file");
+        let dict = match back.objects.get(&nod) {
+            Some(ObjectType::Dictionary(d)) => d.get("AEC_DISP_REPS").expect("the display dictionary (file)"),
+            _ => panic!("nod missing"),
+        };
+        for name in ["AeccDbDispRepPond", "AeccDbDispRepUndergroundStorage"] {
+            let h = match back.objects.get(&dict) {
+                Some(ObjectType::Dictionary(d)) => d.get(name).unwrap(),
+                _ => panic!("display dictionary missing"),
+            };
+            assert_bits(&payload_bits(&back, h), CAPTURED_DISP_REP_POND, "S3 display representation (file)");
+        }
+    }
+
+    /// The handle of a linetype by name (test helper).
+    fn back_line_type(doc: &CadDocument, name: &str) -> u64 {
+        doc.line_types.get(name).unwrap().handle.value()
     }
 }

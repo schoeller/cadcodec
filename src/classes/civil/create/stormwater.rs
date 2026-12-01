@@ -32,8 +32,10 @@
 use super::support::{bits, hard_pointer, invalid, put_entity, soft_pointer, Body, Ref};
 use crate::entities::{EntityType, ExtendedEntityData};
 use crate::io::dwg::dwg_reference_type::DwgReferenceType;
+use crate::io::dwg::dwg_stream_writers::DwgMergedWriter;
 use crate::entities::EntityCommon;
 use crate::error::DxfError;
+use crate::types::Handle;
 use crate::types::Vector3;
 use crate::CadDocument;
 
@@ -45,6 +47,11 @@ const CHANNEL_IMAGE: &str = "AeccDbChannel (AeccDrainageChannel130)";
 /// Kind word of the graphic image: 3 for an area control, 8 for a channel.
 const IMAGE_AREA: u32 = 3;
 const IMAGE_CHANNEL: u32 = 8;
+
+/// The pond entity's class keys (recorded schema words; see the module
+/// notes) — shared by [`add_pond`] and [`set_pond_style`].
+const POND_KEYS: &[(u32, &[i32])] =
+    &[(0x0B00_1081, &[0x74A5_FEB3, 0x0357_16D9]), (0x100A_9100, &[]), (0x040A_9091, &[])];
 
 // The class-body flags after the shared head and schema word (recorded:
 // a pond writes 0b0011, a storage or channel 0b0010).
@@ -64,7 +71,7 @@ pub fn add_pond(doc: &mut CadDocument, origin: Vector3, outline: &[Vector3], sty
         POND_IMAGE,
         "AeccImpPond",
         "0011",
-        &[(0x0B00_1081, &[0x74A5_FEB3, 0x0357_16D9]), (0x100A_9100, &[]), (0x040A_9091, &[])],
+        POND_KEYS,
         origin,
         outline,
         style,
@@ -153,30 +160,60 @@ fn add_stormwater(
         doc,
         dxf,
         common,
-        |w| {
-            for v in [80, 0, 80, 80, 0, 0x1002_5F04, 80] {
-                w.write_bit_long(v);
-            }
-            bits(w, flags);
-            // The class keys (recorded schema words; see the module notes)
-            // and their `BL 0` terminator. The application reads the key
-            // list to its terminator — a body that ends earlier is refused.
-            for (key, values) in keys {
-                w.write_bit_long(*key as i32);
-                match *values {
-                    [] => {}
-                    list => {
-                        w.write_bit_long(list.len() as i32);
-                        for v in list {
-                            w.write_bit_long(*v);
-                        }
-                    }
-                }
-            }
-            w.write_bit_long(0);
-        },
+        |w| stormwater_fields(w, flags, keys),
         Body { refs, strings },
     )
+}
+
+/// The class body the stormwater writers share: the recorded head words,
+/// the class flags, the class keys and their `BL 0` terminator (the
+/// application reads the key list to its terminator — a body that ends
+/// earlier is refused).
+fn stormwater_fields(w: &mut DwgMergedWriter, flags: &str, keys: &[(u32, &[i32])]) {
+    for v in [80, 0, 80, 80, 0, 0x1002_5F04, 80] {
+        w.write_bit_long(v);
+    }
+    bits(w, flags);
+    for (key, values) in keys {
+        w.write_bit_long(*key as i32);
+        match *values {
+            [] => {}
+            list => {
+                w.write_bit_long(list.len() as i32);
+                for v in list {
+                    w.write_bit_long(*v);
+                }
+            }
+        }
+    }
+    w.write_bit_long(0);
+}
+
+/// Rewrites the pond's style hard pointer — the record's first body
+/// reference (the recorded form; see [`add_pond`]) — to `style`, keeping
+/// every field, the graphic image, the layer and the extension-dictionary
+/// anchor as they are. Returns the entity's handle.
+pub fn set_pond_style(doc: &mut CadDocument, entity: Handle, style: Option<Handle>) -> Result<Handle, DxfError> {
+    let common = match doc.get_entity(entity) {
+        Some(EntityType::Extended(x)) => match &x.data {
+            ExtendedEntityData::Arch(a) if a.dxf_name == "AECC_POND" => x.common.clone(),
+            ExtendedEntityData::Arch(_) => return Err(invalid("entity is not a pond")),
+            _ => return Err(invalid("entity is not an arch entity")),
+        },
+        _ => return Err(invalid("no pond to point at a style")),
+    };
+    let refs: Vec<Ref> = vec![hard_pointer(style.map(|h| h.value()).unwrap_or(0)), soft_pointer(0), Ref(DwgReferenceType::HardOwnership, 0)];
+    put_entity(
+        doc,
+        "AECC_POND",
+        common,
+        |w| stormwater_fields(w, "0011", POND_KEYS),
+        Body {
+            refs,
+            strings: vec!["AeccImpPond".into(), String::new(), String::new(), "1.0.0".into()],
+        },
+    )?;
+    Ok(entity)
 }
 
 /// Builds the stormwater graphic image from its fields:
