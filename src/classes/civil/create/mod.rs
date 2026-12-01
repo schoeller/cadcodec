@@ -37,6 +37,7 @@ mod section_band;
 mod section_view;
 mod site;
 mod stormwater;
+mod stormwater_context;
 mod survey_figure;
 mod support;
 mod templates;
@@ -73,6 +74,11 @@ pub use stormwater::{
     add_channel, add_pond, add_underground_storage, stormwater_component_versions,
     stormwater_model_context, stormwater_schema_root, StormWaterComponentContext,
     StormWaterComponentVersions, StormWaterModelContext,
+};
+pub use stormwater_context::{
+    add_basic_analysis_parameters, add_connection_component, add_drainage_connector,
+    add_identity_component, add_outlet_details, attach_component_versions,
+    attach_extension_dictionary, attach_schema_root, set_connection_connector,
 };
 pub use points::{add_cogo_point, cogo_points, create_cogo_point, point_creation_layer, transformation_applied, NO_ELEVATION, remove_cogo_point, set_cogo_point, set_cogo_point_name, set_cogo_point_label_style};
 pub use label_style::{add_label_style, add_point_label_style, label_style, LabelStyle};
