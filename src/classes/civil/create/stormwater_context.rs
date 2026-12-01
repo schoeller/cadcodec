@@ -25,12 +25,16 @@
 //! instances) and the schema-root records are schema-layout constants that
 //! name the table fields.
 //!
-//! The per-instance payloads (depth-area-volume table, stage-storage table,
-//! 2.5D mesh, volume geometry) are NOT here: their contents are computed by
-//! the application from the footprint through the contour model the records
-//! do not name (the 2026-11-30 R-A falsification battery), so no honest
-//! typed input produces them. The bisection against the live application
-//! decides whether the constant subset adopts.
+//! The four records the 2026-11-30 R-A battery classed as per-instance
+//! (depth-area-volume table, volume geometry, stage-storage table schema,
+//! 2.5D mesh) were out of this module until the native-pond oracle diff
+//! (artifacts `2026-12-01T02-5x_pondnat`): the application's own
+//! fresh-drawing pond (`C:\Temp\pond_native.dwg`, one pond drawn through
+//! the UI and saved) carries all four with the app's own default forms,
+//! now captured as the constants below — single-instance attestation, the
+//! create-form-constant precedent's single-capture variant. The bisection
+//! against the live application decides payload-correctness vs mere
+//! presence.
 //!
 //! Provenance of the constants: `variants2027.dwg`, the user's 2027-native
 //! capture (read-only), cross-checked instance-identical as above. The
@@ -256,6 +260,104 @@ pub fn attach_extension_dictionary(doc: &mut CadDocument, entity: Handle) -> Res
     Ok(xdict)
 }
 
+/// The four records the application's own fresh-drawing pond carries and
+/// the adoption bisection never emitted (the V7 staging; artifacts
+/// `2026-12-01T02-5x_pondnat`). Captured from `C:\Temp\pond_native.dwg`
+/// (md5 `90cbfc57919f6722f4c2038a2672bfa9`), the user's ONE-pond
+/// fresh-drawing save — the true minimal-pond oracle. Single-instance
+/// attestation each: these are the default pond's forms as the application
+/// itself wrote them (the create-form-constant precedent, single-capture
+/// variant). The depth-area-volume and volume-geometry contents are
+/// application-computed from the drawn contour; for the default construct
+/// they ARE the application's output. The bisection decides
+/// payload-correctness vs mere presence.
+///
+/// `AnalysisComponent_DepthAreaVolumeTable` component payload (507 bits after the version word).
+const DEPTH_AREA_VOLUME_PAYLOAD: &str = "0100000011000111100010010001000010100000010000011000101001000100001010001000110100000010000000000000\
+0000000000000000000000000000000000000000000000000000110110001010110100001011111101011110010101000100\
+1011110101000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000\
+0000000000000000000000000000000000000100000011011000101110011101000001101011010110000100110110111101\
+0100000110101010101010000011101100011000000111110100100111001101010000010010010001100100000000101000\
+0001000";
+
+/// `VolumeGeometryComponent` component payload (4697 bits; the GUID text stream keys the mesh the record indexes).
+const VOLUME_GEOMETRY_PAYLOAD: &str = "0100000010000101100010010001000010100001100101000000010001010111100100010000101000011001010000001000\
+0101011010010001000010100001100101000000010001010010100100010000101000011001010000010000010100001001\
+0001000010100000010000010011101001000100001010000110010100000101000100010010010001000010100001100101\
+0000001100010001101001000100001010000001000001000111100100010000101000000110001101000000111110001010\
+0011110000011100101111101101011111000000001001001000101101011001101100001010011101110011110110000100\
+0000000100100010010001000010100000011000111000101100010011011110001000011000000100000111010000110000\
+0010111100111111101100111000111111100010010101101011100010010000000001000100100100010000101000011001\
+0100000011000100011010010001000010100000010000010001111001000100001010000001100011100010110001001101\
+1110001000011000000100000111010000110000001011110011111110110011100011111110001001010110101110001001\
+0000000001001000100100010000101000000110110011101001000000000010000001100100010001111011110001110100\
+0000110110000000011010010110100101110110010000111111110111000100000000010001001001000100001010000110\
+0101000000110001000110100100010000101000000100000100011110010001000010100000011011001110100100000000\
+0010000001100100010001111011110001110100000011011000000001101001011010010111011001000011111111011100\
+0100000000010010001001000100001010000001100010010000100100011010010001111010010101100011111010000101\
+0000000101110011000011100100100101001101101000000011101101001001000000000100010010010001000010100001\
+1001010000001100010001101001000100001010000001000001000111100100010000101000000110001001000010010001\
+1010010001111010010101100011111010000101000000010111001100001110010010010100110110100000001110110100\
+1001000000000100100010010001000010100000011000011010000100101111101100000110111101110111011011010101\
+1100000001010110100100110011000111111010100011011111110111001111010000000001000100100100010000101000\
+0110010100000011000100011010010001000010100000010000010001111001000100001010000001100001101000010010\
+1111101100000110111101110111011011010101110000000101011010010011001100011111101010001101111111011100\
+1111010000000001001000100100010000101000000110001101000000111110001010001111000001110010111110110101\
+1111000000001001001000101101011001101100001010011101110011110110000100000000010011111001000100001010\
+0000100010100000000000000000000000000000000000000000000000000000000000110000000001010001100100010000\
+1010000001000001010110100100010000101000011001010000000100010100101001000100001010000110010100000100\
+0001010000100100010000101000000100000100111010010001000010100001100101000001010001000100100100010000\
+1010000110010100000011000100011010010001000010100000010000010001111001000100001010000001101000000000\
+1001011010001111101101101110011011111111010111110000001010000010110111101101100001101011100011011100\
+1111011000010000000001001000100100010000101000000110110000000100010100100001100001000000110101000010\
+1101000011000000011100000111000110000010111101010110101101011011111000100100000000010001001001000100\
+0010100001100101000000110001000110100100010000101000000100000100011110010001000010100000011011000000\
+0100010100100001100001000000110101000010110100001100000001110000011100011000001011110101011010110101\
+1011111000100100000000010010001001000100001010000001101110000011100001110101011101110111000001100000\
+0011000111010000001000000011010100000110110101011000100001010000001101110001000000000100010010010001\
+0000101000011001010000001100010001101001000100001010000001000001000111100100010000101000000110111000\
+0011100001110101011101110111000001100000001100011101000000100000001101010000011011010101100010000101\
+0000001101110001000000000100100010010001000010100000011010000000010011001110010001001001001100111001\
+0101101000010100000011100000011010110100111110001000111101100000110011010010010000000001000100100100\
+0100001010000110010100000011000100011010010001000010100000010000010001111001000100001010000001101000\
+0000010011001110010001001001001100111001010110100001010000001110000001101011010011111000100011110110\
+0000110011010010010000000001001000100100010000101000000110101000001101010100010101001001100001011001\
+1110001101010111000000110000000101001010011011000010110101100111111010110011110100000000010001001001\
+0001000010100001100101000000110001000110100100010000101000000100000100011110010001000010100000011010\
+1000001101010100010101001001100001011001111000110101011100000011000000010100101001101100001011010110\
+0111111010110011110100000000010010001001000100001010000001101000000000100101101000111110110110111001\
+1011111111010111110000001010000010110111101101100001101011100011011100111101100001000000000100111110\
+0100010000101000001000101010000101000110010001000010100000010000100100011001000000001010000001000";
+
+/// `StageStorageDesignTable` xdict-anchored schema record payload (320 bits; the default calculation method: conceptual contour, surface volumes).
+const STAGE_STORAGE_TABLE_PAYLOAD: &str = "0100000001010000000110010000011000110001000000101000110110001010110100001011111101011110010101000100\
+1011110101000001011000000000000000000000000000000000000000000000000000000000000100000000110110001011\
+1001110100000110101101011000010011011011110101000001010010101010101010000011101100011000000111110100\
+10011100110101000001";
+
+/// `MeshComponent_2_5D` xdict-anchored schema record payload (2095 bits).
+const MESH_DATA_SCHEMA_PAYLOAD: &str = "0100000001101001000000100010000101000001001000010010001101001000111101001010110001111101000010100000\
+0000101110011000011100100100101001101101000000011101101001001000000000000000000000000000000000000000\
+0000000000000000000000000110000000000111000101100010011011110001000011000000100000111010000110000000\
+0101111001111111011001110001111111000100101011010111000100100000000000000000000000000000000000000000\
+0000000000000000000000011000000000011010000001111100010100011110000011100101111101101011111000000000\
+0100100100010110101100110110000101001110111001111011000010000000000000000000000000000000000000000000\
+0000000000000000000001100000000110011101001000000000010000001100100010001111011110001110100000000110\
+1100000000110100101101001011101100100001111111101110001000000000000000000000000000000000000000000000\
+0000000000000000000110000000010000000010011001110010001001001001100111001010110100001010000000011100\
+0000110101101001111100010001111011000001100110100100100000010000001101000010010111110110000011011110\
+1110111011011010101110000000001010110100100110011000111111010100011011111110111001111010000000000000\
+0000000000000000000000000000000000000000000000000001100000000101000001101010100010101001001100001011\
+0011110001101010111000000001100000001010010100110110000101101011001111110101100111101000000100010000\
+0000010010110100011111011011011100110111111110101111100000000101000001011011110110110000110101110001\
+1011100111101100001000000100011000000010001010010000110000100000011010100001011010000110000000001110\
+0000111000110000010111101010110101101011011111000100100000010001110000011100001110101011101110111000\
+0011000000011000111010000000010000000110101000001101101010110001000010100000011011100010000001000100\
+0011010000010000000100100000010000001000000110010000000100100000100000001000001010010000010100000100\
+0000100010000011000100000100001000001010010000011100100000010001000000010010000011100100000001001000\
+0100000100001000001000000010010000001100100001000001000000110010000100100100000011000001000001000010\
+00000110010000010000100001001001000001010010000001000100000111001000001010010000011100100000110";
+
 /// Adds the `IdentityComponent` record — the adoption context's name
 /// carrier: the recorded constant payload, the version text `1.0.0`, and
 /// the object's `name` as the third text. The record is filed under the
@@ -273,6 +375,105 @@ pub fn add_identity_component(doc: &mut CadDocument, entity: Handle, name: &str)
     add_dictionary_entry(doc, xdict, "IdentityComponent", handle)?;
     Ok(handle)
 }
+
+/// Adds the pond's `AnalysisComponent_DepthAreaVolumeTable` component (the
+/// application's own fresh-drawing pond carries it; captured default form,
+/// see the constants above). Needs the entity's extension dictionary.
+pub fn add_depth_area_volume_table(doc: &mut CadDocument, entity: Handle) -> Result<Handle, DxfError> {
+    let xdict = extension_dictionary(doc, entity)?;
+    let handle = doc.allocate_handle();
+    put_object(doc, "AECC_COMPONENT", handle, xdict, vec![], |w| {
+        bits(w, DEPTH_AREA_VOLUME_PAYLOAD);
+    }, Body {
+        refs: vec![],
+        strings: vec![String::new(), "1.1.0".into()],
+    })?;
+    add_dictionary_entry(doc, xdict, "AnalysisComponent_DepthAreaVolumeTable", handle)?;
+    Ok(handle)
+}
+
+/// Adds the pond's `VolumeGeometryComponent` component (captured default
+/// form). Needs the entity's extension dictionary.
+pub fn add_volume_geometry_component(doc: &mut CadDocument, entity: Handle) -> Result<Handle, DxfError> {
+    let xdict = extension_dictionary(doc, entity)?;
+    let handle = doc.allocate_handle();
+    put_object(doc, "AECC_COMPONENT", handle, xdict, vec![], |w| {
+        bits(w, VOLUME_GEOMETRY_PAYLOAD);
+    }, Body {
+        refs: vec![],
+        strings: vec![
+            "138f58eda72049a5930de07497dfd3aa".into(),
+            "dacc99eb-6f02-467a-a6c9-367ba7e32dd3".into(),
+            "6d11ec3a-8529-4b11-a32f-bc09ed51979f".into(),
+            "bbb2e7e8-647c-4c4d-ab6a-cf7e65f67a92".into(),
+            "c5441d71-c5eb-4d39-8aa9-d462013065fe".into(),
+            "5c84b3c7-4e83-4d7f-b64b-191efcf11c48".into(),
+            String::new(),
+            "6690436eef6343a789d5d801645b8636".into(),
+            "c0c6da93-3df7-4408-a31f-41ce2dd8fa57".into(),
+            "a571661f-ae81-427f-bac2-88458ad0bbe4".into(),
+            "77a943da-b52f-42df-8cc1-84f42758ed3d".into(),
+            "d75d5bf8-5c32-47ee-ad4d-3891ee659e19".into(),
+            "1cc581e5-39a1-4e3b-ad2a-936c578fcb69".into(),
+            String::new(),
+            "1.0.0".into(),
+        ],
+    })?;
+    add_dictionary_entry(doc, xdict, "VolumeGeometryComponent", handle)?;
+    Ok(handle)
+}
+
+/// Adds the pond's `StageStorageDesignTable` record — an
+/// `AECC_SCHEMA_BASED_OBJECT` owned by the entity's extension dictionary
+/// (not by the NOD schema root), the default calculation method (captured
+/// form). Needs the entity's extension dictionary.
+pub fn attach_stage_storage_design_table(doc: &mut CadDocument, entity: Handle) -> Result<Handle, DxfError> {
+    let xdict = extension_dictionary(doc, entity)?;
+    let handle = doc.allocate_handle();
+    put_object(doc, "AECC_SCHEMA_BASED_OBJECT", handle, xdict, vec![], |w| {
+        bits(w, STAGE_STORAGE_TABLE_PAYLOAD);
+    }, Body {
+        refs: vec![],
+        strings: vec![
+            "StageStorageDesignTableSchema".into(),
+            String::new(),
+            "conceptual contour".into(),
+            "conceptual contour".into(),
+            "SurfaceVolume".into(),
+        ],
+    })?;
+    add_dictionary_entry(doc, xdict, "StageStorageDesignTable", handle)?;
+    Ok(handle)
+}
+
+/// Adds the pond's `MeshComponent_2_5D` record — an
+/// `AECC_SCHEMA_BASED_OBJECT` owned by the entity's extension dictionary
+/// (the mesh the volume-geometry component indexes; captured default
+/// form). Needs the entity's extension dictionary.
+pub fn attach_mesh_data_schema(doc: &mut CadDocument, entity: Handle) -> Result<Handle, DxfError> {
+    let xdict = extension_dictionary(doc, entity)?;
+    let handle = doc.allocate_handle();
+    put_object(doc, "AECC_SCHEMA_BASED_OBJECT", handle, xdict, vec![], |w| {
+        bits(w, MESH_DATA_SCHEMA_PAYLOAD);
+    }, Body {
+        refs: vec![],
+        strings: vec!["AeccMeshDataSchema".into()],
+    })?;
+    add_dictionary_entry(doc, xdict, "MeshComponent_2_5D", handle)?;
+    Ok(handle)
+}
+
+/// Stages all four records the application's own fresh-drawing pond carries
+/// beyond the V6 context (the V7b leg): the depth-area-volume table, the
+/// volume geometry, the stage-storage table schema and the mesh schema.
+pub fn attach_pond_native_records(doc: &mut CadDocument, entity: Handle) -> Result<Vec<Handle>, DxfError> {
+    let davt = add_depth_area_volume_table(doc, entity)?;
+    let volgeo = add_volume_geometry_component(doc, entity)?;
+    let sstd = attach_stage_storage_design_table(doc, entity)?;
+    let mesh = attach_mesh_data_schema(doc, entity)?;
+    Ok(vec![davt, volgeo, sstd, mesh])
+}
+
 
 /// Adds the `AnalysisComponent_BasicAnalysisParameters` record (the
 /// recorded pond form, or the storage form when the entity is an
@@ -1246,4 +1447,80 @@ mod tests {
     fn back_line_type(doc: &CadDocument, name: &str) -> u64 {
         doc.line_types.get(name).unwrap().handle.value()
     }
+    #[test]
+    fn the_native_pond_records_stage_and_round_trip() {
+        // V7b: the V6 context plus the four records the application's own
+        // fresh-drawing pond carries (artifacts 2026-12-01T02-5x_pondnat);
+        // add_pond now writes the recorded 174-bit body tail.
+        let mut doc = drawing();
+        let origin = Vector3::new(495_600.609_566_662_8, 574_734.747_287_734_6, 476.7);
+        let pond = super::super::stormwater::add_pond(&mut doc, origin, &outline(476.7), None, None).unwrap();
+        attach_extension_dictionary(&mut doc, pond).unwrap();
+        add_identity_component(&mut doc, pond, "CODEC-POND-1").unwrap();
+        add_basic_analysis_parameters(&mut doc, pond).unwrap();
+        add_outlet_details(&mut doc, pond).unwrap();
+        add_connection_component(&mut doc, pond, None).unwrap();
+        attach_component_versions(&mut doc, &["AeccDbPond"]).unwrap();
+        attach_schema_root(&mut doc).unwrap();
+        let connector = add_drainage_connector(&mut doc, pond).unwrap();
+        set_connection_connector(&mut doc, pond, Some(connector)).unwrap();
+        let staged = attach_pond_native_records(&mut doc, pond).unwrap();
+        assert_eq!(staged.len(), 4, "four staged records");
+
+        // The xdict names all nine records, the app's own key set.
+        let xdict = extension_dictionary(&doc, pond).unwrap();
+        let keys: Vec<String> = match doc.objects.get(&xdict) {
+            Some(ObjectType::Dictionary(d)) => d.entries.iter().map(|(k, _)| k.clone()).collect(),
+            _ => panic!("no xdict"),
+        };
+        for key in [
+            "AeccDbDrainageConnector",
+            "AnalysisComponent_BasicAnalysisParameters",
+            "AnalysisComponent_DepthAreaVolumeTable",
+            "AnalysisComponent_OutletDetails",
+            "ConnectionComponent",
+            "IdentityComponent",
+            "MeshComponent_2_5D",
+            "StageStorageDesignTable",
+            "VolumeGeometryComponent",
+        ] {
+            assert!(keys.contains(&key.to_string()), "xdict key {key} missing");
+        }
+        assert_eq!(keys.len(), 9, "xdict entry count (the app's own 9-entry set)");
+
+        // The typed stormwater decode still reads the record.
+        {
+            let entity = match doc.get_entity(pond) {
+                Some(crate::entities::EntityType::Extended(x)) => x.clone(),
+                _ => panic!("pond entity missing"),
+            };
+            if let crate::entities::ExtendedEntityData::Arch(data) = &entity.data {
+                let sw = data.stormwater().expect("pond decodes");
+                assert_eq!(sw.outlines.len(), 1, "outline sections");
+            }
+        }
+
+        // Every staged record round-trips bit-exact against the captured
+        // default-pond payloads.
+        let back = write_read(&doc, "pondnat");
+        let names = [
+            (DEPTH_AREA_VOLUME_PAYLOAD, "depth-area-volume"),
+            (VOLUME_GEOMETRY_PAYLOAD, "volume-geometry"),
+            (STAGE_STORAGE_TABLE_PAYLOAD, "stage-storage table"),
+            (MESH_DATA_SCHEMA_PAYLOAD, "mesh schema"),
+        ];
+        for (handle, (payload, what)) in staged.iter().zip(names) {
+            assert_bits(&payload_bits(&back, *handle), payload, what);
+        }
+        // The classes are the captured ones: components and schema records.
+        for handle in &staged {
+            let object = arch_object(&back, *handle);
+            let name = object.dxf_name.clone();
+            assert!(
+                name == "AECC_COMPONENT" || name == "AECC_SCHEMA_BASED_OBJECT",
+                "unexpected class {name}"
+            );
+        }
+    }
+
 }

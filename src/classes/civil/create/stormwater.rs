@@ -53,6 +53,21 @@ const IMAGE_CHANNEL: u32 = 8;
 const POND_KEYS: &[(u32, &[i32])] =
     &[(0x0B00_1081, &[0x74A5_FEB3, 0x0357_16D9]), (0x100A_9100, &[]), (0x040A_9091, &[])];
 
+/// The pond body's recorded tail (174 bits): the key-list terminator in its
+/// one-byte form (`BL` byte-code plus a zero byte, not the two-bit zero the
+/// pre-2027 form ends with) and the save-state block that follows it —
+/// three zero words, the constant word `0x54D4_D48B`, and a 26-bit coda.
+/// Hex-identical in every app-written pond on record: the DE-2026 control,
+/// both `DE_Regenwassersteuerung_2027` sample ponds, and the user's
+/// fresh-drawing pond (`C:\Temp\pond_native.dwg`, md5 `90cbfc57…`,
+/// artifacts `2026-12-01T02-5x_pondnat`) — a constant save-state, emittable
+/// per the create-form-constant precedent (#690/#708/#3766). The #641-era
+/// form stopped at the two-bit terminator; the application's own minimal
+/// pond carries this block, and none of the adoption-bisection variants
+/// wrote it.
+const POND_BODY_TAIL: &str = "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\
+00000000000000000000000000000001010100110101001101010010001011111000000100";
+
 // The class-body flags after the shared head and schema word (recorded:
 // a pond writes 0b0011, a storage or channel 0b0010).
 
@@ -76,6 +91,7 @@ pub fn add_pond(doc: &mut CadDocument, origin: Vector3, outline: &[Vector3], sty
         outline,
         style,
         layer,
+        true,
     )
 }
 
@@ -93,6 +109,7 @@ pub fn add_underground_storage(doc: &mut CadDocument, origin: Vector3, outline: 
         outline,
         style,
         layer,
+        false,
     )
 }
 
@@ -113,6 +130,7 @@ pub fn add_channel(doc: &mut CadDocument, origin: Vector3, outline: &[Vector3], 
         outline,
         style,
         layer,
+        false,
     )
 }
 
@@ -129,6 +147,7 @@ fn add_stormwater(
     outline: &[Vector3],
     style: Option<crate::types::Handle>,
     layer: Option<&str>,
+    pond_tail: bool,
 ) -> Result<crate::types::Handle, DxfError> {
     if outline.len() < 3
         || outline
@@ -160,16 +179,17 @@ fn add_stormwater(
         doc,
         dxf,
         common,
-        |w| stormwater_fields(w, flags, keys),
+        |w| stormwater_fields(w, flags, keys, pond_tail),
         Body { refs, strings },
     )
 }
 
 /// The class body the stormwater writers share: the recorded head words,
-/// the class flags, the class keys and their `BL 0` terminator (the
-/// application reads the key list to its terminator — a body that ends
-/// earlier is refused).
-fn stormwater_fields(w: &mut DwgMergedWriter, flags: &str, keys: &[(u32, &[i32])]) {
+/// the class flags, the class keys and their terminator. A pond writes the
+/// recorded 174-bit tail (`bl_byte` terminator plus the save-state block
+/// every app-written pond carries); a storage or channel ends at the
+/// two-bit `BL 0` terminator, as their records do.
+fn stormwater_fields(w: &mut DwgMergedWriter, flags: &str, keys: &[(u32, &[i32])], pond_tail: bool) {
     for v in [80, 0, 80, 80, 0, 0x1002_5F04, 80] {
         w.write_bit_long(v);
     }
@@ -186,7 +206,11 @@ fn stormwater_fields(w: &mut DwgMergedWriter, flags: &str, keys: &[(u32, &[i32])
             }
         }
     }
-    w.write_bit_long(0);
+    if pond_tail {
+        bits(w, POND_BODY_TAIL);
+    } else {
+        w.write_bit_long(0);
+    }
 }
 
 /// Rewrites the pond's style hard pointer — the record's first body
@@ -207,7 +231,7 @@ pub fn set_pond_style(doc: &mut CadDocument, entity: Handle, style: Option<Handl
         doc,
         "AECC_POND",
         common,
-        |w| stormwater_fields(w, "0011", POND_KEYS),
+        |w| stormwater_fields(w, "0011", POND_KEYS, true),
         Body {
             refs,
             strings: vec!["AeccImpPond".into(), String::new(), String::new(), "1.0.0".into()],
