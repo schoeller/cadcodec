@@ -710,6 +710,31 @@ mod tests {
         assert!(r.value("CB").is_err());
     }
 
+    /// A column's `dataType` matches case-insensitively (the installed
+    /// catalogs mix casing — `Float`, `String`, `Bool`, `Int` in the
+    /// Generic Drainage with Pipe Connections catalogs' Access/Inlet
+    /// tables): a hand-written column with `dataType="String"` parses as
+    /// the string type, the cell text's own case untouched. The grammar
+    /// itself stays case-sensitive: a data-type name the grammar does
+    /// not carry refuses whatever its casing.
+    #[test]
+    fn a_data_type_matches_case_insensitively() {
+        let f = PartFamily::parse(
+            r#"<LandPart desc="Part Table" version="1.0">
+  <ColumnUnique datatype="string" name="UUID" visible="0"><RowUnique id="r1">aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1</RowUnique></ColumnUnique>
+  <Column desc="Part Size Name" dataType="String" unit="" name="PrtSN" id="C1" visible="1" context="Catalog_PartSizeName" index="0"><Row id="r1">Catalog_PartSizeName text</Row></Column>
+  <ColumnConst desc="Constant" dataType="Bool" unit="" name="CC" id="CC1" visible="0">1</ColumnConst>
+</LandPart>"#,
+        )
+        .unwrap();
+        let r = f.row_by_unique("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1").unwrap();
+        assert_eq!(r.value("PrtSN").unwrap(), Value::Text("Catalog_PartSizeName text".into()));
+        assert_eq!(r.value("CC").unwrap(), Value::Flag(true));
+        // no scan fallback: a data-type name the grammar does not carry
+        // refuses
+        assert!(PartFamily::parse(r#"<LandPart><ColumnConst name="X" dataType="Text">abc</ColumnConst></LandPart>"#).is_err());
+    }
+
     #[test]
     fn unknown_table_forms_fail() {
         assert!(PartFamily::parse("<NotAPartTable/>").is_err());

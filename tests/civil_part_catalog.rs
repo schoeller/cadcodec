@@ -9,7 +9,7 @@
 //! gate carries no vendor GUIDs either: it finds each identity by the
 //! row-pick fields and the size name the in-DWG definition replays.
 
-use acadrust::classes::civil::partcatalog::{CatalogSet, PartFamily, Row, Value};
+use acadrust::classes::civil::partcatalog::{CatalogSet, PartFamily, Role, Row, Value};
 use std::path::Path;
 
 /// A hand-written manifest: one chapter, one part, invented ids and names.
@@ -187,27 +187,86 @@ fn agrees(r: &Row, column: &str, value: f64) -> bool {
     }
 }
 
-/// The families holding a row that agrees with an identity on its fields
-/// and its size name.
-fn resolves(set: &CatalogSet, id: &Identity) -> Result<Vec<String>, String> {
-    let mut found = Vec::new();
+/// A part table, parsed once: the gate's scan runs over every family
+/// table the installed folder holds, and re-reading them per identity
+/// (14×, ~200 tables each) turns the gate into hours on a cold share.
+struct CachedTable {
+    family: String,
+    table: PartFamily,
+}
+
+/// Every family table the set holds, parsed once. A table that fails to
+/// parse names its family in the error.
+fn corpus_tables(set: &CatalogSet) -> Result<Vec<CachedTable>, String> {
+    let mut tables = Vec::new();
     for c in &set.catalogs {
         for ch in &c.chapters {
             for f in &ch.parts {
-                let Some(table) = set.family_table(&c.id, &f.id).map_err(|e| e.to_string())? else {
-                    continue;
-                };
-                for r in table.rows() {
-                    if r.size_name().map(|n| n == id.size_name).unwrap_or(false)
-                        && id.fields.iter().all(|(column, v)| agrees(&r, column, *v))
-                    {
-                        found.push(f.name.clone());
-                    }
+                if let Some(table) = set.family_table(&c.id, &f.id).map_err(|e| format!("{}: {e}", f.name))? {
+                    tables.push(CachedTable { family: f.name.clone(), table });
                 }
             }
         }
     }
-    Ok(found)
+    Ok(tables)
+}
+
+/// A table only needs a full row scan when an identity could match it:
+/// a cross-product table (no `ColumnUnique`) enumerates the
+/// cross-product of its choice lists — the installed corpus holds such
+/// tables with over 10^8 rows — so the gate first checks, per field,
+/// that the named column can carry the value: exactly for a constant,
+/// choice or range column, undecidable for a calculated one (the row
+/// scan decides it). Keyed tables are small and scanned whole.
+fn could_hold(t: &PartFamily, id: &Identity) -> bool {
+    if !t.row_ids.is_empty() {
+        return true;
+    }
+    id.fields.iter().all(|(column, v)| match t.columns.iter().find(|c| c.name == *column) {
+        Some(c) => match &c.role {
+            Role::Choices | Role::Range | Role::Const => c.values.iter().any(|x| x.number() == Some(*v)),
+            Role::Calc | Role::Unique | Role::Cell => true,
+        },
+        None => false,
+    })
+}
+
+/// The families holding a row that agrees with an identity on its fields
+/// and its size name.
+fn resolves(tables: &[CachedTable], id: &Identity) -> Vec<String> {
+    let mut found = Vec::new();
+    for t in tables {
+        if !could_hold(&t.table, id) {
+            continue;
+        }
+        for r in t.table.rows() {
+            if r.size_name().map(|n| n == id.size_name).unwrap_or(false)
+                && id.fields.iter().all(|(column, v)| agrees(&r, column, *v))
+            {
+                found.push(t.family.clone());
+            }
+        }
+    }
+    found
+}
+
+/// The Part-Builder-3b user part (`fields: &[]`) is proven absent
+/// statically, not by a row scan: with no fields to prune by, the scan
+/// would have to walk the corpus's 121-million-row cross-product space.
+/// A size name is the `Catalog_PartSizeName` column's value — a stored
+/// string or an expression — and the part's rows live only in a family
+/// of its own name, so the absence follows exactly from: no manifest
+/// family of that name, no size-name column carrying the text, and no
+/// size-name expression mentioning it.
+fn the_custom_part_is_absent(set: &CatalogSet, tables: &[CachedTable], id: &Identity) {
+    assert!(set.catalogs.iter().all(|c| c.family(id.family).is_none()), "{} is a user part, in no installed manifest", id.family);
+    for t in tables {
+        let Some(c) = t.table.column_by_context("Catalog_PartSizeName") else { continue };
+        match &c.role {
+            Role::Calc => assert!(!c.expression.contains(id.family), "{}: {} carries a size-name expression naming it", id.family, t.family),
+            _ => assert!(c.values.iter().all(|v| v.text() != Some(id.size_name)), "{}: {} carries the size name as a stored value", id.family, t.family),
+        }
+    }
 }
 
 /// The corpus gate: every identity resolves against the installed enu
@@ -222,12 +281,12 @@ fn the_corpus_identities_resolve_against_the_installed_catalog() {
     }
     let set = CatalogSet::open(dir).unwrap();
     assert_eq!(set.catalogs.len(), 8, "the installed gravity catalogs");
+    let tables = corpus_tables(&set).unwrap();
     for id in IDENTITIES {
-        let found = resolves(&set, id).unwrap();
         if id.custom {
-            assert!(found.is_empty(), "{} is a user part, in no installed table", id.family);
+            the_custom_part_is_absent(&set, &tables, id);
         } else {
-            assert_eq!(found, vec![id.family.to_string()], "{} resolves, in exactly its family", id.family);
+            assert_eq!(resolves(&tables, id), vec![id.family.to_string()], "{} resolves, in exactly its family", id.family);
         }
     }
     // The recorded snapshot drift: the tutorial's 8-inch PVC definitions
