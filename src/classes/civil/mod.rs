@@ -41,6 +41,7 @@ pub(crate) mod tin_cut;
 mod tin_tie;
 mod survey;
 mod parcel_segments;
+mod pressure_pipe_labels;
 mod segment_labels;
 mod topology;
 mod view_frames;
@@ -65,6 +66,7 @@ pub use section_grade_breaks::SectionGradeBreakGroup;
 pub use offset_labels::OffsetElevationLabel;
 pub use plan_prod_labels::{MatchLineLabelGroup, PipeNetworkBandGroup, ViewFrameLabelGroup};
 pub use depth_labels::SectionViewDepthLabel;
+pub use pressure_pipe_labels::PressurePipeLabelGeometry;
 pub use catchment_labels::CatchmentAreaLabel;
 pub use net_labels::{NetworkLabelKind, NetworkPartLabel};
 pub use surface_labels::{SurfaceLabel, SurfaceLabelKind};
@@ -1095,6 +1097,22 @@ impl ArchEntityData {
         }
         let (data, start, end) = self.main_stream()?;
         depth_labels::label(data, start, end)
+    }
+
+    /// A pressure pipe label (`AECC_PRESSURE_PIPE_LABEL`), by its
+    /// fields; `None` when the body stores a form the crate does not
+    /// read (not the 565-byte or the 592-byte form). The records
+    /// predate the keyed-label grammar: the class's own plain body
+    /// carries the plan anchor, the leader rectangle and a
+    /// discriminator the record does not name; the pipe and the
+    /// collector style are the entity's references, not stored fields.
+    /// The corpus's 84 records (the five-stage pnlabel round, the
+    /// first P2 save's `.bak` included) all read and re-encode.
+    pub fn pressure_pipe_label(&self) -> Option<PressurePipeLabelGeometry> {
+        if self.dxf_name != "AECC_PRESSURE_PIPE_LABEL" {
+            return None;
+        }
+        pressure_pipe_labels::label(self.raw_dwg_data.as_deref()?)
     }
 
     /// A catchment area label (`AECC_CATCHMENTAREA_LABEL`), by its
