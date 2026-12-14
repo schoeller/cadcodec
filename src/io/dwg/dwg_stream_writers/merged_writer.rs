@@ -448,7 +448,10 @@ impl DwgMergedWriter {
         self.handle_start_bits = self.main.position_in_bits();
         self.handle.flush();
         self.main.write_bytes(self.handle.buffer());
-        self.main.write_spear_shift();
+
+        // Final byte-alignment. The reference application fills the
+        // record's final partial byte with 1 bits.
+        self.main.write_spear_shift_ones();
 
         self.main.take_bytes()
     }
@@ -538,8 +541,9 @@ impl DwgMergedWriter {
         self.handle.flush();
         self.main.write_bytes(self.handle.buffer());
 
-        // Final byte-alignment for CRC computation.
-        self.main.write_spear_shift();
+        // Final byte-alignment for CRC computation. The reference
+        // application fills the record's final partial byte with 1 bits.
+        self.main.write_spear_shift_ones();
 
         self.main.take_bytes()
     }

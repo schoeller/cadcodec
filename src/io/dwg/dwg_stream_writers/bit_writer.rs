@@ -829,6 +829,17 @@ impl DwgBitWriter {
         }
     }
 
+    /// Pad remaining bits in the current byte with ones (align to byte
+    /// boundary). The reference application fills a record's final partial
+    /// byte with 1 bits — every application-saved record that does not end
+    /// on a byte boundary ends with 0x..FF — while interior stream pads are
+    /// zero-filled ([`Self::write_spear_shift`]).
+    pub fn write_spear_shift_ones(&mut self) {
+        while self.bit_shift > 0 {
+            self.write_bit(true);
+        }
+    }
+
     /// Save the current bit position and write 4 zero bytes as a size placeholder.
     ///
     /// Later, `set_position_in_bits` + writing can patch the actual size.
