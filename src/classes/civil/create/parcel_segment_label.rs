@@ -46,12 +46,13 @@
 //! * Survey-5B's 35 placed/moved parcel labels (states 0x20-0x2F, bodies
 //!   1043..1253 bits with variable-length inserted runs, no 0.025/0.05
 //!   constants anywhere in them) do not fit the map and are not written.
-//!   The zeroed-anchor end of that placed family IS written:
-//!   [`add_parcel_area_label`] emits the application's area-label form
-//!   (state 0x20, a 124-bit zeroed anchor run) — proven bit for bit
-//!   against the application's own area-label record (2026-12-13 user
-//!   click capture; the test reads it under `PARCELOPS_CAP_DIR`).
+//!   The application's parcel AREA label is its own family:
+//!   [`add_parcel_area_label`] writes the parcel face label the command
+//!   stores (`AECC_PARCEL_FACE_LABEL` — 2026-12-13 user-click capture; the
+//!   test reads it under `PARCELEDIT_CAP_DIR`). The segment family's own
+//!   placed forms (state 0x20, Survey-5B) are not written.
 
+use super::super::bits::Bits;
 use super::super::parcel_segments::SCHEMA;
 use super::sample_lines::arch;
 use super::support::*;
@@ -189,73 +190,195 @@ pub fn add_parcel_segment_label(
     )
 }
 
-/// The placed area-label create form's state word: `0x20` on the
-/// application's parcel area label (the "Add Labels" placed form; the
-/// crate's reader maps this family as the placed labels' state range).
-const AREA_STATE: u8 = 0x20;
+/// The parcel area label's create form's state word: `0x20` on the
+/// application's `AECC_PARCEL_FACE_LABEL` birth record (the 2026-12-13
+/// user-click parcel stages; the same state word the segment family's
+/// placed form carries).
+const FACE_STATE: u8 = 0x20;
 
-/// The placed area-label create form's zeroed anchor run: 124 bits on the
-/// application's area label (the caps' attached form zeroes 127; the run
-/// is unnamed, so the form written here is the observed application
-/// output, as with the attached form's zeroed run).
-const AREA_ANCHOR_ZEROS: usize = 124;
+/// The create form's zeroed anchor run: 125 bits on the application's
+/// birth record (the moved form inserts its 200-bit run ahead of the
+/// first constant window, it does not widen this run).
+const FACE_ANCHOR_ZEROS: usize = 125;
 
-/// Adds a parcel AREA label on the lot line `labeled` in the application's
-/// placed form: the same record family and field map as
-/// [`add_parcel_segment_label`], with the placed state word (`0x20`) and
-/// the placed anchor-run width (124 zeroed bits) the application's
-/// "Add Labels" area-label command stores. It anchors the lot line's
-/// segment `segment_index` (0-based) at `fraction` (in `[0, 1)` of that
-/// segment's length), carries the label collector styles `style` and `alt`,
-/// and its text anchor sits at `position` (drawing units). `layer` (layer
-/// "0" when `None`) must exist.
+/// The birth form's 148-bit carried window between the zeroed anchor
+/// and the second form word (bit-identical across the capture's three
+/// layouts: the move inserts its run after it, the wide form widens the
+/// other window).
+const FACE_C1: &str = "1010100000101010000000000000000000000101111100000010000111111111111111111111111000000000100100000001100000000001000000000011100000000000000000000010";
+
+/// The birth form's 72-bit carried window ahead of the text metrics.
+const FACE_C2: &str = "100100000001000011001010110100000000000000111101010001010100000001101010";
+
+/// The birth form's carried 22-bit tail (after the text metrics and the
+/// anchor point).
+const FACE_TAIL: &str = "1000001011111000000100";
+
+/// The face label's text metrics in the create form: the same constant
+/// BD pair the segment family carries (0.025 text height, 0.05 text
+/// gap) — identical on both birth records of the capture.
+const FACE_TEXT_HEIGHT: f64 = 0.025;
+const FACE_TEXT_GAP: f64 = 0.05;
+
+/// Writes the parcel area label's class body: the family head (the
+/// segment family's head, BL 80, 0, 80, 80, 0 + schema), the form word
+/// and state `0x20`, the 125-bit zeroed anchor run, the carried
+/// windows, and the four raw-form BDs (text height, text gap, anchor X,
+/// anchor Y). 711 bits, the application's birth record.
+fn face_body(w: &mut DwgMergedWriter, x: f64, y: f64) {
+    for v in [80, 0, 80, 80, 0] {
+        w.write_bit_long(v);
+    }
+    w.write_bit_long(SCHEMA as i32);
+    w.write_2bits(1);
+    w.write_byte(FACE_STATE);
+    bits(w, &"0".repeat(FACE_ANCHOR_ZEROS)); // the anchor run: the zeroed create form
+    bits(w, FACE_C1);
+    w.write_2bits(2);
+    bits(w, FACE_C2);
+    for value in [FACE_TEXT_HEIGHT, FACE_TEXT_GAP, x, y] {
+        w.write_2bits(0);
+        w.write_raw_double(value);
+    }
+    bits(w, FACE_TAIL);
+}
+
+/// The face label's birth-form class body, read back out of the class
+/// stream `start..end` (the create form's map; the moved form's 200-bit
+/// run and the wide form's widened window are not read here — they are
+/// the edit writers' forms, not the create form this module writes).
+#[derive(Debug)]
+struct FaceBirth {
+    anchor: (f64, f64),
+}
+
+impl FaceBirth {
+    fn read(data: &[u8], start: usize, end: usize) -> Option<Self> {
+        let mut r = Bits::new(data, start, end);
+        r.skip(68)?; // the family head (BL 80, 0, 80, 80, 0 + schema, structured)
+        if r.bits_value(2)? != 1 || r.raw_short_byte()? != FACE_STATE {
+            return None;
+        }
+        for _ in 0..FACE_ANCHOR_ZEROS {
+            if r.bit()? {
+                return None; // the zeroed create form only
+            }
+        }
+        r.skip(148)?; // FACE_C1, checked by the re-encode below
+        if r.bits_value(2)? != 2 {
+            return None;
+        }
+        r.skip(72)?; // FACE_C2
+        let bd = |r: &mut Bits| -> Option<f64> {
+            (r.bits_value(2)? == 0).then_some(())?;
+            r.raw_double()
+        };
+        let text_height = bd(&mut r)?;
+        let text_gap = bd(&mut r)?;
+        let anchor = (bd(&mut r)?, bd(&mut r)?);
+        r.skip(22)?; // FACE_TAIL
+        (r.remaining() == 0
+            && text_height.to_bits() == FACE_TEXT_HEIGHT.to_bits()
+            && text_gap.to_bits() == FACE_TEXT_GAP.to_bits())
+            .then_some(Self { anchor })
+    }
+}
+
+/// Reads the parcel area label `label` (the `AECC_PARCEL_FACE_LABEL`
+/// family) in the create form this module writes and qualifies it: the
+/// record must decode to the birth layout (five references, state
+/// `0x20`, the zeroed anchor run, the carried windows, the constant
+/// text metrics) and its class body must re-encode bit for bit from the
+/// decoded values — a refusal leaves the drawing untouched.
+///
+/// Refused, by name: a `label` that is not found or not a face label
+/// (including the sibling `AECC_PARCEL_SEGMENT_LABEL` records — not
+/// this family); a body that is not the birth form (the moved form's
+/// 200-bit run and the wide form's eight references are the edit
+/// writers' forms); a non-zero anchor run or another state word; a body
+/// that does not re-encode bit for bit.
+fn qualified_face_label(doc: &CadDocument, label: Handle) -> Result<FaceBirth, DxfError> {
+    let Some(crate::entities::EntityType::Extended(x)) = doc.get_entity(label) else {
+        return Err(invalid("the parcel area label was not found"));
+    };
+    let crate::entities::extended_entity::ExtendedEntityData::Arch(a) = &x.data else {
+        return Err(invalid("the record is not a parcel area label"));
+    };
+    if a.dxf_name != "AECC_PARCEL_FACE_LABEL" {
+        return Err(invalid(
+            "the record is not a parcel area label (this family is the AECC_PARCEL_FACE_LABEL the application's PARCEL AREA command stores; the AECC_PARCEL_SEGMENT_LABEL records are not this family)",
+        ));
+    }
+    if a.typed_handles().len() != 5 {
+        return Err(invalid(
+            "the parcel area label's body is not the birth form this crate writes (five references; the moved form's seven and the wide form's eight are not the create form)",
+        ));
+    }
+    let (data, start, end) = a
+        .main_stream()
+        .ok_or_else(|| invalid("the parcel area label's class body is not readable"))?;
+    let birth = FaceBirth::read(data, start, end)
+        .ok_or_else(|| invalid("the parcel area label's body is not the birth form this crate writes (a non-zero anchor run, another state word or a foreign window is refused)"))?;
+    let mut w = DwgMergedWriter::new(crate::io::dwg::DwgVersion::AC24, crate::types::DxfVersion::AC1032);
+    face_body(&mut w, birth.anchor.0, birth.anchor.1);
+    w.main_mut().flush();
+    let bits = usize::try_from(w.main().position_in_bits()).unwrap_or(usize::MAX);
+    let out = w.main().buffer();
+    let nbits = end - start;
+    let same = bits >= nbits
+        && (0..nbits)
+            .all(|i| (out[i / 8] >> (7 - i % 8)) & 1 == (data[(start + i) / 8] >> (7 - (start + i) % 8)) & 1);
+    if !same {
+        return Err(invalid(
+            "the parcel area label's record does not re-encode bit for bit from its decoded values",
+        ));
+    }
+    Ok(birth)
+}
+
+/// Adds a parcel AREA label on the parcel `parcel` — the application's
+/// PARCEL AREA command's record (`AECC_PARCEL_FACE_LABEL`,
+/// `AeccDbParcelFaceLabel`): the label names the parcel's area, carries
+/// the label collector style `style` (the record's one style slot; this
+/// family stores no alternate style and no segment ratio), and its text
+/// anchor sits at `position` (drawing units). `layer` (layer "0" when
+/// `None`) must exist. The written form is the application's birth
+/// record: state word `0x20`, the 125-bit zeroed anchor run, the
+/// carried windows, the constant text metrics (0.025/0.05), five
+/// references (two nulls, the parcel soft and hard, the style hard).
 ///
 /// Proof: the written record's class body equals the application's
-/// area-label record bit for bit (the captured 2026-12-13 user-click pair;
-/// the test reads the captured drawing under `PARCELOPS_CAP_DIR` — no
-/// captured bytes in the repository).
+/// birth record bit for bit (the captured 2026-12-13 user-click parcel
+/// stages; the test reads the captured drawing under `PARCELEDIT_CAP_DIR`
+/// — no captured bytes in the repository), and every written value reads
+/// back through [`qualified_face_label`].
 ///
-/// The named boundary: only this zeroed-anchor placed form is written. The
-/// unnamed anchor run is not derived from the typed inputs, so a record
-/// carrying a non-zero run, the flipped state (`0x65`) or any other state
-/// word is refused; moving an existing label in place is not written.
-#[expect(clippy::too_many_arguments, reason = "public API: grouping the arguments into a struct would break callers")]
+/// The named boundary: only this birth form is written. The moved form's
+/// 200-bit run (the drag), the wide form's eight references and the
+/// segment label family's records are not written here.
 pub fn add_parcel_area_label(
     doc: &mut CadDocument,
-    labeled: Handle,
+    parcel: Handle,
     style: Handle,
-    alt: Handle,
-    segment_index: usize,
-    fraction: f64,
     position: (f64, f64),
     layer: Option<&str>,
 ) -> Result<Handle, DxfError> {
-    if !fraction.is_finite() || !(0.0..1.0).contains(&fraction) {
-        return Err(invalid(
-            "the fraction along the lot line's segment must be finite and in [0, 1)",
-        ));
-    }
-    if segment_index > i32::MAX as usize {
-        return Err(invalid("the segment index overflows the ratio's integer part"));
-    }
     if !position.0.is_finite() || !position.1.is_finite() {
         return Err(invalid("the label position must be finite"));
     }
-    arch(doc, labeled)
-        .filter(|a| a.dxf_name == "AECC_PARCEL_SEGMENT")
-        .ok_or_else(|| invalid("the labeled entity is not a parcel segment (lot line)"))?;
-    for (handle, what) in [(style, "label style"), (alt, "alternate label style")] {
-        object(doc, handle)
-            .filter(|o| o.dxf_name == "AECC_LABEL_COLLECTOR_STYLE")
-            .ok_or_else(|| invalid(format!("the {what} is not a label collector style").as_str()))?;
-    }
-    let handle = doc.allocate_handle();
+    arch(doc, parcel)
+        .filter(|a| a.dxf_name == "AECC_PARCEL")
+        .ok_or_else(|| invalid("the labeled entity is not a parcel (AECC_PARCEL)"))?;
+    object(doc, style)
+        .filter(|o| o.dxf_name == "AECC_LABEL_COLLECTOR_STYLE")
+        .ok_or_else(|| invalid("the style is not a label collector style"))?;
     let layer = layer.unwrap_or("0");
     let layer_handle = doc
         .layers
         .get(layer)
         .map(|l| l.handle)
         .ok_or_else(|| invalid("layer does not exist"))?;
+    let handle = doc.allocate_handle();
     let common = EntityCommon {
         handle,
         owner_handle: doc.header.model_space_block_handle,
@@ -263,31 +386,44 @@ pub fn add_parcel_area_label(
         layer_handle: Some(layer_handle),
         ..EntityCommon::default()
     };
-    put_entity(
+    let made = put_entity(
         doc,
-        "AECC_PARCEL_SEGMENT_LABEL",
+        "AECC_PARCEL_FACE_LABEL",
         common,
-        |w| body(w, AREA_STATE, AREA_ANCHOR_ZEROS, segment_index as f64 + fraction, position.0, position.1),
+        |w| face_body(w, position.0, position.1),
         Body {
             refs: vec![
                 soft_pointer(0),
                 soft_pointer(0),
-                soft_pointer(labeled.value()),
-                hard_pointer(0),
-                hard_pointer(handle.value()),
-                soft_pointer(0),
-                hard_pointer(0),
+                soft_pointer(parcel.value()),
                 hard_pointer(style.value()),
-                hard_pointer(alt.value()),
+                hard_pointer(parcel.value()),
             ],
             strings: vec![
-                "AeccImpParcelSegmentLabel".into(),
+                "AeccImpParcelFaceLabel".into(),
                 String::new(),
                 String::new(),
                 String::new(),
             ],
         },
-    )
+    )?;
+    // The read-back gate: the record must qualify through this crate's
+    // own reader (the birth form, the anchor at the given position) —
+    // anything else is removed again, all-or-nothing.
+    let read_back = qualified_face_label(doc, made);
+    match read_back {
+        Ok(birth) if birth.anchor == position => Ok(made),
+        Ok(_) => {
+            doc.remove_entity(made);
+            Err(invalid(
+                "the written area label's anchor does not read back at the given position",
+            ))
+        }
+        Err(e) => {
+            doc.remove_entity(made);
+            Err(e)
+        }
+    }
 }
 
 #[cfg(test)]
@@ -601,44 +737,66 @@ mod tests {
         }
     }
 
-    /// The body's expected bit string in an arbitrary (state, anchor-run)
-    /// form (the write order of [`body`], as bits).
-    fn expected_body_form(state: u8, anchor_zeros: usize, ratio: f64, x: f64, y: f64) -> String {
+    /// The face label's birth-form body's expected bit string (the write
+    /// order of [`face_body`], as bits).
+    fn expected_face_body(x: f64, y: f64) -> String {
         let mut s = head_bits();
-        write!(s, "01{state:08b}").unwrap();
-        s.push_str(&"0".repeat(anchor_zeros));
-        s.push_str(CONST_ANCHOR_TAIL);
-        for (i, value) in [ratio, x, y].into_iter().enumerate() {
-            if i == 1 {
-                s.push_str(CONST_STYLES);
-            }
+        s.push_str("0100100000"); // the form word (2 bits = 1) + the state byte 0x20
+        s.push_str(&"0".repeat(FACE_ANCHOR_ZEROS));
+        s.push_str(FACE_C1);
+        s.push_str("10");
+        s.push_str(FACE_C2);
+        for value in [FACE_TEXT_HEIGHT, FACE_TEXT_GAP, x, y] {
             s.push_str("00");
             for b in value.to_le_bytes() {
                 write!(s, "{b:08b}").unwrap();
             }
         }
-        s.push_str(CONST_TAIL);
+        s.push_str(FACE_TAIL);
         s
     }
 
-    /// The written area label equals the application's area-label record
-    /// bit for bit: the captured "Add Labels" area label's class body
-    /// (state word, anchor run, constants, ratio, anchor point) and its
-    /// reference slots and texts, rebuilt from the shipped readers' own
-    /// typed values. The captured drawing is read under `PARCELOPS_CAP_DIR`
-    /// — no captured bytes in the repository.
+    /// A drawing with a site holding one parcel and one stand-in collector
+    /// style: the area label's typed inputs.
+    fn setup_parcel() -> (CadDocument, Handle, Handle) {
+        let mut doc = CadDocument::new();
+        doc.version = DxfVersion::AC1032;
+        let site = crate::classes::civil::add_site(&mut doc, "Site 1", "").unwrap();
+        let parcel = crate::classes::civil::add_parcel(
+            &mut doc,
+            site,
+            &[
+                Vector2::new(0.0, 0.0),
+                Vector2::new(100.0, 0.0),
+                Vector2::new(100.0, 80.0),
+                Vector2::new(0.0, 80.0),
+            ],
+            None,
+        )
+        .unwrap();
+        let style = stub_style(&mut doc);
+        (doc, parcel, style)
+    }
+
+    /// The written area label equals the application's parcel face label
+    /// record bit for bit: the captured PARCEL AREA birth record's class
+    /// body (the state word, the zeroed anchor run, the carried windows,
+    /// the constant text metrics, the anchor point) and its reference
+    /// slots and texts, rebuilt from the shipped reader's own typed
+    /// values. The captured drawing is read under `PARCELEDIT_CAP_DIR` —
+    /// no captured bytes in the repository.
     #[test]
     fn the_area_labels_create_form_equals_the_application_s_record() {
-        let Some(dir) = std::env::var_os("PARCELOPS_CAP_DIR").map(std::path::PathBuf::from) else {
+        let Some(dir) = std::env::var_os("PARCELEDIT_CAP_DIR").map(std::path::PathBuf::from) else {
             return;
         };
-        let doc = DwgReader::from_file(dir.join("P3_arealabel_done.dwg")).unwrap().read().unwrap();
+        let doc = DwgReader::from_file(dir.join("P0_parcelarea_0.dwg")).unwrap().read().unwrap();
         let app = doc
             .entities()
             .filter_map(|e| match e {
                 crate::entities::EntityType::Extended(x) => match &x.data {
                     crate::entities::extended_entity::ExtendedEntityData::Arch(a)
-                        if a.dxf_name == "AECC_PARCEL_SEGMENT_LABEL" =>
+                        if a.dxf_name == "AECC_PARCEL_FACE_LABEL" && a.typed_handles().len() == 5 =>
                     {
                         Some((x.common.handle, a.clone()))
                     }
@@ -647,28 +805,17 @@ mod tests {
                 _ => None,
             })
             .collect::<Vec<_>>();
-        assert_eq!(app.len(), 1, "the capture holds exactly one area label");
+        assert_eq!(app.len(), 1, "the capture holds exactly one birth-form area label");
         let (app_handle, a) = &app[0];
-        let label = a.segment_label().unwrap();
-        let place = a.parcel_segment_label_place().unwrap();
-        assert_eq!(label.state, AREA_STATE, "the capture is the placed form");
-        assert_eq!(label.labeled, 0x467A, "the capture labels a lot line");
-        assert_eq!(label.self_reference, app_handle.value());
-        // Rebuild from the typed inputs the shipped readers give.
-        let (mut doc, lot, style, alt) = setup();
-        let made = add_parcel_area_label(
-            &mut doc,
-            lot,
-            style,
-            alt,
-            place.segment,
-            place.fraction,
-            (place.anchor.x, place.anchor.y),
-            None,
-        )
-        .unwrap();
+        // The shipped reader qualifies the application's record: the birth
+        // form, and its class body re-encodes bit for bit from the decoded
+        // values (the carried windows against the record's own bits).
+        let birth = qualified_face_label(&doc, *app_handle).unwrap();
+        // Rebuild from the typed inputs the shipped reader gives.
+        let (mut doc, parcel, style) = setup_parcel();
+        let made = add_parcel_area_label(&mut doc, parcel, style, birth.anchor, None).unwrap();
         let (bits, size) = body_bits(&doc, made);
-        assert_eq!(size, 1043, "the placed form is the application's size");
+        assert_eq!(size, 711, "the birth form is the application's size");
         // The application's class body, bit for bit.
         let app_raw = a.raw_dwg_data.as_ref().unwrap();
         let objects =
@@ -684,10 +831,10 @@ mod tests {
             .map(|p| char::from(b'0' + ((app_raw[p / 8] >> (7 - p % 8)) & 1)))
             .collect();
         assert_bits_eq(&bits, &app_bits);
-        assert_bits_eq(&bits, &expected_body_form(AREA_STATE, AREA_ANCHOR_ZEROS, place.segment as f64 + place.fraction, place.anchor.x, place.anchor.y));
-        // The reference slots: same nine slots, same types; the self slot
-        // carries each record's own handle, the labeled/style slots the
-        // typed inputs (the capture's own values, re-read).
+        assert_bits_eq(&bits, &expected_face_body(birth.anchor.0, birth.anchor.1));
+        // The reference slots: same five slots, same types; the parcel
+        // slots (soft 2, hard 4) and the style slot (hard 3) carry each
+        // record's own values, the other two slots null in both.
         let app_refs: Vec<(u64, u8)> =
             a.typed_handles().iter().map(|r| (r.0, r.1)).collect();
         let our_refs: Vec<(u64, u8)> = arch(&doc, made)
@@ -696,14 +843,10 @@ mod tests {
             .iter()
             .map(|r| (r.0, r.1))
             .collect();
-        // The two records live in different documents, so the slot values
-        // are compared by role: labeled, self, style, alt each to a
-        // sentinel; every other slot must be null in both.
         let subst = |mut refs: Vec<(u64, u8)>| {
             refs[2].0 = 100;
-            refs[4].0 = 200;
-            refs[7].0 = 300;
-            refs[8].0 = 400;
+            refs[3].0 = 300;
+            refs[4].0 = 100;
             refs
         };
         assert_eq!(subst(our_refs), subst(app_refs), "same slots and types");
@@ -716,40 +859,57 @@ mod tests {
 
     /// The area label reads back what it writes — in memory and after a
     /// file round trip — and refuses, by name, what it does not derive:
-    /// non-lot-line targets, non-collector styles, an out-of-range
-    /// fraction, a non-finite position, a missing layer.
+    /// non-parcel targets, non-collector styles, a non-finite position, a
+    /// missing layer; the segment family's records are not this family.
     #[test]
     fn the_area_label_reads_back_and_refuses() {
-        let (mut doc, lot, style, alt) = setup();
-        let h = add_parcel_area_label(
-            &mut doc, lot, style, alt, 3, 0.25, (10.0, 20.0), None,
-        )
-        .unwrap();
-        let label = arch(&doc, h).unwrap().segment_label().unwrap();
+        let (mut doc, parcel, style) = setup_parcel();
+        let position = (10.25, -4.5);
+        let h = add_parcel_area_label(&mut doc, parcel, style, position, None).unwrap();
+        let birth = qualified_face_label(&doc, h).unwrap();
+        assert_eq!(birth.anchor, position, "the anchor reads back at the position");
+        let refs: Vec<(u64, u8)> = arch(&doc, h)
+            .unwrap()
+            .typed_handles()
+            .iter()
+            .map(|r| (r.0, r.1))
+            .collect();
         assert_eq!(
-            (label.kind, label.state, label.labeled, label.self_reference, label.label_style, label.alt_label_style),
-            (SegmentLabelKind::ParcelSegment, AREA_STATE, lot.value(), h.value(), style.value(), alt.value())
+            refs,
+            vec![
+                (0, 4),
+                (0, 4),
+                (parcel.value(), 4),
+                (style.value(), 5),
+                (parcel.value(), 5),
+            ],
+            "the birth form's five reference slots"
         );
-        let place = arch(&doc, h).unwrap().parcel_segment_label_place().unwrap();
-        assert_eq!((place.segment, place.fraction, place.anchor.x, place.anchor.y), (3, 0.25, 10.0, 20.0));
         let path = std::env::temp_dir().join(format!("civil-pal-{}.dwg", std::process::id()));
         DwgWriter::write_to_file(&path, &doc).unwrap();
         let back = DwgReader::from_file(&path).unwrap().read().unwrap();
         std::fs::remove_file(&path).unwrap();
-        let back_label = arch(&back, h).unwrap().segment_label().unwrap();
-        assert_eq!(back_label.state, AREA_STATE);
-        assert_eq!(arch(&back, h).unwrap().parcel_segment_label_place(), arch(&doc, h).unwrap().parcel_segment_label_place());
         let (bits, size) = body_bits(&back, h);
-        assert_eq!(size, 1043);
-        assert_bits_eq(&bits, &expected_body_form(AREA_STATE, AREA_ANCHOR_ZEROS, 3.25, 10.0, 20.0));
+        assert_eq!(size, 711);
+        assert_bits_eq(&bits, &expected_face_body(position.0, position.1));
+        assert!(matches!(qualified_face_label(&back, h), Ok(b) if b.anchor == position));
+        // The segment family's records are not this family: the shipped
+        // reader refuses the attached form's label by name.
+        let (mut seg_doc, lot, seg_style, seg_alt) = setup();
+        let seg = add_parcel_segment_label(
+            &mut seg_doc, lot, seg_style, seg_alt, 0, 0.5, (0.0, 0.0), None,
+        )
+        .unwrap();
+        assert!(qualified_face_label(&seg_doc, seg)
+            .unwrap_err()
+            .to_string()
+            .contains("not a parcel area label"));
         // The refusals, each naming what it refused.
         let err = |r: Result<Handle, DxfError>| r.unwrap_err().to_string();
-        assert!(err(add_parcel_area_label(&mut doc, style, style, alt, 0, 0.5, (0.0, 0.0), None)).contains("lot line"));
-        assert!(err(add_parcel_area_label(&mut doc, lot, lot, alt, 0, 0.5, (0.0, 0.0), None)).contains("label collector style"));
-        assert!(err(add_parcel_area_label(&mut doc, lot, style, lot, 0, 0.5, (0.0, 0.0), None)).contains("label collector style"));
-        assert!(err(add_parcel_area_label(&mut doc, lot, style, alt, 0, 1.0, (0.0, 0.0), None)).contains("[0, 1)"));
-        assert!(err(add_parcel_area_label(&mut doc, lot, style, alt, 0, -0.25, (0.0, 0.0), None)).contains("[0, 1)"));
-        assert!(err(add_parcel_area_label(&mut doc, lot, style, alt, 0, 0.5, (f64::NAN, 0.0), None)).contains("finite"));
-        assert!(err(add_parcel_area_label(&mut doc, lot, style, alt, 0, 0.5, (0.0, 0.0), Some("no-such-layer"))).contains("layer"));
+        assert!(err(add_parcel_area_label(&mut doc, style, style, position, None)).contains("not a parcel"));
+        assert!(err(add_parcel_area_label(&mut doc, parcel, parcel, position, None)).contains("label collector style"));
+        assert!(err(add_parcel_area_label(&mut doc, parcel, style, (f64::NAN, 0.0), None)).contains("finite"));
+        assert!(err(add_parcel_area_label(&mut doc, parcel, style, (f64::INFINITY, 0.0), None)).contains("finite"));
+        assert!(err(add_parcel_area_label(&mut doc, parcel, style, position, Some("no-such-layer"))).contains("layer"));
     }
 }
