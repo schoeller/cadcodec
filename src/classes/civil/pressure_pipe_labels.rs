@@ -23,7 +23,10 @@
 //! The corpus's forms are 565 bytes (created, un-dragged) and 592
 //! (the dragged form: the anchor and the rectangle move, a 27-byte
 //! window of the chunk region is rewritten and a chunk unit is
-//! re-appended). The reader refuses any other length.
+//! re-appended); the `userclicks5` corpus (`pnlctrl`, the owner's
+//! controlled stage captures) adds 562 and 563 (the style-A and
+//! style-B plan forms) and the dragged 554-byte form (its drag-cache
+//! field shrinks 8 bytes). The reader refuses any other length.
 //!
 //! Two regions the record does not name, carried verbatim (unknown
 //! wins): the discriminator's meaning, and the trailing chunk unit —
@@ -31,9 +34,12 @@
 //! re-appends a chunk unit at a half-byte shift, and its restyle
 //! re-anchors the placement slightly (x and y shift, the pipe's
 //! elevation carries) and rewrites the style-derived caches; neither
-//! derivation is on record, so no writer rebuilds a body here (the
-//! delete writer in [`super::create::pressure_pipe_label_edit`]
-//! qualifies through this reader and needs no rebuild).
+//! derivation is on record. What IS on record for the `pnlctrl`
+//! forms is in `FIELD_MAP_PNLCTRL.md` (the anchpnl lane): the
+//! self-handle word, the anchor, the leader rectangle, the exact
+//! translation rules of the drags, and the named gaps that make the
+//! create writer carry a template and the position writer refuse
+//! (see [`super::create::pressure_pipe_label_edit`]).
 
 use super::bits::Bits;
 
@@ -41,6 +47,16 @@ use super::bits::Bits;
 const BASE_FORM: usize = 565;
 /// The dragged body's length (the drag appends one 27-byte chunk unit).
 const DRAGGED_FORM: usize = 592;
+/// The `pnlctrl` corpus's forms: the style-A plan form, the style-B
+/// plan form (one byte longer: its style blob is 5 bytes, style A's
+/// is 4) and the dragged form (the drag-cache field shrinks 8 bytes).
+const PLAN_A: usize = 562;
+/// See [`PLAN_A`].
+const PLAN_B: usize = 563;
+/// See [`PLAN_A`].
+const PLAN_DRAGGED: usize = 554;
+/// The body lengths this reader reads.
+const FORMS: [usize; 5] = [BASE_FORM, DRAGGED_FORM, PLAN_A, PLAN_B, PLAN_DRAGGED];
 /// The discriminator's bit offset (bytes 6–7).
 const DISCRIMINATOR: usize = 48;
 /// The anchor's bit offset (x; y at +64, z at +128).
@@ -63,12 +79,15 @@ pub struct PressurePipeLabelGeometry {
     /// last (the label text's plan box; the drag moves it to the
     /// dragged point).
     pub leader: [[f64; 3]; VERTICES],
-    /// Bytes 6–7. Two labels of one pipe and style differ in these
-    /// two bytes alone; what they discriminate (the label's index on
-    /// the pipe, its sub-part, its creation order) the record does not
-    /// name.
+    /// Bytes 6–7: the record's own handle — body bytes 3–8 read as
+    /// one 40-bit word, `(handle32 << 6) | 0b101010`, whose low 16
+    /// bits land on bytes 6–8 (the reader's `self_handle_word`).
+    /// Two labels of one pipe and style differ in these two bytes
+    /// alone because their handles do.
     pub discriminator: [u8; 2],
-    /// The body's length: 565 (created, un-dragged) or 592 (dragged).
+    /// The body's length: 565 (created, un-dragged), 592 (dragged),
+    /// 562 (plan, style A), 563 (plan, style B) or 554 (plan,
+    /// dragged).
     pub bytes: usize,
 }
 
@@ -99,7 +118,7 @@ impl PressurePipeLabelGeometry {
 /// body of another length (the corpus's forms are 565 and 592 bytes)
 /// or one whose mapped windows do not hold raw doubles.
 pub(crate) fn label(data: &[u8]) -> Option<PressurePipeLabelGeometry> {
-    if data.len() != BASE_FORM && data.len() != DRAGGED_FORM {
+    if !FORMS.contains(&data.len()) {
         return None;
     }
     let end = data.len() * 8;
@@ -124,6 +143,18 @@ pub(crate) fn label(data: &[u8]) -> Option<PressurePipeLabelGeometry> {
 /// fields back into a copy of `data` reproduces `data` exactly.
 pub(crate) fn re_encodes(data: &[u8], parsed: &PressurePipeLabelGeometry) -> bool {
     parsed.write_into(data).is_some_and(|out| out == data)
+}
+
+/// The self-handle word's low bytes (the body's "discriminator",
+/// bytes 6–7): body bytes 3–8 read as one 40-bit word,
+/// `(handle32 << 6) | 0b101010`, whose low 16 bits land on bytes
+/// 6–8. Verified on every record of both corpora (`mcpthree`: the
+/// pfgrade lane's 72-record check; `pnlctrl`: P1 `0x896a`, P4
+/// `0x8bea`, and the three `mcpthree` spot checks).
+#[cfg(test)]
+fn self_handle_word(handle: u64) -> [u8; 2] {
+    let word = ((handle & 0xFFFF_FFFF) << 6) | 0b10_1010;
+    [(word >> 8) as u8, word as u8]
 }
 
 /// Writes one byte's bits MSB-first at bit offset `at` (the inverse of
@@ -223,6 +254,34 @@ mod tests {
         // A written-back geometry refuses a body of another length too.
         let parsed = label(&data).unwrap();
         assert!(parsed.write_into(&longer).is_none());
+    }
+
+    #[test]
+    fn reads_the_plan_forms_and_states_the_self_handle_word() {
+        // The self-handle word (the body's bytes 6–7): its low six
+        // bits are the fixed marker `101010`, the rest carries the
+        // record's own handle — two labels of one pipe and style
+        // differ by handle through these bytes alone.
+        assert_eq!(self_handle_word(0xAB)[1] & 0x3F, 0x2A);
+        assert_ne!(self_handle_word(0xAB), self_handle_word(0xAC));
+        assert_ne!(self_handle_word(0xAB), self_handle_word(0x12AB));
+        // The `pnlctrl` plan forms read and re-encode like the base
+        // form: the mapped windows (bits 48, 208, 1840) sit at the
+        // same offsets in every form.
+        for form in [PLAN_A, PLAN_B, PLAN_DRAGGED] {
+            let mut data = body([100.0, 200.0, 5.0], rectangle(), [0x12, 0x34]);
+            data.resize(form, 0);
+            let parsed = label(&data).unwrap();
+            assert_eq!(parsed.bytes, form);
+            assert_eq!(parsed.position, [100.0, 200.0, 5.0]);
+            assert_eq!(parsed.leader[4], parsed.leader[0]);
+            assert!(re_encodes(&data, &parsed));
+        }
+        // A form outside the corpus's lengths still refuses (554 IS
+        // the dragged plan form; 572 is none of the five).
+        let mut data = body([100.0, 200.0, 5.0], rectangle(), [0x12, 0x34]);
+        data.resize(572, 0);
+        assert!(label(&data).is_none());
     }
 
     /// The pnlabel captures (the `userclicks5` stages, gated by

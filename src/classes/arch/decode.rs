@@ -163,7 +163,7 @@ pub(crate) fn open_object(object: &ArchObject) -> crate::error::Result<DwgMerged
     Ok(reader)
 }
 
-fn read_strings(reader: &DwgMergedReader) -> Vec<String> {
+pub(crate) fn read_strings(reader: &DwgMergedReader) -> Vec<String> {
     let mut reader = reader.clone();
     let mut strings = Vec::new();
     while reader.text_remaining_bits() > 0 {
