@@ -89,6 +89,7 @@ const CLASSES: &[Class] = &[
     Class { dxf: "AECC_PART_SIZE_FILTER", cpp: "AeccDbPartSizeFilter", module: "AeccNetwork130", proxy_flags: 0x81, entity: false },
     Class { dxf: "AECC_PRESSUREPIPES_NETWORK", cpp: "AeccDbPressurePipeNetwork", module: "AeccPressurePipes130", proxy_flags: 0x37d, entity: true },
     Class { dxf: "AECC_PRESSUREPIPE", cpp: "AeccDbPressurePipe", module: "AeccPressurePipes130", proxy_flags: 0x37d, entity: true },
+    Class { dxf: "AECC_PRESSURE_PIPE_LABEL", cpp: "AeccDbPressurePipeLabel", module: "AeccPressurePipes130", proxy_flags: 0x37d, entity: true },
     Class { dxf: "AECC_FITTING", cpp: "AeccDbFitting", module: "AeccPressurePipes130", proxy_flags: 0x37d, entity: true },
     Class { dxf: "AECC_APPURTENANCE", cpp: "AeccDbAppurtenance", module: "AeccPressurePipes130", proxy_flags: 0x37d, entity: true },
     Class { dxf: "AECC_PRESSURE_PART_LIST", cpp: "AeccDbPressurePartList", module: "AeccPressurePipes130", proxy_flags: 0x81, entity: false },
@@ -432,6 +433,36 @@ pub(super) fn put_entity(
     doc.add_entity(entity).map_err(|e| invalid(&format!("civil entity was not added: {e}")))
 }
 
+/// Stores a finished civil record verbatim (replacing one with the
+/// same handle): the record's bytes are the caller's — this only
+/// registers the record's class and travels with it the record's
+/// declared handle-stream length and source version. The record's
+/// own framing (its reference stream and caches) is the application's,
+/// so an edit that derives from a captured record keeps the captured
+/// bytes it does not touch.
+pub(super) fn put_raw_record(
+    doc: &mut CadDocument,
+    dxf: &str,
+    common: EntityCommon,
+    raw: Vec<u8>,
+    handle_bits: i64,
+) -> Result<Handle, DxfError> {
+    let type_code = register(doc, dxf)?;
+    let cpp = CLASSES.iter().find(|c| c.dxf == dxf).map(|c| c.cpp).unwrap_or("");
+    let mut data = ArchEntityData::from_parts(dxf, cpp, common.graphic_data.as_deref());
+    data.dwg_type_code = type_code;
+    data.dwg_handle_bits = handle_bits;
+    data.dwg_source_version = Some(DxfVersion::AC1032);
+    data.raw_dwg_data = Some(raw);
+    let handle = common.handle;
+    let entity = EntityType::Extended(Box::new(ExtendedEntity { common, data: ExtendedEntityData::Arch(data) }));
+    if let Some(slot) = doc.get_entity_mut(handle) {
+        *slot = entity;
+        return Ok(handle);
+    }
+    doc.add_entity(entity).map_err(|e| invalid(&format!("civil entity was not added: {e}")))
+}
+
 /// New civil entities of one class (`commons` with new handles), as
 /// [`put_entity`] for each, `fields` writing the i-th one's fields. One
 /// writer encodes them all, so many entities do not scan the drawing once
@@ -470,7 +501,7 @@ pub(super) fn put_new_entities(
 }
 
 /// The civil object at `handle`.
-pub(super) fn object<'a>(doc: &'a CadDocument, handle: Handle) -> Option<&'a ArchObject> {
+pub(super) fn object(doc: &CadDocument, handle: Handle) -> Option<&ArchObject> {
     match doc.objects.get(&handle) {
         Some(ObjectType::Arch(a)) => Some(a),
         _ => None,
